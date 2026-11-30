@@ -2218,7 +2218,216 @@
       <!-- ========================================================= -->
       <!-- SLIDE 5: KIẾN TRÚC HYBRID & PHÂN BỔ 12 PHÂN HỆ -->
       <!-- ========================================================= -->
+      <!-- ========================================================= -->
+      <!-- SLIDE 6 (MỚI): MÔ HÌNH KIẾN TRÚC NỀN TẢNG DỮ LIỆU TÍCH HỢP TỔNG QUAN (HÌNH 3.1) -->
+      <!-- ========================================================= -->
       <section class="slide" data-slide="6" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
+        data-title="Mô hình Kiến trúc Nền tảng Dữ liệu Tích hợp Tổng quan (Hình 3.1)">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">CHƯƠNG 2 (MỤC 3.1 · HÌNH 3.1, TR. 15/83) · BỨC TRANH KIẾN TRÚC TỔNG QUAN</div>
+            <h1 class="slide-h1">Mô hình <span class="c-cyan">Kiến trúc Nền tảng Dữ liệu Tích hợp</span> Tổng quan</h1>
+            <p class="slide-sub">Nhìn trọn bức tranh Hybrid trước khi bóc 12 phân hệ: Đơn vị (Multi-site) → WAN → Hub On-Prem CQTCT → Publishing Data Products → Cloud &amp; SSO thống nhất.</p>
+          </div>
+          <div class="tab-bar" id="h31Btns">
+            <button type="button" class="pill-btn active" onclick="highlightHinh31('all')">Toàn cảnh</button>
+            <button type="button" class="pill-btn" onclick="highlightHinh31('site')">1 · Đơn vị → Hub</button>
+            <button type="button" class="pill-btn warn" onclick="highlightHinh31('cloud')">2 · Publishing → Cloud</button>
+            <button type="button" class="pill-btn ok" onclick="highlightHinh31('sec')">3 · SSO &amp; Bảo mật</button>
+          </div>
+        </div>
+        <div class="slide-body">
+          <div class="panel" style="padding:10px 12px; display:grid; grid-template-rows:minmax(0,1fr) auto; gap:8px; height:100%; min-height:0;">
+            <div class="diagram-stage" style="min-height:0;">
+              <svg id="h31Svg" viewBox="0 0 1160 448" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ Hình 3.1 Hybrid Data Platform PTSC">
+                <defs>
+                  <marker id="h31ArC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#22D3EE"/></marker>
+                  <marker id="h31ArO" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#FB923C"/></marker>
+                  <marker id="h31ArG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#34D399"/></marker>
+                  <path id="pH31Wan1" d="M 218 190 L 266 190 L 266 250 L 306 250" />
+                  <path id="pH31Wan2" d="M 218 334 L 266 334 L 266 286 L 306 286" />
+                  <path id="pH31LzIng" d="M 412 268 L 444 268" />
+                  <path id="pH31IngSt" d="M 556 218 L 588 218" />
+                  <path id="pH31Pub" d="M 770 214 L 834 214" />
+                  <path id="pH31UsrLan" d="M 218 55 L 256 55 L 256 104 L 296 104" />
+                  <path id="pH31UsrNet" d="M 852 44 L 852 72" />
+                </defs>
+
+                <!-- ====== KHỐI 1: NGƯỜI DÙNG NỘI BỘ + ON-PREM ĐƠN VỊ (MULTI-SITE) ====== -->
+                <g class="d-node" data-h31="sec">
+                  <rect x="10" y="14" width="208" height="82" rx="8" fill="rgba(52,211,153,0.07)" stroke="#34D399" stroke-width="1.3"/>
+                  <text x="22" y="34" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#34D399">NGƯỜI DÙNG NỘI BỘ</text>
+                  <text x="22" y="54" font-family="Be Vietnam Pro" font-size="11.5" fill="#F1F5F9">LAN / WAN → SSO (Khóa)</text>
+                  <text x="22" y="74" font-family="JetBrains Mono" font-size="10" fill="#94A3B8">Truy cập Portal · BI On-Prem</text>
+                </g>
+
+                <g class="d-node" data-h31="site">
+                  <rect x="10" y="112" width="208" height="324" rx="10" fill="rgba(34,211,238,0.05)" stroke="#22D3EE" stroke-width="1.4"/>
+                  <text x="22" y="134" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#22D3EE">ON-PREM ĐƠN VỊ (MULTI-SITE)</text>
+
+                  <!-- Đơn vị 1 -->
+                  <rect x="20" y="146" width="188" height="122" rx="7" fill="#0B1328" stroke="#22D3EE" stroke-width="1.2"/>
+                  <text x="30" y="165" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#22D3EE">On-Premises Đơn vị 1 (PQN)</text>
+                  <rect x="30" y="175" width="76" height="82" rx="5" fill="rgba(34,211,238,0.08)" stroke="#334155"/>
+                  <text x="68" y="191" text-anchor="middle" font-size="9.5" font-weight="700" fill="#CBD5E1">Business App</text>
+                  <text x="68" y="208" text-anchor="middle" font-size="9.5" fill="#94A3B8">ERP · FAST</text>
+                  <text x="68" y="224" text-anchor="middle" font-size="9.5" fill="#94A3B8">MESX · Cảng</text>
+                  <text x="68" y="240" text-anchor="middle" font-size="9.5" fill="#94A3B8">HRM · EOF</text>
+                  <rect x="114" y="175" width="84" height="82" rx="5" fill="rgba(148,163,184,0.06)" stroke="#334155"/>
+                  <text x="156" y="193" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#E2E8F0">Files · DB</text>
+                  <text x="156" y="213" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#E2E8F0">Events</text>
+                  <text x="156" y="233" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#E2E8F0">APIs</text>
+
+                  <!-- Đơn vị N -->
+                  <rect x="20" y="282" width="188" height="114" rx="7" fill="#0B1328" stroke="#475569" stroke-width="1.2"/>
+                  <text x="30" y="301" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#CBD5E1">On-Premises Đơn vị N</text>
+                  <rect x="30" y="311" width="76" height="74" rx="5" fill="rgba(148,163,184,0.06)" stroke="#334155"/>
+                  <text x="68" y="328" text-anchor="middle" font-size="9.5" font-weight="700" fill="#CBD5E1">Business App</text>
+                  <text x="68" y="346" text-anchor="middle" font-size="9.5" fill="#94A3B8">ERP · HRM</text>
+                  <text x="68" y="364" text-anchor="middle" font-size="9.5" fill="#94A3B8">EOF · ...</text>
+                  <rect x="114" y="311" width="84" height="74" rx="5" fill="rgba(148,163,184,0.06)" stroke="#334155"/>
+                  <text x="156" y="332" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#CBD5E1">Files · DB</text>
+                  <text x="156" y="352" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#CBD5E1">Events · APIs</text>
+
+                  <text x="114" y="422" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#94A3B8">Giữ nguyên phần mềm tại đơn vị</text>
+                </g>
+
+                <!-- Đường WAN từ Đơn vị -> Landing Zone -->
+                <g class="d-edge" data-h31="site">
+                  <use href="#pH31Wan1" fill="none" stroke="#22D3EE" stroke-width="2.2" class="anim-stream" marker-end="url(#h31ArC)"/>
+                  <use href="#pH31Wan2" fill="none" stroke="#22D3EE" stroke-width="1.8" class="anim-stream" marker-end="url(#h31ArC)"/>
+                  <circle r="4.2" fill="#22D3EE"><animateMotion dur="2.1s" repeatCount="indefinite"><mpath href="#pH31Wan1"/></animateMotion></circle>
+                  <circle r="3.8" fill="#22D3EE"><animateMotion dur="2.4s" begin="0.8s" repeatCount="indefinite"><mpath href="#pH31Wan2"/></animateMotion></circle>
+                  <rect x="234" y="218" width="54" height="20" rx="4" fill="#0B1328" stroke="#22D3EE"/>
+                  <text x="261" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#22D3EE">WAN</text>
+                </g>
+
+                <!-- Đường SSO nội bộ -->
+                <g class="d-edge" data-h31="sec">
+                  <use href="#pH31UsrLan" fill="none" stroke="#34D399" stroke-width="1.8" stroke-dasharray="5 4" class="anim-stream" marker-end="url(#h31ArG)"/>
+                  <circle r="3.6" fill="#34D399"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#pH31UsrLan"/></animateMotion></circle>
+                </g>
+
+                <!-- ====== KHỐI 2: ON-PREMISES PTSC CQTCT (CORE HUB) ====== -->
+                <g class="d-node" data-h31="site">
+                  <rect x="296" y="14" width="474" height="422" rx="11" fill="rgba(59,130,246,0.06)" stroke="#60A5FA" stroke-width="1.6"/>
+                  <text x="312" y="36" font-family="JetBrains Mono" font-size="11.5" font-weight="700" fill="#60A5FA">ON-PREMISES PTSC CQTCT (CORE HUB · TẦNG 10)</text>
+
+                  <!-- Cột 1 trong Hub: Business App + Landing Zone -->
+                  <rect x="308" y="50" width="106" height="122" rx="7" fill="#0B1328" stroke="#60A5FA" stroke-width="1.2"/>
+                  <text x="361" y="70" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F1F5F9">Business App</text>
+                  <text x="361" y="86" text-anchor="middle" font-size="9.5" fill="#94A3B8">(Cơ quan TCT)</text>
+                  <rect x="318" y="96" width="86" height="20" rx="4" fill="rgba(96,165,250,0.12)"/><text x="361" y="110" text-anchor="middle" font-size="10" fill="#E2E8F0">ERP</text>
+                  <rect x="318" y="121" width="86" height="20" rx="4" fill="rgba(96,165,250,0.12)"/><text x="361" y="135" text-anchor="middle" font-size="10" fill="#E2E8F0">HRM</text>
+                  <rect x="318" y="146" width="86" height="20" rx="4" fill="rgba(96,165,250,0.12)"/><text x="361" y="160" text-anchor="middle" font-size="10" fill="#E2E8F0">E-Office (EOF)</text>
+
+                  <rect x="308" y="186" width="106" height="160" rx="7" fill="rgba(34,211,238,0.09)" stroke="#22D3EE" stroke-width="1.4"/>
+                  <text x="361" y="206" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#22D3EE">LANDING ZONE</text>
+                  <text x="361" y="220" text-anchor="middle" font-size="9" fill="#94A3B8">(Đơn vị kiểm duyệt)</text>
+                  <rect x="318" y="232" width="86" height="28" rx="4" fill="#0B1328" stroke="#22D3EE"/><text x="361" y="250" text-anchor="middle" font-size="10" font-weight="700" fill="#22D3EE">Đơn vị 1 (PQN)</text>
+                  <rect x="318" y="268" width="86" height="28" rx="4" fill="#0B1328" stroke="#475569"/><text x="361" y="286" text-anchor="middle" font-size="10" fill="#CBD5E1">Đơn vị N</text>
+                  <rect x="318" y="304" width="86" height="28" rx="4" fill="#0B1328" stroke="#475569"/><text x="361" y="322" text-anchor="middle" font-size="10" fill="#94A3B8">Đơn vị ...</text>
+
+                  <!-- Cột 2 trong Hub: ESB + Data Ingestion -->
+                  <rect x="444" y="50" width="112" height="122" rx="7" fill="rgba(34,211,238,0.12)" stroke="#22D3EE" stroke-width="1.4"/>
+                  <text x="500" y="72" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#22D3EE">DATA INTEGRATION</text>
+                  <text x="500" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="#F1F5F9">Enterprise</text>
+                  <text x="500" y="132" text-anchor="middle" font-size="12" font-weight="700" fill="#F1F5F9">Service Bus</text>
+                  <text x="500" y="152" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#22D3EE">(Trục ESB duy nhất)</text>
+
+                  <rect x="444" y="186" width="112" height="160" rx="7" fill="#0B1328" stroke="#60A5FA" stroke-width="1.2"/>
+                  <text x="500" y="206" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#60A5FA">DATA INGESTION</text>
+                  <rect x="456" y="218" width="88" height="24" rx="4" fill="rgba(96,165,250,0.12)"/><text x="500" y="234" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#F1F5F9">API</text>
+                  <rect x="456" y="248" width="88" height="24" rx="4" fill="rgba(96,165,250,0.12)"/><text x="500" y="264" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#F1F5F9">MQ / Kafka</text>
+                  <rect x="456" y="278" width="88" height="24" rx="4" fill="rgba(34,211,238,0.16)" stroke="#22D3EE"/><text x="500" y="294" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#22D3EE">CDC (Log)</text>
+                  <rect x="456" y="308" width="88" height="24" rx="4" fill="rgba(96,165,250,0.12)"/><text x="500" y="324" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#F1F5F9">Connector</text>
+
+                  <!-- Cột 3 trong Hub: Data Storage & Transformation (7 lớp) -->
+                  <rect x="588" y="50" width="170" height="296" rx="7" fill="#0B1328" stroke="#60A5FA" stroke-width="1.3"/>
+                  <text x="673" y="70" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#60A5FA">STORAGE &amp; TRANSFORMATION</text>
+                  <rect x="598" y="82" width="150" height="30" rx="5" fill="rgba(96,165,250,0.12)"/><text x="673" y="101" text-anchor="middle" font-size="11" fill="#F1F5F9">RBAC (Phân quyền)</text>
+                  <rect x="598" y="118" width="150" height="30" rx="5" fill="rgba(34,211,238,0.14)" stroke="#22D3EE"/><text x="673" y="137" text-anchor="middle" font-size="11" font-weight="700" fill="#22D3EE">Data Storage (Lakehouse)</text>
+                  <rect x="598" y="154" width="150" height="30" rx="5" fill="rgba(96,165,250,0.12)"/><text x="673" y="173" text-anchor="middle" font-size="11" fill="#F1F5F9">Data Transformation</text>
+                  <rect x="598" y="190" width="150" height="30" rx="5" fill="rgba(251,146,60,0.16)" stroke="#FB923C"/><text x="673" y="209" text-anchor="middle" font-size="11" font-weight="700" fill="#FDBA74">Master Data (MDM)</text>
+                  <rect x="598" y="226" width="150" height="30" rx="5" fill="rgba(96,165,250,0.12)"/><text x="673" y="245" text-anchor="middle" font-size="11" fill="#F1F5F9">Data Visualization (BI)</text>
+                  <rect x="598" y="262" width="150" height="30" rx="5" fill="rgba(96,165,250,0.08)"/><text x="673" y="281" text-anchor="middle" font-size="11" fill="#94A3B8">ML Pipelines</text>
+                  <rect x="598" y="298" width="150" height="30" rx="5" fill="rgba(96,165,250,0.12)"/><text x="673" y="317" text-anchor="middle" font-size="11" fill="#F1F5F9">Text to Data (NLP cục bộ)</text>
+                </g>
+
+                <!-- 2 thanh đáy Hub: Metadata & SIEM -->
+                <g class="d-node" data-h31="sec">
+                  <rect x="308" y="356" width="450" height="32" rx="6" fill="rgba(192,132,252,0.12)" stroke="#C084FC" stroke-width="1.2"/>
+                  <text x="533" y="376" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#E9D5FF">Metadata &amp; Governance (Catalog · Lineage)</text>
+                  <rect x="308" y="394" width="450" height="32" rx="6" fill="rgba(248,113,113,0.14)" stroke="#F87171" stroke-width="1.3"/>
+                  <text x="533" y="414" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FCA5A5">Security &amp; Monitoring (SIEM · Audit Log)</text>
+                </g>
+
+                <!-- Mũi tên nội bộ Hub -->
+                <g class="d-edge" data-h31="site">
+                  <use href="#pH31LzIng" fill="none" stroke="#22D3EE" stroke-width="2" class="anim-stream" marker-end="url(#h31ArC)"/>
+                  <use href="#pH31IngSt" fill="none" stroke="#22D3EE" stroke-width="2" class="anim-stream" marker-end="url(#h31ArC)"/>
+                  <circle r="3.6" fill="#22D3EE"><animateMotion dur="1.2s" repeatCount="indefinite"><mpath href="#pH31LzIng"/></animateMotion></circle>
+                  <circle r="3.6" fill="#22D3EE"><animateMotion dur="1.2s" begin="0.4s" repeatCount="indefinite"><mpath href="#pH31IngSt"/></animateMotion></circle>
+                </g>
+
+                <!-- ====== CẦU NỐI: PUBLISHING DATA PRODUCTS ====== -->
+                <g class="d-edge" data-h31="cloud">
+                  <use href="#pH31Pub" fill="none" stroke="#FB923C" stroke-width="3" class="anim-stream" marker-end="url(#h31ArO)"/>
+                  <circle r="5" fill="#FB923C"><animateMotion dur="1.4s" repeatCount="indefinite"><mpath href="#pH31Pub"/></animateMotion></circle>
+                  <circle r="4" fill="#FDE68A"><animateMotion dur="1.4s" begin="0.7s" repeatCount="indefinite"><mpath href="#pH31Pub"/></animateMotion></circle>
+                  <text x="802" y="191" text-anchor="middle" font-family="JetBrains Mono" font-size="8.6" font-weight="700" fill="#FB923C">Publishing</text>
+                  <text x="802" y="203" text-anchor="middle" font-family="JetBrains Mono" font-size="8.6" font-weight="700" fill="#FB923C">Data Products</text>
+                  <text x="802" y="236" text-anchor="middle" font-size="8.5" fill="#94A3B8">(Dữ liệu sạch)</text>
+                </g>
+
+                <!-- ====== KHỐI 3: ON-CLOUD (MULTI-CLOUD / FABRIC) ====== -->
+                <g class="d-node" data-h31="sec">
+                  <rect x="836" y="14" width="256" height="44" rx="7" fill="rgba(52,211,153,0.08)" stroke="#34D399" stroke-width="1.2"/>
+                  <text x="964" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5" font-weight="700" fill="#34D399">NGƯỜI DÙNG TỪ XA / LÃNH ĐẠO</text>
+                  <text x="964" y="50" text-anchor="middle" font-size="10.5" fill="#CBD5E1">Internet → SSO (Entra ID)</text>
+                  <use href="#pH31UsrNet" fill="none" stroke="#34D399" stroke-width="1.8" marker-end="url(#h31ArG)"/>
+                </g>
+
+                <g class="d-node" data-h31="cloud">
+                  <rect x="836" y="72" width="256" height="364" rx="11" fill="rgba(251,146,60,0.06)" stroke="#FB923C" stroke-width="1.6"/>
+                  <text x="964" y="94" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="700" fill="#FB923C">ON-CLOUD (MULTI-CLOUD · FABRIC)</text>
+
+                  <!-- Thanh dọc trái: Data Sharing -->
+                  <rect x="846" y="106" width="26" height="316" rx="5" fill="rgba(251,146,60,0.12)" stroke="#FB923C"/>
+                  <text transform="rotate(-90 859 264)" x="859" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#FDBA74">Data Sharing</text>
+
+                  <!-- 8 lớp lõi Cloud -->
+                  <rect x="880" y="106" width="150" height="32" rx="5" fill="#0B1328" stroke="#64748B"/><text x="955" y="126" text-anchor="middle" font-size="10.5" fill="#F1F5F9">RBAC</text>
+                  <rect x="880" y="144" width="150" height="32" rx="5" fill="#0B1328" stroke="#FB923C"/><text x="955" y="164" text-anchor="middle" font-size="10.5" fill="#FDBA74">Text to Data (Copilot)</text>
+                  <rect x="880" y="182" width="150" height="34" rx="5" fill="rgba(52,211,153,0.18)" stroke="#34D399" stroke-width="1.4"/><text x="955" y="203" text-anchor="middle" font-size="11" font-weight="700" fill="#34D399">AI / ML (Cloud-Native)</text>
+                  <rect x="880" y="222" width="150" height="32" rx="5" fill="#0B1328" stroke="#FB923C"/><text x="955" y="242" text-anchor="middle" font-size="10.5" fill="#F1F5F9">Data Visualization (Power BI)</text>
+                  <rect x="880" y="260" width="150" height="32" rx="5" fill="#0B1328" stroke="#64748B"/><text x="955" y="280" text-anchor="middle" font-size="10.5" fill="#CBD5E1">MDM (Publishing)</text>
+                  <rect x="880" y="298" width="150" height="32" rx="5" fill="#0B1328" stroke="#64748B"/><text x="955" y="318" text-anchor="middle" font-size="10.5" fill="#CBD5E1">Data Transformation</text>
+                  <rect x="880" y="336" width="150" height="32" rx="5" fill="#0B1328" stroke="#FB923C"/><text x="955" y="356" text-anchor="middle" font-size="10.5" fill="#F1F5F9">Data Storage (OneLake)</text>
+                  <rect x="880" y="374" width="150" height="32" rx="5" fill="#0B1328" stroke="#64748B"/><text x="955" y="394" text-anchor="middle" font-size="10.5" fill="#CBD5E1">Data Ingestion</text>
+
+                  <!-- 2 thanh dọc phải: Governance & Security -->
+                  <rect x="1038" y="106" width="22" height="316" rx="5" fill="rgba(192,132,252,0.12)" stroke="#C084FC"/>
+                  <text transform="rotate(-90 1049 264)" x="1049" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5" fill="#E9D5FF">Data Governance</text>
+                  <rect x="1065" y="106" width="20" height="316" rx="5" fill="rgba(248,113,113,0.12)" stroke="#F87171"/>
+                  <text transform="rotate(-90 1075 264)" x="1075" y="268" text-anchor="middle" font-family="JetBrains Mono" font-size="9" fill="#FCA5A5">Security &amp; Monitor</text>
+                </g>
+
+                <!-- ====== KHỐI 4: THANH BAO SSO / AZURE AD XUYÊN SUỐT ====== -->
+                <g class="d-node" data-h31="sec">
+                  <rect x="1104" y="14" width="44" height="422" rx="9" fill="rgba(52,211,153,0.14)" stroke="#34D399" stroke-width="1.6"/>
+                  <text transform="rotate(-90 1126 225)" x="1126" y="230" text-anchor="middle" font-family="JetBrains Mono" font-size="13" font-weight="700" letter-spacing="1.5" fill="#34D399">SINGLE SIGN-ON / AZURE AD</text>
+                </g>
+              </svg>
+            </div>
+            <div id="h31Info" class="callout" style="font-size:12px;">
+              <strong>Toàn cảnh Hình 3.1:</strong> Các đơn vị thành viên (Multi-site) giữ nguyên phần mềm, đẩy dữ liệu qua <strong>WAN → Landing Zone → ESB/Ingestion → Storage &amp; MDM On-Prem CQTCT</strong>; chỉ dữ liệu sạch (<strong>Publishing Data Products</strong>) mới lên <strong>Cloud Fabric</strong>. Toàn bộ xác thực thống nhất qua <strong>Single Sign-on / Azure AD</strong>.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="slide" data-slide="7" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
         data-title="Phân bổ 12 Phân hệ Chức năng: On-Prem vs Cloud">
         <div class="header-band">
           <div class="headline-group">
@@ -2426,7 +2635,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 6: CHƯƠNG 3 - PHẠM VI THIẾT KẾ KIẾN TRÚC DỮ LIỆU -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="7" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
+      <section class="slide" data-slide="8" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
         data-title="Chương 3: Khảo sát Hiện trạng & 5 Bản thiết kế Kiến trúc">
         <div class="header-band">
           <div class="headline-group">
@@ -2510,7 +2719,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 7: LAKEHOUSE 5 LỚP & DATA GOVERNANCE -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="8" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
+      <section class="slide" data-slide="9" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
         data-title="Kiến trúc Data Lakehouse 5 Lớp & Mô hình Data Governance">
         <div class="header-band">
           <div class="headline-group">
@@ -2728,7 +2937,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 8: 4 QUY CHUẨN THIẾT KẾ CÒN LẠI (INTERACTIVE TABS) -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="9" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
+      <section class="slide" data-slide="10" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
         data-title="Thiết kế ESB, ERD/Master Data, SSO/RBAC & Data Pipeline">
         <div class="header-band">
           <div class="headline-group">
@@ -2757,7 +2966,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 9: CHƯƠNG 4 (I.1) - INGESTION -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="10" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="11" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 1: Thu thập dữ liệu (Ingestion & CDC)">
         <div class="header-band">
           <div class="headline-group">
@@ -2859,7 +3068,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 10: CHƯƠNG 4 (I.2 & I.3) - LAKEHOUSE STORAGE & ESB -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="11" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="12" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 2 (Lưu trữ Lakehouse) & Phân hệ 3 (Trục ESB)">
         <div class="header-band">
           <div class="headline-group">
@@ -2934,7 +3143,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 11: CHƯƠNG 4 (I.4) - MDM 10 CHỨC NĂNG -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="12" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="13" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 4: Quản lý Dữ liệu Chủ (MDM — 10 Chức năng)">
         <div class="header-band">
           <div class="headline-group">
@@ -3037,7 +3246,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 12: CHƯƠNG 4 (I.5, I.6, I.7) - RBAC, SSO, TRANSFORM -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="13" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="14" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 5 (RBAC), 6 (IAM/SSO) & 7 (Biến đổi/Xử lý dữ liệu)">
         <div class="header-band">
           <div class="headline-group">
@@ -3123,7 +3332,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 13: CHƯƠNG 4 (I.8, I.9, I.10) - BI, NLP, ML -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="14" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="15" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 8 (Power BI), 9 (NLP Text-to-Data) & 10 (AI/ML)">
         <div class="header-band">
           <div class="headline-group">
@@ -3214,7 +3423,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 14: CHƯƠNG 4 (I.11 & I.12) - SIEM & METADATA -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="15" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="16" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 11 (SIEM An ninh) & Phân hệ 12 (Metadata Governance)">
         <div class="header-band">
           <div class="headline-group">
@@ -3283,7 +3492,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 15: CHƯƠNG 4 (II.2.1) - CLOUD NỘI ĐỊA VS QUỐC TẾ -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="16" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
+      <section class="slide" data-slide="17" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
         data-title="So sánh Cloud Nội địa vs Cloud Quốc tế (Chương 4 – II)">
         <div class="header-band">
           <div class="headline-group">
@@ -3384,7 +3593,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 16: CHƯƠNG 4 (II.2.2 & II.3) - 5 CLOUD QT → MS FABRIC -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="17" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
+      <section class="slide" data-slide="18" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
         data-title="Đánh giá 5 Cloud Quốc tế → Chốt Microsoft Fabric (GĐ 1)">
         <div class="header-band">
           <div class="headline-group">
@@ -3500,7 +3709,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 17: CHƯƠNG 5 (1) - TRUYỀN THỐNG VS HCI VS dHCI -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="18" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="19" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="So sánh Hạ tầng: Truyền thống vs HCI vs dHCI (Chương 5)">
         <div class="header-band">
           <div class="headline-group">
@@ -3651,7 +3860,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 18: CHƯƠNG 5 (2) - TÀI NGUYÊN 8 NODE, ĐỘ TRỄ & MẠNG -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="19" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="20" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Tài nguyên 8 Node On-Prem, IOPS, Độ trễ & Mạng (Chương 5)">
         <div class="header-band">
           <div class="headline-group">
@@ -3785,7 +3994,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 19: CHƯƠNG 5 (3 & 6.2) - LƯU TRỮ ĐA BẢN SAO & 5 YÊU CẦU BẮT BUỘC -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="20" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="21" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Lưu trữ Đa tầng – Đa bản sao (3 Raw + 2 Product) & 5 Yêu cầu Bắt buộc">
         <div class="header-band">
           <div class="headline-group">
@@ -3902,7 +4111,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 20: CHƯƠNG 5 (4.1–4.7) - THIẾT KẾ CHI TIẾT HẠ TẦNG -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="21" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="22" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Thiết kế Chi tiết: Switch, Compute, SAN, VMware & Veeam">
         <div class="header-band">
           <div class="headline-group">
@@ -3982,7 +4191,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 21: CHƯƠNG 5 (4.8 & 4.9) - BẢO MẬT 7 LỚP & DOC -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="22" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="23" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Bảo mật Chiều sâu 7 Lớp & Trung tâm Vận hành Dữ liệu (DOC)">
         <div class="header-band">
           <div class="headline-group">
@@ -4079,7 +4288,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 23: PHỤ LỤC 2 - PHẠM VI CUNG CẤP (BOM I–V) -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="23" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="24" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Phụ lục 2: Tổng hợp Phạm vi Cung cấp (BOM I–V) cấp TCT">
         <div class="header-band">
           <div class="headline-group">
@@ -4105,7 +4314,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 24 (MỚI): KHUNG L1–L4 & ĐỊNH HƯỚNG PTSC QUẢNG NGÃI -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="24" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="25" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
         data-title="Khung L1–L4 & Định hướng PTSC Quảng Ngãi: L3 Tenant vs L4 Spoke">
         <div class="header-band">
           <div class="headline-group">
@@ -4213,7 +4422,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 25 (MỚI): HỆ THỐNG DỰ KIẾN CỦA PTSC QUẢNG NGÃI (L3) -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="25" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="26" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
         data-title="Hệ thống Dự kiến của PTSC Quảng Ngãi (Mô hình L3 Tenant)">
         <div class="header-band">
           <div class="headline-group">
@@ -4373,7 +4582,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 26 (MỚI): CHI TIẾT 6 HỆ THỐNG PQN & TÁC ĐỘNG KỸ THUẬT -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="26" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="27" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
         data-title="6 Hệ thống Nguồn PQN, Điểm nóng MDM & Tác động Kỹ thuật">
         <div class="header-band">
           <div class="headline-group">
@@ -4471,7 +4680,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 27 (MỚI): VẬN HÀNH CON NGƯỜI & 3 NHỊP HẰNG NGÀY PQN -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="27" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="28" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
         data-title="Vận hành Con người (Cấp 3–4–5) & 3 Nhịp Vận hành tại PQN">
         <div class="header-band">
           <div class="headline-group">
@@ -4552,7 +4761,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 28 (MỚI): CHI PHÍ ƯỚC TÍNH (L3 vs L4) & CƠ CHẾ ĐẦU TƯ -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="28" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="29" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
         data-title="Chi phí Ước tính Tham khảo (L3 vs L4) & Cơ chế Đầu tư PA3">
         <div class="header-band">
           <div class="headline-group">
@@ -4644,7 +4853,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 29 (MỚI): TEAM IT PTSC QUẢNG NGÃI CẦN LÀM GÌ? -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="29" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="30" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
         data-title="Team IT PTSC Quảng Ngãi cần làm cụ thể gì? (L3 vs L4)">
         <div class="header-band">
           <div class="headline-group">
@@ -4668,7 +4877,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 30: GĐ 1 - CHUẨN BỊ TỔ CHỨC & KHẢO SÁT HIỆN TRẠNG -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="30" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
+      <section class="slide" data-slide="31" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
         data-title="GĐ 1: Chuẩn bị Nhân sự, Kiểm kê 6 PM & Đo mạng biên">
         <div class="header-band">
           <div class="headline-group">
@@ -4730,7 +4939,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 31: GĐ 2A - KHỚP NỐI GOVERNANCE, ESB & SSO/RBAC -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="31" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
+      <section class="slide" data-slide="32" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
         data-title="GĐ 2A: Khớp nối Governance, Quy chuẩn ESB & Ma trận RBAC">
         <div class="header-band">
           <div class="headline-group">
@@ -4793,7 +5002,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 32: GĐ 2B - KHỚP NỐI MASTER DATA & DATA PIPELINE -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="32" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
+      <section class="slide" data-slide="33" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
         data-title="GĐ 2B: Xử lý Điểm nóng Mã chuẩn MDM & Đặc tả Pipeline">
         <div class="header-band">
           <div class="headline-group">
@@ -4854,7 +5063,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 33: GĐ 3 - TRIỂN KHAI KẾT NỐI & KIỂM THỬ UAT -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="33" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
+      <section class="slide" data-slide="34" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
         data-title="GĐ 3: Cấu hình Mạng biên, Mở quyền DB & Đối soát UAT">
         <div class="header-band">
           <div class="headline-group">
@@ -4918,7 +5127,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 34: GĐ 4 & 5 - VẬN HÀNH HẰNG NGÀY & CHỐT CƠ CHẾ TCT -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="34" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
+      <section class="slide" data-slide="35" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
         data-title="GĐ 4–5: Vận hành Hằng ngày (SSOT) & Đàm phán Chốt TCT">
         <div class="header-band">
           <div class="headline-group">
@@ -4973,7 +5182,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 35: MA TRẬN PHÂN VAI RACI & RANH GIỚI L3 TẠI PQN -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="35" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
+      <section class="slide" data-slide="36" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
         data-title="Ma trận Phân vai Thực thi tại PQN (Ban GĐ · Nghiệp vụ · IT)">
         <div class="header-band">
           <div class="headline-group">
@@ -5056,7 +5265,7 @@
       <!-- ========================================================= -->
       <!-- SLIDE 36: KẾ HOẠCH HÀNH ĐỘNG & 4 QUYẾT ĐỊNH XIN LÃNH ĐẠO -->
       <!-- ========================================================= -->
-      <section class="slide" data-slide="36" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
+      <section class="slide" data-slide="37" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
         data-title="Hồ sơ Khảo sát & 4 Nội dung Xin Ban Lãnh đạo Chốt">
         <div class="header-band">
           <div class="headline-group">
@@ -5184,37 +5393,38 @@
       3: "Chương 1 của hồ sơ TCT đặt ra 6 mục tiêu trọng tâm và 6 nguyên tắc kỹ thuật cứng. Nhấn mạnh với Lãnh đạo PQN: 100% Raw Data lưu trong lãnh thổ Việt Nam và PTSC nắm trọn 6 tài sản kỹ thuật cốt lõi, không lệ thuộc tài khoản nhà cung cấp.",
       4: "Phụ lục 1 chứng minh TCT lựa chọn giải pháp rất bài bản: 20 buổi làm việc chính thức (28/04–27/06/2025) với 5 hãng Cloud (Microsoft, IBM, AWS nộp; Google Cloud & Oracle từ chối) và 10 SI trong nước (9/10 nộp hồ sơ).",
       5: "Chương 2 đặt 3 mô hình lên bàn cân. Bấm tab 'Chi phí Đầu tư & TCO' để minh họa: Hybrid Data Platform là phương án duy nhất vừa giữ an toàn pháp lý dữ liệu gốc tại Việt Nam, vừa khai thác AI/ML hiện đại và tối ưu TCO dài hạn đến 2035.",
-      6: "Kiến trúc Hybrid phân vai 12 phân hệ cực kỳ rõ ràng (bấm 3 nút lọc trên sơ đồ SVG): ESB và SIEM chỉ chạy On-Prem; AI/ML chỉ chạy Cloud; MDM chạy đủ 10 chức năng ở On-Prem còn Cloud chỉ nhận chức năng #9 Publishing.",
-      7: "Chương 3 là bước 'vẽ bản thiết kế trước khi xây': Bước 1 Nhà thầu xuống khảo sát thực tế (kiểm kê phần mềm, chia mảng nghiệp vụ, thống nhất tên gọi, dò chỗ lệch số liệu — PQN cử đầu mối 6 PM phối hợp); Bước 2 hoàn thiện 5 bản thiết kế (a) đến (e) gắn vào đủ 12 phân hệ rồi nghiệm thu theo Phụ lục 3.",
-      8: "Kiến trúc Data Lakehouse 5 lớp (Ingestion → Processing → Storage → Serving → Governance) kết hợp khung quản trị 2 cấp (TCT & ĐVTV) phân rõ 3 vai: Data Owner, Data Steward, Data Consumer.",
-      9: "Bấm lần lượt 4 tab (b) ESB → (c) ERD & Master Data → (d) SSO/RBAC → (e) Data Pipeline để trình bày nhanh yêu cầu kỹ thuật cốt lõi và deliverables nghiệm thu của Chương 3.",
-      10: "Đi sâu 12 phân hệ On-Prem (Chương 4). Phân hệ 1 (Ingestion) giải quyết đủ 5 loại nguồn thực tế — kể cả phần mềm đóng không có API (dùng CDC đọc Transaction Log) và báo cáo qua email; điều phối theo tải không làm treo nguồn (Airbyte/StreamSets/NiFi + Debezium/Maxwell).",
-      11: "Phân hệ 2 (Lakehouse On-Prem) dùng chuẩn mở S3 (MinIO) + Parquet + Apache Iceberg (ACID, snapshot/rollback, chịu hàng tỷ bản ghi). Phân hệ 3 (ESB — chỉ On-Prem) dùng Apache Camel / WSO2 / IBM App Connect để xóa kết nối 1:1 point-to-point.",
-      12: "Phân hệ 4 (MDM) có 10 chức năng cốt lõi tạo Golden Record. Bấm chọn CN 04 (Matching/Merging), CN 07 (Workflow phê duyệt) và CN 09 (Publishing — chức năng duy nhất lên Cloud) để minh họa. Giải pháp mở: IBM/SAP MDG hoặc tự phát triển chuẩn mở.",
-      13: "Phân hệ 5–6 siết phân quyền RBAC xuống tận bảng/cột/pipeline và tích hợp SSO trực tiếp Azure AD + MFA. Phân hệ 7 (Transform) hỗ trợ Batch & Streaming (windowing, watermark, late data) với Spark, Flink, Airflow, Presto/Trino.",
-      14: "Phân hệ 8 chốt Microsoft Power BI (Gateway Hybrid, RLS). Phân hệ 9 yêu cầu NLP Text-to-Data triển khai cục bộ tại On-Prem tránh rò rỉ. Phân hệ 10 chốt dứt khoát KHÔNG chạy ML On-Prem mà dùng Cloud-Native trên Microsoft Fabric.",
-      15: "Phân hệ 11 (SIEM — chạy riêng Node 7 cấu hình 32 vCPU / 256 GB RAM) giám sát đa định dạng log và phản ứng tự động. Phân hệ 12 (Metadata Governance) dùng OpenMetadata/Atlas/DataHub hỗ trợ Lineage cấp cột và Business Glossary.",
-      16: "So sánh Cloud nội địa vs Quốc tế (Chương 4 – II): khi dữ liệu nhạy cảm đã giữ tại On-Prem ở Việt Nam, Cloud nội địa bộc lộ 4 khoảng trống (Big Data/AI, Hybrid/OneLake shortcut, Purview Governance, SOC 2 Type II / ISO 27017) → chốt Cloud Quốc tế.",
-      17: "Trong 5 nền tảng Quốc tế, Microsoft Fabric đạt tuyệt đối 6/6 tiêu chí vì kế thừa trọn bộ M365, Power BI, Entra ID sẵn có tại PTSC và đồng bộ chiến lược dữ liệu PVN → chốt Microsoft Fabric cho GĐ 1 (2025–2027).",
-      18: "Chương 5 chọn hạ tầng On-Prem: Truyền thống rời rạc, HCI ép mua cả node gây lãng phí khi thiếu disk → chốt dHCI (HCI phân tách) cho phép mở rộng độc lập Compute và Storage, SAN hiệu năng cao, quản lý tập trung tích hợp AI.",
-      19: "Cụm 8 Node logic On-Prem (192 vCPU, 1.088 GB RAM, 40 TB → >200 TB, 15K–50K IOPS), đặc biệt Node 7 SIEM 256 GB RAM; độ trễ SSD ≤1ms, Metadata ≤0.5ms, Query ≤10ms; mạng 10GbE nội cụm ≤1–2ms.",
-      20: "Chiến lược lưu trữ đa bản sao: Raw Data lưu 3 bản tại VN (DC chính, DR site 2, On-Prem Platform — không tải ngược SXKD); Data Product lưu 2 bản (On-Prem + Cloud). Bắt buộc sao lưu liên tục CDP ≤10 giây và phát hiện ransomware thời gian thực.",
-      21: "Thiết kế chi tiết 6 lớp phần cứng & phần mềm lõi tại TCT: 2 Core Switch 25/100GbE VXLAN/EVPN, 4 Server Compute, 2 SAN, 192 license VMware vSphere Foundation (HA/FT/vMotion/Predictive DRS/Tanzu/HCX) và Veeam v12 Immutable chống ransomware.",
-      22: "Bảo mật chiều sâu 7 lớp cho 4 vùng dữ liệu (Public, Internal, Sensitive, Restricted) theo Luật ANM & ISO 27001, giữ audit log 6–12 tháng, DLP chặn gửi Excel nhạy cảm qua email cá nhân. Phòng DOC 9 chức năng với 16 màn hình ghép 55 inch.",
-      23: "Tổng hợp BOM cấp TCT (Phụ lục 2) với 4 tab tương tác. Nhấn mạnh với Lãnh đạo PQN: toàn bộ khối hạ tầng dHCI, phòng DOC và lõi Hybrid đồ sộ này là do TCT đầu tư sẵn làm hậu phương — từ Slide 24 mình đi thẳng vào phần của PTSC Quảng Ngãi.",
-      24: "Chuyển sang Phần 6 (trọng tâm của PTSC Quảng Ngãi). Giải thích khung L1–L4: PQN thuộc Nhóm 4 (có thể L3 hoặc L4, chốt sau GĐ2A). Kiến nghị GĐ đầu đi theo L3 Tenant (thuê phòng riêng trên Hub TCT, 0 mua dHCI mới, phù hợp quân số IT); chỉ lên L4 khi đủ 4 điều kiện bắt buộc.",
-      25: "Sơ đồ 3 tầng dự kiến của PQN theo L3 (bấm 3 nút lọc luồng): tại PQN chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ trên Dell R760xs + SD-WAN; E-Office & HRM dùng sẵn luồng TCT; trên Hub TCT có Landing Zone riêng do Data Owner PQN giữ nút Approve/Reject; mã chuẩn hồi lưu 2 chiều về FAST/MESX.",
-      26: "Bóc tách 6 hệ thống của PQN: 2 hệ dùng chung TCT (E-Office 4 API, HRM masking PII lương/CCCD) giúp giảm mạnh công tích hợp; 4 hệ riêng (FAST, MESX, Cảng, Bán hàng) lưu ý điểm nóng trùng mã vật tư (FAST↔MESX) và khách hàng (3 hệ), cùng yêu cầu kỹ thuật read-only/Transaction Log tránh lock giờ chốt sổ.",
-      27: "Phân vai con người ở L3 rất gọn cho PQN: Ban Giám đốc PQN là Cấp 3 (Data Owner — chỉ quản trị, duyệt 10/12 quy trình & có quyền dừng chia sẻ); Nghiệp vụ + IT PQN là Cấp 4; toàn bộ trực Hub 24/7 do Cấp 5 TCT gánh. Vận hành khép kín theo 3 nhịp & nguyên tắc SSOT (sửa tại nguồn).",
-      28: "Bài toán chi phí tham khảo (lưu ý nói rõ đây là ước tính thị trường cho 4 PM riêng, không phải báo giá PTSC): L3 (~6,5–8 tỷ Năm 1 + ~0,9–1,2 tỷ/năm) nhẹ hơn L4 (~19–21 tỷ Năm 1 + ~3,9–4,4 tỷ/năm) khoảng 24–26 tỷ sau 5 năm. Trình bày cơ chế chia vốn Phương án 3 và 3 điểm cần chốt minh bạch với TCT.",
-      29: "Slide trả lời thẳng câu hỏi Lãnh đạo: 'Team IT PQN cần làm gì?'. Bấm 2 tab để Lãnh đạo thấy rõ: nếu đi L3, Team IT làm gọn 3 mảng (mạng biên & VM Agent, chuẩn bị DB/PII 6 PM nguồn, vận hành Landing Zone & đối soát BI) và KHÔNG phải trực K8s/Storage 24/7 — còn bấm tab L4 sẽ thấy gánh nặng hạ tầng 24/7 vượt biên chế hiện tại.",
-      30: "GĐ 1 (Khảo sát): Để bản thiết kế không sót dữ liệu thực tế của PQN, đơn vị cần làm 3 việc: cử đủ bộ máy 6 PM × 3 người, kiểm kê kỹ thuật 4 PM riêng + dữ liệu ngầm/Excel/OT cân cảng, và đo băng thông SD-WAN + VM Dell R760xs.",
-      31: "GĐ 2A (Khớp nối thiết kế): Nhà thầu vẽ khung chung, PQN chốt 3 điểm bảo vệ quyền lợi: từ điển nghiệp vụ & quy chế duyệt Landing Zone (+ masking PII), quy chuẩn ESB (gồm 4 API E-Office), và Ma trận phân quyền RBAC nội bộ qua Azure AD + MFA.",
-      32: "GĐ 2B (Master Data & Pipeline): PQN xử lý 2 điểm nóng trùng mã (Vật tư FAST↔MESX, Khách hàng 3 hệ), kiểm tra PM nào hỗ trợ Dual-Code nhận mã chuẩn về, và thông báo giờ chốt sổ kế toán để thiết kế Pipeline chạy CDC/Batch không gây lock DB.",
-      33: "GĐ 3 (Triển khai & UAT): Team IT mở Firewall/mTLS, dựng 1–2 VM Agent, tạo tài khoản read-only/Transaction Log + tăng log retention; sau đó Key User đối soát khớp số liệu Power BI 100%, kiểm tra che PII và phân quyền RLS trước khi Go-Live.",
-      34: "GĐ 4–5 (Vận hành & Chốt TCT): Sau Go-Live chạy 3 nhịp với nguyên tắc SSOT (sai đâu sửa thẳng tại phần mềm gốc, không sửa tay Excel); song song GĐ 2A Ban Giám đốc & IT đàm phán chốt cấp L3, tỷ lệ % Phương án 3, license Open Source và SLA với TCT.",
-      35: "Ma trận Phân vai 1 trang: Ban Giám đốc (Cấp 3) giữ chủ trương & nút dừng; Nghiệp vụ/Key User (Cấp 4) làm sạch dữ liệu & duyệt Landing Zone; Team IT (Cấp 4) giữ mạng biên, Agent & quyền DB — toàn bộ hạ tầng lõi nặng nhất do TCT gánh.",
-      36: "Slide chốt buổi họp: trình bày hồ sơ khảo sát hiện trạng Team IT đã chuẩn bị, 5 câu hỏi kỹ thuật bắt buộc chốt với Đoàn TCT, và kính trình Ban Lãnh đạo PQN phê duyệt ngay 4 quyết định để đơn vị bước vào GĐ2A hoàn toàn chủ động."
+      6: "Slide bản đồ tổng quan theo đúng Hình 3.1 (trang 15/83) trước khi bóc 12 phân hệ: bấm lần lượt 3 chế độ (1. Đơn vị → Hub; 2. Publishing → Cloud; 3. SSO & Bảo mật) để người nghe hình dung ngay luồng dữ liệu từ Multi-site đơn vị qua WAN vào Landing Zone, qua ESB/Storage On-Prem rồi chỉ đẩy Data Products sạch lên Cloud Fabric.",
+      7: "Kiến trúc Hybrid phân vai 12 phân hệ cực kỳ rõ ràng (bấm 3 nút lọc trên sơ đồ SVG): ESB và SIEM chỉ chạy On-Prem; AI/ML chỉ chạy Cloud; MDM chạy đủ 10 chức năng ở On-Prem còn Cloud chỉ nhận chức năng #9 Publishing.",
+      8: "Chương 3 là bước 'vẽ bản thiết kế trước khi xây': Bước 1 Nhà thầu xuống khảo sát thực tế (kiểm kê phần mềm, chia mảng nghiệp vụ, thống nhất tên gọi, dò chỗ lệch số liệu — PQN cử đầu mối 6 PM phối hợp); Bước 2 hoàn thiện 5 bản thiết kế (a) đến (e) gắn vào đủ 12 phân hệ rồi nghiệm thu theo Phụ lục 3.",
+      9: "Kiến trúc Data Lakehouse 5 lớp (Ingestion → Processing → Storage → Serving → Governance) kết hợp khung quản trị 2 cấp (TCT & ĐVTV) phân rõ 3 vai: Data Owner, Data Steward, Data Consumer.",
+      10: "Bấm lần lượt 4 tab (b) ESB → (c) ERD & Master Data → (d) SSO/RBAC → (e) Data Pipeline để trình bày nhanh yêu cầu kỹ thuật cốt lõi và deliverables nghiệm thu của Chương 3.",
+      11: "Đi sâu 12 phân hệ On-Prem (Chương 4). Phân hệ 1 (Ingestion) giải quyết đủ 5 loại nguồn thực tế — kể cả phần mềm đóng không có API (dùng CDC đọc Transaction Log) và báo cáo qua email; điều phối theo tải không làm treo nguồn (Airbyte/StreamSets/NiFi + Debezium/Maxwell).",
+      12: "Phân hệ 2 (Lakehouse On-Prem) dùng chuẩn mở S3 (MinIO) + Parquet + Apache Iceberg (ACID, snapshot/rollback, chịu hàng tỷ bản ghi). Phân hệ 3 (ESB — chỉ On-Prem) dùng Apache Camel / WSO2 / IBM App Connect để xóa kết nối 1:1 point-to-point.",
+      13: "Phân hệ 4 (MDM) có 10 chức năng cốt lõi tạo Golden Record. Bấm chọn CN 04 (Matching/Merging), CN 07 (Workflow phê duyệt) và CN 09 (Publishing — chức năng duy nhất lên Cloud) để minh họa. Giải pháp mở: IBM/SAP MDG hoặc tự phát triển chuẩn mở.",
+      14: "Phân hệ 5–6 siết phân quyền RBAC xuống tận bảng/cột/pipeline và tích hợp SSO trực tiếp Azure AD + MFA. Phân hệ 7 (Transform) hỗ trợ Batch & Streaming (windowing, watermark, late data) với Spark, Flink, Airflow, Presto/Trino.",
+      15: "Phân hệ 8 chốt Microsoft Power BI (Gateway Hybrid, RLS). Phân hệ 9 yêu cầu NLP Text-to-Data triển khai cục bộ tại On-Prem tránh rò rỉ. Phân hệ 10 chốt dứt khoát KHÔNG chạy ML On-Prem mà dùng Cloud-Native trên Microsoft Fabric.",
+      16: "Phân hệ 11 (SIEM — chạy riêng Node 7 cấu hình 32 vCPU / 256 GB RAM) giám sát đa định dạng log và phản ứng tự động. Phân hệ 12 (Metadata Governance) dùng OpenMetadata/Atlas/DataHub hỗ trợ Lineage cấp cột và Business Glossary.",
+      17: "So sánh Cloud nội địa vs Quốc tế (Chương 4 – II): khi dữ liệu nhạy cảm đã giữ tại On-Prem ở Việt Nam, Cloud nội địa bộc lộ 4 khoảng trống (Big Data/AI, Hybrid/OneLake shortcut, Purview Governance, SOC 2 Type II / ISO 27017) → chốt Cloud Quốc tế.",
+      18: "Trong 5 nền tảng Quốc tế, Microsoft Fabric đạt tuyệt đối 6/6 tiêu chí vì kế thừa trọn bộ M365, Power BI, Entra ID sẵn có tại PTSC và đồng bộ chiến lược dữ liệu PVN → chốt Microsoft Fabric cho GĐ 1 (2025–2027).",
+      19: "Chương 5 chọn hạ tầng On-Prem: Truyền thống rời rạc, HCI ép mua cả node gây lãng phí khi thiếu disk → chốt dHCI (HCI phân tách) cho phép mở rộng độc lập Compute và Storage, SAN hiệu năng cao, quản lý tập trung tích hợp AI.",
+      20: "Cụm 8 Node logic On-Prem (192 vCPU, 1.088 GB RAM, 40 TB → >200 TB, 15K–50K IOPS), đặc biệt Node 7 SIEM 256 GB RAM; độ trễ SSD ≤1ms, Metadata ≤0.5ms, Query ≤10ms; mạng 10GbE nội cụm ≤1–2ms.",
+      21: "Chiến lược lưu trữ đa bản sao: Raw Data lưu 3 bản tại VN (DC chính, DR site 2, On-Prem Platform — không tải ngược SXKD); Data Product lưu 2 bản (On-Prem + Cloud). Bắt buộc sao lưu liên tục CDP ≤10 giây và phát hiện ransomware thời gian thực.",
+      22: "Thiết kế chi tiết 6 lớp phần cứng & phần mềm lõi tại TCT: 2 Core Switch 25/100GbE VXLAN/EVPN, 4 Server Compute, 2 SAN, 192 license VMware vSphere Foundation (HA/FT/vMotion/Predictive DRS/Tanzu/HCX) và Veeam v12 Immutable chống ransomware.",
+      23: "Bảo mật chiều sâu 7 lớp cho 4 vùng dữ liệu (Public, Internal, Sensitive, Restricted) theo Luật ANM & ISO 27001, giữ audit log 6–12 tháng, DLP chặn gửi Excel nhạy cảm qua email cá nhân. Phòng DOC 9 chức năng với 16 màn hình ghép 55 inch.",
+      24: "Tổng hợp BOM cấp TCT (Phụ lục 2) với 4 tab tương tác. Nhấn mạnh với Lãnh đạo PQN: toàn bộ khối hạ tầng dHCI, phòng DOC và lõi Hybrid đồ sộ này là do TCT đầu tư sẵn làm hậu phương — từ Slide 24 mình đi thẳng vào phần của PTSC Quảng Ngãi.",
+      25: "Chuyển sang Phần 6 (trọng tâm của PTSC Quảng Ngãi). Giải thích khung L1–L4: PQN thuộc Nhóm 4 (có thể L3 hoặc L4, chốt sau GĐ2A). Kiến nghị GĐ đầu đi theo L3 Tenant (thuê phòng riêng trên Hub TCT, 0 mua dHCI mới, phù hợp quân số IT); chỉ lên L4 khi đủ 4 điều kiện bắt buộc.",
+      26: "Sơ đồ 3 tầng dự kiến của PQN theo L3 (bấm 3 nút lọc luồng): tại PQN chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ trên Dell R760xs + SD-WAN; E-Office & HRM dùng sẵn luồng TCT; trên Hub TCT có Landing Zone riêng do Data Owner PQN giữ nút Approve/Reject; mã chuẩn hồi lưu 2 chiều về FAST/MESX.",
+      27: "Bóc tách 6 hệ thống của PQN: 2 hệ dùng chung TCT (E-Office 4 API, HRM masking PII lương/CCCD) giúp giảm mạnh công tích hợp; 4 hệ riêng (FAST, MESX, Cảng, Bán hàng) lưu ý điểm nóng trùng mã vật tư (FAST↔MESX) và khách hàng (3 hệ), cùng yêu cầu kỹ thuật read-only/Transaction Log tránh lock giờ chốt sổ.",
+      28: "Phân vai con người ở L3 rất gọn cho PQN: Ban Giám đốc PQN là Cấp 3 (Data Owner — chỉ quản trị, duyệt 10/12 quy trình & có quyền dừng chia sẻ); Nghiệp vụ + IT PQN là Cấp 4; toàn bộ trực Hub 24/7 do Cấp 5 TCT gánh. Vận hành khép kín theo 3 nhịp & nguyên tắc SSOT (sửa tại nguồn).",
+      29: "Bài toán chi phí tham khảo (lưu ý nói rõ đây là ước tính thị trường cho 4 PM riêng, không phải báo giá PTSC): L3 (~6,5–8 tỷ Năm 1 + ~0,9–1,2 tỷ/năm) nhẹ hơn L4 (~19–21 tỷ Năm 1 + ~3,9–4,4 tỷ/năm) khoảng 24–26 tỷ sau 5 năm. Trình bày cơ chế chia vốn Phương án 3 và 3 điểm cần chốt minh bạch với TCT.",
+      30: "Slide trả lời thẳng câu hỏi Lãnh đạo: 'Team IT PQN cần làm gì?'. Bấm 2 tab để Lãnh đạo thấy rõ: nếu đi L3, Team IT làm gọn 3 mảng (mạng biên & VM Agent, chuẩn bị DB/PII 6 PM nguồn, vận hành Landing Zone & đối soát BI) và KHÔNG phải trực K8s/Storage 24/7 — còn bấm tab L4 sẽ thấy gánh nặng hạ tầng 24/7 vượt biên chế hiện tại.",
+      31: "GĐ 1 (Khảo sát): Để bản thiết kế không sót dữ liệu thực tế của PQN, đơn vị cần làm 3 việc: cử đủ bộ máy 6 PM × 3 người, kiểm kê kỹ thuật 4 PM riêng + dữ liệu ngầm/Excel/OT cân cảng, và đo băng thông SD-WAN + VM Dell R760xs.",
+      32: "GĐ 2A (Khớp nối thiết kế): Nhà thầu vẽ khung chung, PQN chốt 3 điểm bảo vệ quyền lợi: từ điển nghiệp vụ & quy chế duyệt Landing Zone (+ masking PII), quy chuẩn ESB (gồm 4 API E-Office), và Ma trận phân quyền RBAC nội bộ qua Azure AD + MFA.",
+      33: "GĐ 2B (Master Data & Pipeline): PQN xử lý 2 điểm nóng trùng mã (Vật tư FAST↔MESX, Khách hàng 3 hệ), kiểm tra PM nào hỗ trợ Dual-Code nhận mã chuẩn về, và thông báo giờ chốt sổ kế toán để thiết kế Pipeline chạy CDC/Batch không gây lock DB.",
+      34: "GĐ 3 (Triển khai & UAT): Team IT mở Firewall/mTLS, dựng 1–2 VM Agent, tạo tài khoản read-only/Transaction Log + tăng log retention; sau đó Key User đối soát khớp số liệu Power BI 100%, kiểm tra che PII và phân quyền RLS trước khi Go-Live.",
+      35: "GĐ 4–5 (Vận hành & Chốt TCT): Sau Go-Live chạy 3 nhịp với nguyên tắc SSOT (sai đâu sửa thẳng tại phần mềm gốc, không sửa tay Excel); song song GĐ 2A Ban Giám đốc & IT đàm phán chốt cấp L3, tỷ lệ % Phương án 3, license Open Source và SLA với TCT.",
+      36: "Ma trận Phân vai 1 trang: Ban Giám đốc (Cấp 3) giữ chủ trương & nút dừng; Nghiệp vụ/Key User (Cấp 4) làm sạch dữ liệu & duyệt Landing Zone; Team IT (Cấp 4) giữ mạng biên, Agent & quyền DB — toàn bộ hạ tầng lõi nặng nhất do TCT gánh.",
+      37: "Slide chốt buổi họp: trình bày hồ sơ khảo sát hiện trạng Team IT đã chuẩn bị, 5 câu hỏi kỹ thuật bắt buộc chốt với Đoàn TCT, và kính trình Ban Lãnh đạo PQN phê duyệt ngay 4 quyết định để đơn vị bước vào GĐ2A hoàn toàn chủ động."
     };
 
     // Build Acts & Jump Menu dynamically
@@ -5281,7 +5491,32 @@
       document.getElementById('s4CostView').style.display = mode === 'cost' ? 'flex' : 'none';
     }
 
-    // Slide 5: Hybrid SVG highlight
+    // Slide 6 (Hình 3.1): Interactive Hybrid Overview highlight
+    function highlightHinh31(mode) {
+      const svg = document.getElementById('h31Svg');
+      const btns = document.querySelectorAll('#h31Btns .pill-btn');
+      const map = { all: 0, site: 1, cloud: 2, sec: 3 };
+      btns.forEach((b, i) => b.classList.toggle('active', i === map[mode]));
+      const els = svg.querySelectorAll('.d-node, .d-edge');
+      els.forEach((el) => el.classList.remove('hl'));
+      const info = document.getElementById('h31Info');
+      if (mode === 'all') {
+        svg.classList.remove('svg-dim');
+        info.innerHTML = '<strong>Toàn cảnh Hình 3.1:</strong> Các đơn vị thành viên (Multi-site) giữ nguyên phần mềm, đẩy dữ liệu qua <strong>WAN → Landing Zone → ESB/Ingestion → Storage &amp; MDM On-Prem CQTCT</strong>; chỉ dữ liệu sạch (<strong>Publishing Data Products</strong>) mới lên <strong>Cloud Fabric</strong>. Toàn bộ xác thực thống nhất qua <strong>Single Sign-on / Azure AD</strong>.';
+        return;
+      }
+      svg.classList.add('svg-dim');
+      svg.querySelectorAll(`[data-h31="${mode}"]`).forEach((el) => el.classList.add('hl'));
+      if (mode === 'site') {
+        info.innerHTML = '<strong>1 · Luồng Đơn vị (Multi-site) → Hub On-Prem:</strong> Phần mềm tại đơn vị (ERP, FAST, MESX, Cảng, HRM, EOF) đẩy dữ liệu qua <strong>WAN</strong> vào <strong>Landing Zone riêng</strong> để kiểm duyệt, sau đó qua <strong>ESB / Ingestion (API, MQ, CDC)</strong> vào <strong>Lakehouse &amp; MDM On-Prem CQTCT</strong>.';
+      } else if (mode === 'cloud') {
+        info.innerHTML = '<strong>2 · Publishing Data Products → Cloud:</strong> Tuyệt đối không đưa dữ liệu thô lên mây — chỉ <strong>Data Products đã làm sạch &amp; chuẩn hóa</strong> mới đẩy lên <strong>On-Cloud (Fabric)</strong> phục vụ Power BI, Copilot Text-to-Data, AI/ML Cloud-Native và Data Sharing.';
+      } else {
+        info.innerHTML = '<strong>3 · Định danh SSO &amp; Bảo mật xuyên suốt:</strong> Người dùng nội bộ (LAN/WAN) và từ xa (Internet) đều xác thực qua <strong>Single Sign-on / Azure AD</strong>; mọi thao tác được theo dõi bởi <strong>Metadata &amp; Governance</strong> và <strong>Security &amp; Monitoring (SIEM)</strong>.';
+      }
+    }
+
+    // Slide 7: Hybrid SVG highlight
     function highlightHybrid(mode) {
       const svg = document.getElementById('hybridSvg');
       const btns = document.querySelectorAll('#s5FlowBtns .pill-btn');
