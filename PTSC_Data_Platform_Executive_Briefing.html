@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTSC Data Platform — Deployment Direction at PTSC Quang Ngai (Executive Briefing)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+
+    :root {
+      --navy-950: #071931;
+      --navy-900: #0B2545;
+      --navy-800: #133B6D;
+      --blue-700: #1D4ED8;
+      --blue-600: #2563EB;
+      --blue-50: #EFF6FF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-300: #CBD5E1;
+      --slate-500: #64748B;
+      --slate-700: #334155;
+      --slate-900: #0F172A;
+      --ok-700: #047857;
+      --ok-50: #ECFDF5;
+      --ok-200: #A7F3D0;
+      --warn-700: #B45309;
+      --warn-50: #FFFBEB;
+      --warn-200: #FDE68A;
+      --danger-700: #B91C1C;
+      --danger-50: #FEF2F2;
+      --danger-200: #FECACA;
+      --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --pad-x: clamp(22px, 3vw, 48px);
+      --pad-y: clamp(14px, 1.8vh, 22px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
+      background: var(--slate-50); color: var(--slate-900);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+
+    .deck { position: relative; width: 100vw; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+    .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 4px; background: var(--slate-200); z-index: 60; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--navy-900), var(--blue-600)); transition: width 0.28s ease; }
+
+    .stage { position: relative; flex: 1 1 auto; min-height: 0; width: 100%; overflow: hidden; }
+    .slide {
+      position: absolute; inset: 0;
+      padding: var(--pad-y) var(--pad-x) 10px;
+      display: none; flex-direction: column; gap: 12px;
+      overflow: hidden; background: var(--slate-50);
+    }
+    .slide.active { display: flex; }
+
+    /* Hero Cover Slide: Deep PTSC Navy */
+    .slide.is-hero {
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-900) 58%, var(--navy-800) 100%);
+      color: #F8FAFC;
+      justify-content: center;
+      padding: clamp(24px, 3vw, 48px);
+    }
+    .cover-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: clamp(20px, 3vw, 44px);
+      align-items: center; height: 100%;
+    }
+    .cover-left { display: flex; flex-direction: column; gap: 16px; }
+    .cover-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; width: fit-content;
+      padding: 6px 13px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.24);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: #93C5FD;
+    }
+    .cover-title {
+      margin: 0; font-size: clamp(28px, 3.2vw, 46px); font-weight: 800; line-height: 1.14; letter-spacing: -0.02em; color: #FFFFFF;
+    }
+    .cover-title-accent { display: block; color: #FBBF24; margin-top: 6px; font-size: clamp(22px, 2.3vw, 33px); font-weight: 700; }
+    .cover-sub {
+      margin: 0; font-size: clamp(14px, 1.3vw, 17px); line-height: 1.5; color: #CBD5E1; max-width: 60ch;
+      padding-left: 14px; border-left: 3px solid #FBBF24;
+    }
+    .cover-right {
+      background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .hero-kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .hero-kpi {
+      background: rgba(7, 25, 49, 0.65); border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .hero-kpi .num { font-size: 22px; font-weight: 800; color: #FFFFFF; line-height: 1.1; }
+    .hero-kpi .lbl { font-size: 11.5px; color: #CBD5E1; margin-top: 4px; }
+    .hero-kpi.gold .num { color: #FBBF24; }
+    .hero-kpi.mint .num { color: #34D399; }
+
+    /* Content Slide Header */
+    .header-band {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 16px;
+      padding-bottom: 10px; border-bottom: 2px solid var(--slate-200); flex-shrink: 0;
+    }
+    .headline-group { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .q-kicker {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
+      color: var(--blue-700); text-transform: uppercase;
+    }
+    .slide-h1 {
+      margin: 0; font-size: clamp(20px, 2vw, 27px); font-weight: 800; line-height: 1.18;
+      color: var(--navy-900); letter-spacing: -0.015em;
+    }
+    .slide-h1 .c-blue { color: var(--blue-700); }
+    .slide-h1 .c-ok { color: var(--ok-700); }
+    .slide-h1 .c-warn { color: var(--warn-700); }
+    .slide-sub { margin: 0; font-size: 13px; color: var(--slate-500); font-weight: 500; }
+
+    /* Status Badges (Strict Epistemic Marking) */
+    .status-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex-shrink: 0; }
+    .status-tag {
+      display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 6px;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
+      white-space: nowrap; border: 1px solid;
+    }
+    .status-tag.confirmed { color: var(--ok-700); background: var(--ok-50); border-color: var(--ok-200); }
+    .status-tag.proposed { color: var(--blue-700); background: var(--blue-50); border-color: #BFDBFE; }
+    .status-tag.assumed { color: var(--warn-700); background: var(--warn-50); border-color: var(--warn-200); }
+    .status-tag.verify { color: var(--danger-700); background: var(--danger-50); border-color: var(--danger-200); }
+    .slide.is-hero .status-tag.confirmed { color: #6EE7B7; background: rgba(16, 185, 129, 0.16); border-color: rgba(110, 231, 183, 0.4); }
+    .slide.is-hero .status-tag.proposed { color: #93C5FD; background: rgba(59, 130, 246, 0.2); border-color: rgba(147, 197, 253, 0.45); }
+    .slide.is-hero .status-tag.verify { color: #FDE68A; background: rgba(245, 158, 11, 0.18); border-color: rgba(253, 230, 138, 0.45); }
+
+    /* Body & Cards */
+    .slide-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; flex: 1 1 auto; min-height: 0; }
+    .grid-2-wide { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px; flex: 1 1 auto; min-height: 0; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; flex: 1 1 auto; min-height: 0; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; flex: 1 1 auto; min-height: 0; }
+
+    .card {
+      background: #FFFFFF; border: 1px solid var(--slate-200); border-radius: 12px;
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 10px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04); min-height: 0;
+    }
+    .card.top-blue { border-top: 4px solid var(--blue-700); }
+    .card.top-navy { border-top: 4px solid var(--navy-900); }
+    .card.top-ok { border-top: 4px solid var(--ok-700); }
+    .card.top-warn { border-top: 4px solid var(--warn-700); }
+    .card.top-danger { border-top: 4px solid var(--danger-700); }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding-bottom: 8px; border-bottom: 1px solid var(--slate-100);
+      font-size: 14.5px; font-weight: 700; color: var(--navy-900);
+    }
+    .card-tag { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--slate-500); text-transform: uppercase; }
+
+    .exec-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .exec-list li {
+      position: relative; padding-left: 16px; font-size: 13px; line-height: 1.46; color: var(--slate-700);
+    }
+    .exec-list li::before {
+      content: ""; position: absolute; left: 0; top: 7px; width: 6px; height: 6px; border-radius: 50%; background: var(--blue-600);
+    }
+    .exec-list.ok li::before { background: var(--ok-700); }
+    .exec-list.warn li::before { background: var(--warn-700); }
+    .exec-list.danger li::before { background: var(--danger-700); }
+    .exec-list li strong { color: var(--navy-900); }
+
+    .sub-box {
+      background: var(--slate-50); border: 1px solid var(--slate-200); border-left: 4px solid var(--blue-700);
+      border-radius: 8px; padding: 10px 12px;
+    }
+    .sub-box.ok { background: var(--ok-50); border-color: var(--ok-200); border-left-color: var(--ok-700); }
+    .sub-box.warn { background: var(--warn-50); border-color: var(--warn-200); border-left-color: var(--warn-700); }
+    .sub-box.danger { background: var(--danger-50); border-color: var(--danger-200); border-left-color: var(--danger-700); }
+    .sub-box h4 { margin: 0 0 4px; font-size: 13px; font-weight: 700; color: var(--navy-900); }
+    .sub-box p { margin: 0; font-size: 12.2px; line-height: 1.44; color: var(--slate-700); }
+
+    .callout {
+      padding: 10px 14px; border-radius: 8px; border: 1px solid #BFDBFE; background: var(--blue-50);
+      border-left: 4px solid var(--blue-700); font-size: 12.6px; line-height: 1.45; color: var(--navy-900);
+    }
+    .callout.ok { background: var(--ok-50); border-color: var(--ok-200); border-left-color: var(--ok-700); }
+    .callout.warn { background: var(--warn-50); border-color: var(--warn-200); border-left-color: var(--warn-700); }
+    .callout.danger { background: var(--danger-50); border-color: var(--danger-200); border-left-color: var(--danger-700); }
+
+    .stat-tile {
+      background: #FFFFFF; border: 1px solid var(--slate-200); border-radius: 10px;
+      padding: 12px 14px; text-align: left;
+    }
+    .stat-tile .big { font-size: clamp(22px, 2vw, 28px); font-weight: 800; color: var(--blue-700); line-height: 1.1; }
+    .stat-tile.ok .big { color: var(--ok-700); }
+    .stat-tile.warn .big { color: var(--warn-700); }
+    .stat-tile .tit { font-size: 12.5px; font-weight: 700; color: var(--navy-900); margin-top: 4px; }
+    .stat-tile .desc { font-size: 11.8px; color: var(--slate-500); margin-top: 3px; line-height: 1.38; }
+
+    .exec-table { width: 100%; border-collapse: collapse; font-size: 12.4px; }
+    .exec-table th {
+      text-align: left; padding: 8px 10px; background: var(--navy-900); color: #FFFFFF;
+      font-weight: 700; font-size: 11.5px;
+    }
+    .exec-table th:first-child { border-top-left-radius: 6px; }
+    .exec-table th:last-child { border-top-right-radius: 6px; }
+    .exec-table td {
+      padding: 8px 10px; border-bottom: 1px solid var(--slate-200); color: var(--slate-700); vertical-align: top; line-height: 1.4;
+    }
+    .exec-table td strong { color: var(--navy-900); }
+    .exec-table tr:nth-child(even) td { background: var(--slate-50); }
+    .exec-table .hl-col { background: var(--ok-50) !important; font-weight: 600; color: var(--navy-900); }
+
+    .chart-box { position: relative; flex: 1 1 auto; min-height: 165px; width: 100%; }
+    .svg-wrap {
+      flex: 1 1 auto; min-height: 0; background: #FFFFFF; border: 1px solid var(--slate-200);
+      border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: center;
+    }
+    .svg-wrap svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+
+    code {
+      font-family: var(--font-mono); font-size: 0.9em; background: var(--slate-100);
+      border: 1px solid var(--slate-200); padding: 1px 5px; border-radius: 4px; color: var(--navy-900);
+    }
+
+    /* Bottom Navigation Chrome */
+    .bottom-bar {
+      height: 52px; flex-shrink: 0; background: #FFFFFF; border-top: 1px solid var(--slate-200);
+      padding: 0 var(--pad-x); display: flex; align-items: center; justify-content: space-between; gap: 12px; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex-shrink: 0; }
+    .brand-logo { height: 28px; width: auto; object-fit: contain; border-radius: 4px; }
+    .brand-tag { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--navy-900); letter-spacing: 0.05em; white-space: nowrap; }
+
+    .act-trail { display: flex; align-items: center; gap: 3px; overflow-x: auto; scrollbar-width: none; min-width: 0; flex: 1 1 auto; }
+    .act-crumb {
+      border: none; background: transparent; cursor: pointer; padding: 4px 7px; border-radius: 5px;
+      font-family: var(--font-mono); font-size: 9.8px; font-weight: 700; color: var(--slate-500); white-space: nowrap;
+    }
+    .act-crumb:hover { background: var(--slate-100); color: var(--navy-900); }
+    .act-crumb.is-active { background: var(--navy-900); color: #FFFFFF; }
+    .trail-sep { color: var(--slate-300); font-size: 12px; }
+
+    .nav-cluster { position: relative; display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .nav-btn {
+      width: 32px; height: 32px; border-radius: 6px; border: 1px solid var(--slate-300);
+      background: #FFFFFF; color: var(--navy-900); font-size: 14px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    }
+    .nav-btn:hover { background: var(--slate-100); border-color: var(--navy-900); }
+    .page-readout { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: var(--navy-900); min-width: 56px; text-align: center; }
+
+    .jump-menu {
+      position: absolute; right: 0; bottom: 44px; width: 390px; max-height: 420px; overflow-y: auto;
+      background: #FFFFFF; border: 1px solid var(--slate-300); border-radius: 10px; padding: 8px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.18); z-index: 80;
+    }
+    .jump-group { padding: 6px 8px 3px; font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--blue-700); }
+    .jump-item {
+      width: 100%; border: none; background: transparent; text-align: left; padding: 6px 8px; border-radius: 6px;
+      display: flex; gap: 8px; align-items: center; cursor: pointer; font-family: var(--font-sans); font-size: 12px; color: var(--slate-700);
+    }
+    .jump-item:hover { background: var(--slate-100); color: var(--navy-900); }
+    .jump-item.is-active { background: var(--navy-900); color: #FFFFFF; font-weight: 600; }
+    .jump-item .idx { font-family: var(--font-mono); font-size: 11px; opacity: 0.75; min-width: 22px; }
+
+    .notes-drawer {
+      position: fixed; right: 20px; bottom: 64px; width: 460px; max-width: calc(100vw - 40px);
+      background: var(--navy-900); color: #F8FAFC; border: 1px solid var(--navy-800); border-radius: 10px;
+      box-shadow: 0 16px 40px rgba(7, 25, 49, 0.35); z-index: 75; overflow: hidden;
+    }
+    .notes-head {
+      padding: 9px 14px; background: var(--navy-950); display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: #FBBF24;
+    }
+    .notes-body { padding: 12px 14px; font-size: 12.8px; line-height: 1.5; color: #E2E8F0; }
+
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <div class="progress-track"><div class="progress-fill" id="progressBar"></div></div>
+    <main class="stage" id="stage">
+
+      <!-- S01: COVER -->
+      <section class="slide active is-hero" data-slide="1" data-act="1 · BỐI CẢNH &amp; GIÁ TRỊ"
+        data-title="Trang bìa: Định hướng Triển khai PTSC Data Platform tại Quảng Ngãi">
+        <div class="cover-grid">
+          <div class="cover-left">
+            <div class="cover-eyebrow">BÁO CÁO BAN GIÁM ĐỐC &amp; TRƯỞNG CÁC PHÒNG BAN · PTSC QUẢNG NGÃI</div>
+            <div>
+              <h1 class="cover-title">
+                PTSC Data Platform
+                <span class="cover-title-accent">Định hướng Triển khai tại PTSC Quảng Ngãi</span>
+              </h1>
+              <p class="cover-sub" style="margin-top:16px;">
+                Hiểu đúng giá trị quản trị · Minh bạch chủ quyền dữ liệu · Định hướng phương án tham gia &amp; thống nhất đầu mối phối hợp
+              </p>
+            </div>
+            <div class="status-row">
+              <span class="status-tag confirmed">CĂN CỨ HỒ SƠ TCT 07/2025</span>
+              <span class="status-tag proposed">ĐỀ XUẤT: PHÂN VÙNG RIÊNG TRÊN HUB TCT</span>
+              <span class="status-tag verify">CHỐT CẤP &amp; CHI PHÍ TẠI GĐ2A</span>
+            </div>
+            <div style="font-size:12.5px; color:#94A3B8;">
+              Trình bày: <strong style="color:#FFFFFF;">Ban Dự án CĐS &amp; Bộ phận CNTT — PTSC Quảng Ngãi</strong> · Phím <code>N</code> xem gợi ý nói, <code>G</code> nhảy nhanh slide
+            </div>
+          </div>
+          <aside class="cover-right">
+            <div style="font-family:var(--font-mono); font-size:11px; font-weight:700; color:#93C5FD; letter-spacing:0.06em;">4 TRỌNG TÂM BUỔI BÁO CÁO</div>
+            <div class="hero-kpi-grid">
+              <div class="hero-kpi"><div class="num">01 · Giá trị</div><div class="lbl">Bỏ ghép Excel thủ công, có số liệu điều hành tức thời &amp; tin cậy</div></div>
+              <div class="hero-kpi mint"><div class="num">02 · Chủ quyền</div><div class="lbl">Dữ liệu gốc ở VN; Ban GĐ PQN giữ nút duyệt trước khi chia sẻ</div></div>
+              <div class="hero-kpi gold"><div class="num">03 · Phù hợp</div><div class="lbl">Kiến nghị hướng L3: giữ nguyên phần mềm, không phải mua cụm máy chủ lớn</div></div>
+              <div class="hero-kpi"><div class="num">04 · Hành động</div><div class="lbl">Xin phê duyệt 4 nội dung để PQN chủ động làm việc với Đoàn TCT</div></div>
+            </div>
+            <div style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:8px; padding:10px 12px; font-size:12px; color:#E2E8F0; line-height:1.45;">
+              <strong style="color:#FBBF24;">Lưu ý minh bạch:</strong> Phương án tham gia (L3 vs L4) và tỷ lệ chia chi phí hiện là <strong>đề xuất kiến nghị</strong>; con số chính thức sẽ chốt sau khảo sát GĐ2A với Tổng công ty.
+            </div>
+          </aside>
+        </div>
+      </section>
+      <!-- S02: BỐI CẢNH & LÝ DO BẮT BUỘC MỞ RỘNG -->
+      <section class="slide" data-slide="2" data-act="1 · BỐI CẢNH &amp; GIÁ TRỊ"
+        data-title="Bối cảnh CĐS của Tổng công ty &amp; Lý do Mở rộng xuống Đơn vị">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">1 · BỐI CẢNH &amp; SỰ CẦN THIẾT TỪ TỔNG CÔNG TY</div>
+            <h1 class="slide-h1">Tổng công ty đã xong <span class="c-blue">Giai đoạn 1</span> — Vì sao cần <span class="c-ok">Mở rộng về Đơn vị</span>?</h1>
+            <p class="slide-sub">Dữ liệu sản xuất kinh doanh nằm ở đơn vị · Yêu cầu CĐS Mức 3–5 · Tuân thủ 4 Luật mới 2025–2026</p>
+          </div>
+          <span class="status-tag confirmed">ĐÃ XÁC NHẬN · ĐỊNH HƯỚNG TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card top-blue">
+              <div class="card-head"><span>1. Nền tảng TCT đã Xây xong</span><span class="card-tag">GIAI ĐOẠN 1</span></div>
+              <ul class="exec-list">
+                <li><strong>Hạ tầng &amp; chuẩn chung đã sẵn sàng:</strong> TCT đã đầu tư nền tảng dữ liệu tập trung tại Văn phòng TCT cùng bộ tiêu chuẩn dùng chung.</li>
+                <li><strong>Chưa nối tới Công ty con / Đơn vị:</strong> Phạm vi GĐ1 mới dừng ở cơ quan TCT — nếu không mở rộng, giá trị chỉ dừng ở văn phòng tổng công ty.</li>
+                <li><strong>Thời điểm tối ưu:</strong> Nối tiếp ngay sau GĐ1 để kế thừa toàn bộ chuẩn chung, nhanh và tiết kiệm hơn đơn vị tự làm lẻ.</li>
+              </ul>
+            </div>
+            <div class="card top-ok">
+              <div class="card-head"><span>2. Yêu cầu Quản trị &amp; CĐS Mức 3–5</span><span class="card-tag">SXKD THỰC TẾ</span></div>
+              <ul class="exec-list ok">
+                <li><strong>Phần lớn dữ liệu nằm ở đơn vị:</strong> Hoạt động cảng, cơ khí, dịch vụ kỹ thuật tại Quảng Ngãi tạo ra dữ liệu gốc hàng ngày.</li>
+                <li><strong>CĐS Mức 3:</strong> Đòi hỏi số liệu tổng hợp nhanh, chính xác tức thời — không thể tiếp tục ghép Excel bằng sức người.</li>
+                <li><strong>CĐS Mức 4–5:</strong> Muốn ứng dụng AI phân tích dự báo hay kết nối tự động về Tập đoàn PVN, bắt buộc phải có nền tảng dữ liệu thống nhất.</li>
+              </ul>
+            </div>
+            <div class="card top-warn">
+              <div class="card-head"><span>3. Áp lực Tuân thủ 4 Luật Mới</span><span class="card-tag">2025 – 2026</span></div>
+              <ul class="exec-list warn">
+                <li><strong>Luật Bảo vệ Dữ liệu Cá nhân 91/2025</strong> (hiệu lực 01/01/2026): Siết chặt kiểm soát hồ sơ nhân sự, lương, CCCD và báo cáo sự cố 72h.</li>
+                <li><strong>Luật Dữ liệu 60/2024 &amp; Luật ANM 2025:</strong> Yêu cầu phân loại dữ liệu quan trọng, giữ dữ liệu gốc trong nước &amp; lưu vết truy cập.</li>
+                <li><strong>Luật CĐS (12/2025):</strong> Không đầu tư trùng lặp các hệ thống dùng chung đã có trên Tổng công ty.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Điểm lưu ý rà soát với TCT:</strong> Tài liệu Hội thảo nêu GĐ1 đã tích hợp <code>8 phần mềm / 35 quy trình / 50 API</code>, còn danh mục đầu tư ghi <code>4 PM TCT + 1 ĐVTV</code> — Team IT sẽ xác minh tiến độ vận hành thực tế của TCT tại buổi khảo sát GĐ2A.
+          </div>
+        </div>
+      </section>
+      <!-- S03: THỰC TRẠNG DỮ LIỆU & 3 ĐIỂM NGHẼN -->
+      <section class="slide" data-slide="3" data-act="1 · BỐI CẢNH &amp; GIÁ TRỊ"
+        data-title="Thực trạng Dữ liệu Hiện tại: 3 Điểm nghẽn Điều hành">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">2 · VẤN ĐỀ THỰC TẾ TRONG QUẢN LÝ &amp; KHAI THÁC DỮ LIỆU</div>
+            <h1 class="slide-h1">3 Điểm nghẽn Khi Chưa có Nền tảng Dữ liệu Tập trung</h1>
+            <p class="slide-sub">Phần mềm rời rạc · Ghép báo cáo thủ công chậm trễ · Lệch mã danh mục giữa các phòng ban</p>
+          </div>
+          <span class="status-tag verify">CẦN XÁC MINH DANH MỤC 4 PM RIÊNG PQN</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card top-navy">
+              <div class="card-head"><span>01 · Dữ liệu phân mảnh từng phòng ban</span><span class="card-tag">Ốc đảo dữ liệu</span></div>
+              <p style="margin:0; font-size:13px; color:var(--slate-700); line-height:1.5;">
+                PTSC Quảng Ngãi đang dùng <strong>2 hệ thống chung của TCT</strong> (<em>E-Office, HRM</em>) và <strong>4 phần mềm nghiệp vụ riêng</strong> (<em>Cảng, Kế toán FAST, Vật tư MESX, cùng phần mềm Bán hàng hoặc HSEQ*</em>).
+              </p>
+              <div class="sub-box warn" style="margin-top:auto;">
+                <h4>*Cần rà soát lại danh mục thực tế</h4>
+                <p>Hồ sơ hiện có sự không đồng nhất giữa các trang (<code>HSEQ</code> ở phần đầu vs <code>Bán hàng</code> ở phần chi tiết) — sẽ kiểm kê đủ khi khảo sát.</p>
+              </div>
+            </div>
+            <div class="card top-warn">
+              <div class="card-head"><span>02 · Tổng hợp báo cáo thủ công</span><span class="card-tag">310 BÁO CÁO / TOÀN PTSC</span></div>
+              <p style="margin:0; font-size:13px; color:var(--slate-700); line-height:1.5;">
+                Toàn PTSC hiện duy trì tới <strong>310 báo cáo tổng hợp thủ công bằng Excel</strong>. Mỗi kỳ chốt số liệu gửi Ban Giám đốc hay TCT, các phòng phải xuất file rồi ghép tay.
+              </p>
+              <div class="sub-box" style="margin-top:auto;">
+                <h4>Hệ quả điều hành</h4>
+                <p>Chậm nhịp ra quyết định, tốn nhân lực đối chiếu cuối tháng, khó xem chuỗi dữ liệu lịch sử 5–10 năm xuyên phòng ban.</p>
+              </div>
+            </div>
+            <div class="card top-danger">
+              <div class="card-head"><span>03 · Lệch mã danh mục giữa các hệ</span><span class="card-tag">VÍ DỤ MINH HỌA</span></div>
+              <p style="margin:0; font-size:13px; color:var(--slate-700); line-height:1.5;">
+                Cùng một đối tác hoặc vật tư, mỗi phần mềm tự đặt một mã khác nhau nên báo cáo tổng hợp dễ bị trùng hoặc lệch số liệu.
+              </p>
+              <div class="sub-box danger" style="margin-top:auto;">
+                <h4>Ví dụ minh họa (không phải mã thật)</h4>
+                <p>Một nhà cung cấp có thể mang mã <code>NCC-001</code> bên kế toán FAST nhưng lại là <code>KH-118</code> bên MESX — nếu không chuẩn hóa, lãnh đạo không nhìn được tổng chi/doanh thu thực của đối tác đó.</p>
+              </div>
+            </div>
+          </div>
+          <div class="callout warn">
+            <strong>Nhấn mạnh từ quy chế TCT:</strong> Nếu vẫn tiếp tục gửi file Excel nhạy cảm qua email cá nhân hoặc chat nội bộ để ghép báo cáo, đơn vị đối mặt rủi ro rò rỉ dữ liệu theo Luật Bảo vệ Dữ liệu Cá nhân 91/2025.
+          </div>
+        </div>
+      </section>
+      <!-- S04: DATA PLATFORM LÀ GÌ & GIÁ TRỊ MANG LẠI -->
+      <section class="slide" data-slide="4" data-act="1 · BỐI CẢNH &amp; GIÁ TRỊ"
+        data-title="Data Platform là gì &amp; 4 Giá trị Thiết thực cho PTSC Quảng Ngãi">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">3 &amp; 4 · HIỂU ĐÚNG BẢN CHẤT &amp; GIÁ TRỊ CHO HOẠT ĐỘNG QUẢN LÝ</div>
+            <h1 class="slide-h1">Data Platform là gì? — <span class="c-blue">Không thay phần mềm cũ</span>, chỉ <span class="c-ok">Hợp nhất Sạch Dữ liệu</span></h1>
+            <p class="slide-sub">Chuẩn 6 chữ vàng: Đúng · Đủ · Sạch · Sống · Thống nhất · Dùng chung — Mở khóa báo cáo điều hành tức thời</p>
+          </div>
+          <span class="status-tag confirmed">ĐÃ XÁC NHẬN · ĐỊNH HƯỚNG TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide">
+            <div class="card top-blue">
+              <div class="card-head"><span>Hiểu bằng Ngôn ngữ Nghiệp vụ</span><span class="card-tag">KHÔNG THAY FAST / MESX / CẢNG</span></div>
+              <div class="sub-box">
+                <h4>1. Không phải phần mềm tác nghiệp mới</h4>
+                <p>CBNV các phòng vẫn làm việc hằng ngày trên <strong>FAST, MESX, Cảng, E-Office, HRM</strong> như bình thường — không thay đổi thói quen thao tác hay phần mềm đã đầu tư.</p>
+              </div>
+              <div class="sub-box ok">
+                <h4>2. Là "Kho tổng hợp &amp; Trạm trung chuyển" ở phía sau</h4>
+                <p>Tự động thu thập số liệu từ 6 phần mềm, rà soát trùng/lỗi, ghép về <strong>1 bộ mã chuẩn chung</strong> (khách hàng, nhà cung cấp, vật tư, hợp đồng, tài sản…), tạo ra <strong>Một nguồn sự thật duy nhất (SSOT)</strong>.</p>
+              </div>
+              <div class="sub-box warn">
+                <h4>3. Khác biệt cốt lõi với gửi file Excel</h4>
+                <p>Dữ liệu tự động cập nhật có kiểm soát, <strong>truy vết rõ ràng con số đến từ phòng nào, ngày nào</strong>, và dữ liệu gốc luôn giữ an toàn trong lãnh thổ Việt Nam.</p>
+              </div>
+            </div>
+            <div class="card top-ok">
+              <div class="card-head"><span>4 Giá trị Cho Điều hành &amp; Phòng ban</span><span class="card-tag">TÁC ĐỘNG QUẢN TRỊ</span></div>
+              <ul class="exec-list ok">
+                <li><strong>Dashboard điều hành tức thời cho Ban Giám đốc:</strong> Theo dõi liên thông tài chính – công nợ – vật tư – khai thác cảng (<em>hiệu suất bến, thời gian quay vòng tàu, sản lượng thông qua, ngày an toàn</em>) mà không chờ ghép Excel.</li>
+                <li><strong>Giảm mạnh công sức báo cáo lặp lại:</strong> Nhập 1 lần dùng chung giữa các phần mềm, chấm dứt cảnh gõ lại số liệu nhiều nơi.</li>
+                <li><strong>Minh bạch trách nhiệm dữ liệu:</strong> Sai ở khâu nào sửa thẳng tại phần mềm gốc của khâu đó, mọi phòng nhìn cùng một con số thống nhất.</li>
+                <li><strong>An toàn pháp lý mặc định:</strong> Bảo vệ thông tin cá nhân, kiểm soát chặt ai được xem gì và lưu dấu 100% lịch sử truy cập.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- S05: MÔ HÌNH TỔNG THỂ DỄ HIỂU (3 TRẠM DỮ LIỆU) -->
+      <section class="slide" data-slide="5" data-act="2 · MÔ HÌNH &amp; VỊ TRÍ PQN"
+        data-title="Mô hình Kiến trúc Tổng thể: 3 Trạm Dữ liệu An toàn của PTSC">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">5 · MÔ HÌNH TỔNG THỂ Ở MỨC DỄ HIỂU (MÔ HÌNH LAI HYBRID)</div>
+            <h1 class="slide-h1">Cách Dữ liệu Di chuyển: <span class="c-blue">Từ Đơn vị</span> → <span class="c-ok">Trung tâm Nội bộ VN</span> → <span class="c-warn">Báo cáo Lãnh đạo</span></h1>
+            <p class="slide-sub">Giữ toàn bộ dữ liệu gốc nhạy cảm tại Việt Nam · Chỉ đưa số liệu tổng hợp đã làm sạch &amp; duyệt lên hệ thống báo cáo thông minh</p>
+          </div>
+          <span class="status-tag confirmed">ĐÃ XÁC NHẬN · KIẾN TRÚC HYBRID TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="svg-wrap">
+            <svg viewBox="0 0 1120 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sơ đồ 3 trạm dữ liệu dễ hiểu">
+              <defs>
+                <marker id="exArr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 z" fill="#1D4ED8" />
+                </marker>
+                <marker id="exArrOk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+                  <path d="M0,1 L9,5 L0,9 z" fill="#047857" />
+                </marker>
+              </defs>
+
+              <!-- Station 1: PQN -->
+              <rect x="16" y="20" width="280" height="296" rx="14" fill="#F8FAFC" stroke="#0B2545" stroke-width="2" />
+              <rect x="16" y="20" width="280" height="44" rx="12" fill="#0B2545" />
+              <text x="156" y="47" text-anchor="middle" font-family="Be Vietnam Pro" font-size="14" font-weight="700" fill="#FFFFFF">1. TẠI PTSC QUẢNG NGÃI</text>
+              <rect x="34" y="80" width="244" height="82" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4" />
+              <text x="156" y="102" text-anchor="middle" font-family="Be Vietnam Pro" font-size="13" font-weight="700" fill="#0B2545">4 Phần mềm Riêng tại Chỗ</text>
+              <text x="156" y="122" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#334155">Cảng · Kế toán FAST · MESX · BH/HSEQ*</text>
+              <text x="156" y="144" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11.5" font-weight="600" fill="#1D4ED8">Giữ nguyên · Không thay đổi</text>
+
+              <rect x="34" y="176" width="244" height="62" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
+              <text x="156" y="199" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12.5" font-weight="700" fill="#0F172A">2 Hệ thống Dùng chung TCT</text>
+              <text x="156" y="220" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#334155">E-Office · Nhân sự HRM</text>
+
+              <rect x="34" y="252" width="244" height="48" rx="8" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="1.4" />
+              <text x="156" y="274" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" font-weight="700" fill="#047857">Đường truyền riêng mã hóa về TCT</text>
+              <text x="156" y="290" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11" fill="#334155">Không làm chậm phần mềm đang chạy</text>
+
+              <!-- Arrow 1 -> 2 -->
+              <path d="M 296 155 L 368 155" stroke="#1D4ED8" stroke-width="3" fill="none" marker-end="url(#exArr)" />
+              <text x="332" y="142" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11" font-weight="700" fill="#1D4ED8">Gửi có</text>
+              <text x="332" y="176" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11" font-weight="700" fill="#1D4ED8">kiểm soát</text>
+
+              <!-- Station 2: Hub On-Prem VN -->
+              <rect x="372" y="20" width="380" height="296" rx="14" fill="#FFFFFF" stroke="#1D4ED8" stroke-width="2.2" />
+              <rect x="372" y="20" width="380" height="44" rx="12" fill="#1D4ED8" />
+              <text x="562" y="47" text-anchor="middle" font-family="Be Vietnam Pro" font-size="14" font-weight="700" fill="#FFFFFF">2. TRUNG TÂM DỮ LIỆU NỘI BỘ (TẠI VIỆT NAM)</text>
+
+              <rect x="392" y="80" width="340" height="62" rx="8" fill="#ECFDF5" stroke="#047857" stroke-width="1.6" />
+              <text x="562" y="103" text-anchor="middle" font-family="Be Vietnam Pro" font-size="13" font-weight="700" fill="#047857">PHÒNG ĐỆM RIÊNG CỦA QUẢNG NGÃI</text>
+              <text x="562" y="125" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#0F172A">PQN kiểm tra &amp; bấm DUYỆT mới cho đi tiếp</text>
+
+              <rect x="392" y="156" width="340" height="82" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4" />
+              <text x="562" y="178" text-anchor="middle" font-family="Be Vietnam Pro" font-size="13" font-weight="700" fill="#0B2545">Khu vực Làm sạch, Chuẩn hóa &amp; Bảo vệ</text>
+              <text x="562" y="199" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#334155">• Kho tách biệt từng đơn vị (đơn vị khác không xem chéo)</text>
+              <text x="562" y="219" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#334155">• Hợp nhất bộ mã chuẩn · Che thông tin cá nhân nhạy cảm</text>
+
+              <rect x="392" y="250" width="340" height="50" rx="8" fill="#FFFBEB" stroke="#F59E0B" stroke-width="1.4" />
+              <text x="562" y="272" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" font-weight="700" fill="#B45309">100% Dữ liệu Gốc (Raw Data) DỪNG TẠI VIỆT NAM</text>
+              <text x="562" y="290" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11.5" fill="#334155">Lưu dự phòng 3 bản · Giám sát truy cập 24/7</text>
+
+              <!-- Arrow return 2 -> 1 -->
+              <path d="M 372 280 L 300 280" stroke="#047857" stroke-width="2.2" stroke-dasharray="5 3" fill="none" marker-end="url(#exArrOk)" />
+              <text x="336" y="268" text-anchor="middle" font-family="Be Vietnam Pro" font-size="10.5" font-weight="700" fill="#047857">Trả mã chuẩn</text>
+
+              <!-- Arrow 2 -> 3 -->
+              <path d="M 752 155 L 824 155" stroke="#047857" stroke-width="3" fill="none" marker-end="url(#exArrOk)" />
+              <text x="788" y="140" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11" font-weight="700" fill="#047857">Chỉ gửi</text>
+              <text x="788" y="176" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11" font-weight="700" fill="#047857">dữ liệu sạch</text>
+
+              <!-- Station 3: BI & AI Cloud -->
+              <rect x="828" y="20" width="276" height="296" rx="14" fill="#FFFFFF" stroke="#047857" stroke-width="2" />
+              <rect x="828" y="20" width="276" height="44" rx="12" fill="#047857" />
+              <text x="966" y="47" text-anchor="middle" font-family="Be Vietnam Pro" font-size="14" font-weight="700" fill="#FFFFFF">3. KHAI THÁC &amp; BÁO CÁO (CLOUD)</text>
+
+              <rect x="846" y="82" width="240" height="64" rx="8" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.4" />
+              <text x="966" y="105" text-anchor="middle" font-family="Be Vietnam Pro" font-size="13" font-weight="700" fill="#047857">Báo cáo Thông minh (Power BI)</text>
+              <text x="966" y="126" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#334155">Không gian báo cáo riêng cho PQN</text>
+
+              <rect x="846" y="160" width="240" height="64" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4" />
+              <text x="966" y="183" text-anchor="middle" font-family="Be Vietnam Pro" font-size="13" font-weight="700" fill="#0F172A">Phân tích Xu hướng &amp; AI</text>
+              <text x="966" y="204" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12" fill="#334155">Dự báo chỉ tiêu trên số liệu đã duyệt</text>
+
+              <rect x="846" y="238" width="240" height="62" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.4" />
+              <text x="966" y="261" text-anchor="middle" font-family="Be Vietnam Pro" font-size="12.5" font-weight="700" fill="#1D4ED8">Đăng nhập 1 tài khoản Microsoft</text>
+              <text x="966" y="282" text-anchor="middle" font-family="Be Vietnam Pro" font-size="11.5" fill="#334155">Lãnh đạo xem mọi nơi đúng thẩm quyền</text>
+            </svg>
+          </div>
+          <div class="callout ok">
+            <strong>Vì sao TCT chọn Mô hình Lai (Hybrid) này?</strong> Vừa giữ an toàn tuyệt đối cho <strong>100% dữ liệu gốc trong lãnh thổ Việt Nam</strong> (đáp ứng Luật ANM &amp; Luật 91/2025), vừa tận dụng được hệ sinh thái báo cáo Microsoft Power BI &amp; AI mà không phải mua phần cứng AI đắt đỏ tại chỗ.
+          </div>
+        </div>
+      </section>
+      <!-- S06: 5 CAM KẾT CHỦ QUYỀN DỮ LIỆU -->
+      <section class="slide" data-slide="6" data-act="2 · MÔ HÌNH &amp; VỊ TRÍ PQN"
+        data-title="5 Cam kết Chủ quyền: Đưa dữ liệu lên TCT có mất kiểm soát không?">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">6A · CHỦ QUYỀN &amp; AN TOÀN DỮ LIỆU CHO ĐƠN VỊ THÀNH VIÊN</div>
+            <h1 class="slide-h1">Đưa dữ liệu lên Nền tảng Chung: <span class="c-ok">PTSC Quảng Ngãi có mất quyền kiểm soát?</span></h1>
+            <p class="slide-sub">5 cơ chế bảo vệ được thiết kế sẵn trong quy chế &amp; hệ thống của Tổng công ty</p>
+          </div>
+          <span class="status-tag confirmed">ĐÃ XÁC NHẬN · TÀI LIỆU HỘI THẢO TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-5">
+            <div class="card top-ok" style="padding:12px;">
+              <div class="card-head" style="font-size:13.5px;"><span>1. Không bị lấy tùy ý</span><span class="card-tag">APPROVE</span></div>
+              <p style="margin:0; font-size:12.4px; color:var(--slate-700); line-height:1.48;">PQN có <strong>Phòng đệm riêng (Landing Zone)</strong>. Dữ liệu chỉ được đi vào kho dùng chung khi đại diện PQN kiểm tra và bấm <strong>Đồng ý (Approve)</strong>.</p>
+            </div>
+            <div class="card top-blue" style="padding:12px;">
+              <div class="card-head" style="font-size:13.5px;"><span>2. Không ai xem chéo</span><span class="card-tag">CÁCH LY</span></div>
+              <p style="margin:0; font-size:12.4px; color:var(--slate-700); line-height:1.48;">Không phải ai ở TCT hay đơn vị khác cũng xem được. Hệ thống khóa chặt từng miền theo <strong>tài khoản định danh &amp; vai trò</strong> được PQN phê duyệt.</p>
+            </div>
+            <div class="card top-warn" style="padding:12px;">
+              <div class="card-head" style="font-size:13.5px;"><span>3. Che thông tin nhạy cảm</span><span class="card-tag">LUẬT 91/2025</span></div>
+              <p style="margin:0; font-size:12.4px; color:var(--slate-700); line-height:1.48;">Thông tin cá nhân (lương, CCCD…) và dữ liệu mật được <strong>gắn nhãn &amp; che tự động</strong> ngay tại tầng nội bộ trước khi chia sẻ.</p>
+            </div>
+            <div class="card top-danger" style="padding:12px;">
+              <div class="card-head" style="font-size:13.5px;"><span>4. Mọi truy cập có vết</span><span class="card-tag">MINH BẠCH</span></div>
+              <p style="margin:0; font-size:12.4px; color:var(--slate-700); line-height:1.48;">Không thể xem mà không để lại dấu vết. Nhật ký an ninh tách riêng từng đơn vị, ghi rõ <strong>ai – lúc nào – xem gì – thao tác gì</strong>.</p>
+            </div>
+            <div class="card top-navy" style="padding:12px;">
+              <div class="card-head" style="font-size:13.5px;"><span>5. PQN không phải ôm hết</span><span class="card-tag">TCT HỖ TRỢ</span></div>
+              <p style="margin:0; font-size:12.4px; color:var(--slate-700); line-height:1.48;">PQN tập trung kiểm soát nguồn và duyệt chất lượng; phần <strong>hạ tầng máy chủ nặng, làm sạch &amp; dựng báo cáo chuẩn</strong> do TCT đảm nhiệm.</p>
+            </div>
+          </div>
+          <div class="callout ok">
+            <strong>Quyền kiểm soát tối cao của Ban Giám đốc PQN (Chủ quản dữ liệu — Cấp 3):</strong> Ban Giám đốc phê duyệt 10/12 quy trình dữ liệu của đơn vị và có <strong>quyền dừng cung cấp / chia sẻ ngay lập tức</strong> nếu phát hiện yêu cầu vi phạm hoặc rủi ro an toàn.
+          </div>
+        </div>
+      </section>
+      <!-- S07: PHƯƠNG ÁN THAM GIA (L1-L4) & KIẾN NGHỊ CHO PQN -->
+      <section class="slide" data-slide="7" data-act="2 · MÔ HÌNH &amp; VỊ TRÍ PQN"
+        data-title="Các Phương án Tham gia (L1–L4) &amp; Đề xuất Hướng đi cho PQN">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">6B · PHƯƠNG ÁN PHÂN CẤP ĐƠN VỊ THÀNH VIÊN (NHÓM 4 — ĐƠN VỊ LỚN)</div>
+            <h1 class="slide-h1">PTSC Quảng Ngãi tham gia theo hướng nào: <span class="c-ok">Thuê Phân vùng (L3)</span> hay <span class="c-warn">Dựng Trạm riêng (L4)</span>?</h1>
+            <p class="slide-sub">TCT phân 17 đơn vị vào 4 mức (L1–L4) · Quảng Ngãi thuộc Nhóm 4 (L3 hoặc L4 — cấp chính thức chỉ chốt sau khảo sát GĐ2A)</p>
+          </div>
+          <div class="status-row"><span class="status-tag proposed">ĐỀ XUẤT GĐ ĐẦU: L3 TENANT</span><span class="status-tag verify">CHƯA CHỐT CHÍNH THỨC</span></div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide">
+            <div class="card top-blue">
+              <div class="card-head"><span>So sánh Hai Phương án Khả dĩ cho PQN (Cấp L1–L2 không phù hợp vì PQN có 4 PM riêng)</span></div>
+              <table class="exec-table">
+                <thead>
+                  <tr><th>Tiêu chí Ban Giám đốc quan tâm</th><th style="background:#047857;">Phương án 1 · L3 Tenant (ĐỀ XUẤT)</th><th>Phương án 2 · L4 Spoke (DỰ PHÒNG)</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td><strong>Cách thức triển khai</strong></td><td class="hl-col">Thuê "phòng dữ liệu riêng có khóa" ngay trên cụm máy chủ trung tâm TCT</td><td>Tự mua cụm máy chủ &amp; lưu trữ riêng đặt tại Quảng Ngãi</td></tr>
+                  <tr><td><strong>Mua sắm phần cứng tại PQN</strong></td><td class="hl-col"><strong>Không mua máy chủ mới</strong> (tận dụng thiết bị sẵn có cho phần kết nối nhẹ)</td><td>Đầu tư cụm máy chủ mới + bản quyền vận hành rất lớn</td></tr>
+                  <tr><td><strong>Nhân sự CNTT tại chỗ</strong></td><td class="hl-col">Phù hợp quân số IT hiện tại; không phải trực vận hành hệ thống lõi 24/7</td><td>Cần bổ sung <strong>4–5 kỹ sư chuyên sâu trực 24/7</strong> theo chuẩn TCT</td></tr>
+                  <tr><td><strong>Quyền kiểm soát của PQN</strong></td><td class="hl-col">PQN giữ nguyên nút duyệt dữ liệu &amp; phân quyền cách ly hoàn toàn</td><td>Quản lý trực tiếp tại chỗ + vẫn đồng bộ báo cáo về TCT</td></tr>
+                  <tr><td><strong>Khi nào nâng từ L3 lên L4?</strong></td><td colspan="2">Chỉ lên L4 khi đủ <strong>4 điều kiện bắt buộc</strong> (dữ liệu tăng rất nhanh, phân tích thời gian thực cường độ cao tại chỗ, ràng buộc pháp lý buộc lưu tại chỗ, và đủ đội IT trực 24/7).</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card top-ok">
+              <div class="card-head"><span>Vì sao kiến nghị đi theo L3 ở Giai đoạn đầu?</span><span class="card-tag">AN TOÀN &amp; TỐI ƯU</span></div>
+              <ul class="exec-list ok">
+                <li><strong>Tránh đầu tư lãng phí ban đầu:</strong> Giảm đáng kể chi phí mua sắm hạ tầng máy chủ &amp; bản quyền khi chưa có nhu cầu xử lý cảm biến sản xuất thời gian thực tại chỗ quá lớn.</li>
+                <li><strong>Vừa sức biên chế nhân sự IT:</strong> Không tạo áp lực tuyển gấp đội ngũ kỹ sư chuyên sâu trực 24/7, tránh ảnh hưởng 6 phần mềm SXKD đang chạy ổn định.</li>
+                <li><strong>Mở đường nâng cấp linh hoạt:</strong> Quy chế TCT cho phép rà soát định kỳ hằng năm (đặc biệt sau 2028) — nếu thực tế phát sinh nhu cầu L4 vẫn nâng cấp được từ nền tảng L3.</li>
+              </ul>
+              <div class="callout warn" style="margin-top:auto;">
+                <strong>Nguyên tắc quan trọng:</strong> Đây là <strong>kiến nghị định hướng</strong> của PQN để đưa vào bàn đàm phán — cấp chính thức do TCT &amp; PQN thống nhất sau khi khảo sát số liệu thực tế ở GĐ2A.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- S08: VỊ TRÍ & CÁCH THỨC THAM GIA CỦA PQN -->
+      <section class="slide" data-slide="8" data-act="2 · MÔ HÌNH &amp; VỊ TRÍ PQN"
+        data-title="Vị trí PTSC Quảng Ngãi: Giữ gì tại Đơn vị — Tổng công ty Đảm nhiệm gì?">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">6C · PHÂN ĐỊNH RANH GIỚI VẬN HÀNH GIỮA PQN VÀ TỔNG CÔNG TY (THEO HƯỚNG L3)</div>
+            <h1 class="slide-h1">Ranh giới Tham gia của PQN: <span class="c-blue">Đơn vị Giữ gì</span> — <span class="c-ok">TCT Gánh gì</span>?</h1>
+            <p class="slide-sub">PQN làm chủ dữ liệu nghiệp vụ &amp; điểm kết nối biên · Tổng công ty gánh toàn bộ hạ tầng lõi, bảo mật tập trung &amp; báo cáo khung</p>
+          </div>
+          <span class="status-tag proposed">ĐỀ XUẤT MÔ HÌNH L3 TENANT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card top-blue">
+              <div class="card-head"><span>Tại PTSC Quảng Ngãi (Giữ &amp; Kiểm soát tại chỗ)</span><span class="card-tag">CHỦ QUYỀN ĐƠN VỊ</span></div>
+              <ul class="exec-list">
+                <li><strong>Giữ nguyên 4 phần mềm nghiệp vụ riêng:</strong> Cảng, Kế toán FAST, MESX và Bán hàng/HSEQ tiếp tục vận hành phục vụ SXKD hằng ngày không gián đoạn.</li>
+                <li><strong>Bộ kết nối nhẹ trên server sẵn có:</strong> Chỉ cài đặt thành phần thu thập dữ liệu nhẹ và kiểm tra đường truyền bảo mật về Tổng công ty.</li>
+                <li><strong>Quyền phê duyệt dữ liệu đầu vào:</strong> Trưởng bộ phận/Đầu mối dữ liệu PQN kiểm tra gói dữ liệu tại Phòng đệm trước khi đẩy vào kho dùng chung.</li>
+                <li><strong>Sửa lỗi &amp; làm giàu tại nguồn:</strong> Phòng ban nghiệp vụ PQN giữ kỷ luật dữ liệu đúng ngay trên phần mềm gốc.</li>
+                <li><strong>Nhận ngược mã chuẩn &amp; Dashboard riêng:</strong> Được đồng bộ bộ mã chuẩn sạch và khai thác không gian báo cáo BI riêng của PQN.</li>
+              </ul>
+            </div>
+            <div class="card top-ok">
+              <div class="card-head"><span>Tại Tổng công ty (Hậu phương TCT Đảm nhiệm 100%)</span><span class="card-tag">HẠ TẦNG &amp; VẬN HÀNH LÕI</span></div>
+              <ul class="exec-list ok">
+                <li><strong>Đầu tư &amp; vận hành cụm máy chủ lõi:</strong> Toàn bộ cụm máy chủ, kho dữ liệu, hệ thống sao lưu dự phòng và phòng giám sát an ninh 24/7.</li>
+                <li><strong>Cung cấp Trục tích hợp chung:</strong> Mọi phần mềm tại TCT và đơn vị nối qua một trục chuẩn duy nhất (đơn vị không phải tự xây trục riêng).</li>
+                <li><strong>Cổng kết nối sẵn 2 hệ dùng chung:</strong> E-Office và HRM đã có sẵn luồng chuẩn từ TCT — PQN chỉ phối hợp khai báo phân quyền &amp; bảo mật thông tin cá nhân.</li>
+                <li><strong>Công cụ làm sạch, hợp nhất mã &amp; AI:</strong> Xử lý dữ liệu lớn, chạy mô hình chuẩn hóa 9 nhóm dữ liệu chủ và không gian Power BI/AI dùng chung.</li>
+                <li><strong>Giám sát an toàn thông tin 24/7:</strong> Theo dõi truy cập bất thường, chống mã hóa tống tiền và hỗ trợ diễn tập ứng cứu sự cố 72h.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Tóm tắt 1 câu cho Lãnh đạo:</strong> Đi theo hướng <strong>L3 Tenant</strong>, PTSC Quảng Ngãi <strong>không phải ôm gánh nặng phần cứng và đội ngũ kỹ thuật 24/7</strong> nhưng vẫn nắm trọn quyền kiểm soát dữ liệu và nhận đầy đủ giá trị phân tích báo cáo.
+          </div>
+        </div>
+      </section>
+      <!-- S09: QUYỀN LỢI & TRÁCH NHIỆM PQN -->
+      <section class="slide" data-slide="9" data-act="3 · QUYỀN LỢI &amp; PHỐI HỢP"
+        data-title="Quyền lợi và Trách nhiệm Song hành của PTSC Quảng Ngãi">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">7 · LỢI ÍCH, QUYỀN LỢI &amp; TRÁCH NHIỆM KHI THAM GIA NỀN TẢNG</div>
+            <h1 class="slide-h1">Quyền lợi PQN Nhận được &amp; <span class="c-warn">Trách nhiệm Cần Thực hiện</span></h1>
+            <p class="slide-sub">Tham gia đồng bộ để hưởng hạ tầng hiện đại từ TCT · Song song cam kết kỷ luật làm sạch dữ liệu từ gốc</p>
+          </div>
+          <span class="status-tag confirmed">THEO QUY CHẾ QUẢN TRỊ DỮ LIỆU TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card top-ok">
+              <div class="card-head"><span>Quyền lợi &amp; Giá trị cho PTSC Quảng Ngãi</span><span class="card-tag">BENEFITS</span></div>
+              <ul class="exec-list ok">
+                <li><strong>Thừa hưởng nền tảng chuẩn hóa quy mô Tập đoàn:</strong> Dùng chung hạ tầng bảo mật, công cụ phân tích hiện đại và bộ chuẩn dữ liệu đã đầu tư ở TCT.</li>
+                <li><strong>Chuẩn hóa giao dịch nội bộ &amp; liên đơn vị:</strong> Chấm dứt tình trạng một khách hàng hoặc một vật tư có nhiều mã khác nhau giữa các phòng ban.</li>
+                <li><strong>Tuân thủ pháp luật sẵn theo thiết kế:</strong> Giảm gánh nặng tự xây hồ sơ DPIA, quy trình che dữ liệu cá nhân và nhật ký an ninh theo Luật 91/2025.</li>
+                <li><strong>Không gián đoạn SXKD hiện tại:</strong> 4 phần mềm đang chạy ổn định được giữ nguyên; dữ liệu kéo ngoài giờ chốt sổ kế toán.</li>
+                <li><strong>Giữ toàn quyền kiểm soát dữ liệu đơn vị:</strong> Quyết định ai được xem báo cáo của PQN và có quyền dừng chia sẻ khi thấy rủi ro.</li>
+              </ul>
+            </div>
+            <div class="card top-warn">
+              <div class="card-head"><span>Trách nhiệm &amp; Cam kết của PTSC Quảng Ngãi</span><span class="card-tag">OBLIGATIONS</span></div>
+              <ul class="exec-list warn">
+                <li><strong>Cử đủ bộ máy nhân sự phối hợp:</strong> Ban Giám đốc làm Chủ quản (Cấp 3) và cử đủ đầu mối phòng ban nghiệp vụ + IT (Cấp 4) cho 6 phần mềm.</li>
+                <li><strong>Làm sạch dữ liệu ngay tại nguồn (SSOT):</strong> Tuyệt đối không sửa tay số liệu trên file Excel rời hay sửa đè trên báo cáo — sai ở đâu sửa tại phần mềm gốc.</li>
+                <li><strong>Tuân thủ quy trình phê duyệt &amp; gắn nhãn:</strong> Kiểm tra gói dữ liệu mới tại Phòng đệm, gắn nhãn bảo mật và xử lý lỗi chất lượng đúng thời hạn.</li>
+                <li><strong>Minh bạch khi khảo sát hiện trạng:</strong> Cung cấp đầy đủ thông tin 4 PM riêng, dữ liệu lịch sử/Excel đang dùng ngầm và thiết bị cân cảng (nếu có).</li>
+                <li><strong>Thực hiện nghĩa vụ tài chính theo cơ chế chốt:</strong> Đóng góp chi phí tích hợp phần mềm riêng &amp; phân bổ vận hành theo phương án chốt tại GĐ2A.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- S10: VAI TRÒ BAN GIÁM ĐỐC & TRƯỞNG CÁC PHÒNG BAN -->
+      <section class="slide" data-slide="10" data-act="3 · QUYỀN LỢI &amp; PHỐI HỢP"
+        data-title="Vai trò của Ban Giám đốc, Trưởng Các Phòng ban &amp; Bộ phận CNTT">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">8 · PHÂN VAI TRÁCH NHIỆM TRONG ĐƠN VỊ (QUY CHẾ QUẢN TRỊ 5 CẤP CỦA TCT)</div>
+            <h1 class="slide-h1">Mỗi Khối tại PTSC Quảng Ngãi Cần Làm gì? <span class="c-blue">(Không phải Việc riêng của IT)</span></h1>
+            <p class="slide-sub">Dữ liệu là tài sản nghiệp vụ · Nghiệp vụ làm chủ nội dung &amp; chất lượng · IT giữ cầu nối kỹ thuật biên</p>
+          </div>
+          <span class="status-tag confirmed">ĐÃ XÁC NHẬN · MÔ HÌNH QUẢN TRỊ TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card top-navy">
+              <div class="card-head"><span>1. Ban Giám đốc PQN (Cấp 3)</span><span class="card-tag">CHỦ QUẢN DỮ LIỆU</span></div>
+              <p style="margin:0; font-size:12.5px; color:var(--blue-700); font-weight:700;">Chỉ làm quản trị &amp; ra quyết định — Không thao tác kỹ thuật</p>
+              <ul class="exec-list">
+                <li>Chốt chủ trương mô hình tham gia và chỉ định nhân sự đầu mối Cấp 4 của các phòng.</li>
+                <li>Phê duyệt phân loại dữ liệu nhạy cảm, từ điển chỉ tiêu nghiệp vụ và phân quyền truy cập trong đơn vị.</li>
+                <li>Duyệt bản ghi chuẩn khi các phòng/phần mềm xung đột số liệu; nắm <strong>nút dừng chia sẻ</strong> khi phát hiện rủi ro.</li>
+              </ul>
+            </div>
+            <div class="card top-ok">
+              <div class="card-head"><span>2. Trưởng Phòng ban &amp; Key User (Cấp 4)</span><span class="card-tag">CHỦ SỞ HỮU NGHIỆP VỤ</span></div>
+              <p style="margin:0; font-size:12.5px; color:var(--ok-700); font-weight:700;">Cầm trịch chuẩn hóa nội dung &amp; duyệt số liệu sạch</p>
+              <ul class="exec-list ok">
+                <li><strong>Phòng TCKT, Kế hoạch/Thương mại, Kỹ thuật/Vật tư, Khai thác Cảng, Nhân sự, Văn phòng:</strong> Thống nhất cách định nghĩa chỉ tiêu nghiệp vụ.</li>
+                <li><strong>Xử lý 2 điểm nóng trùng mã:</strong> Đối chiếu khớp mã Vật tư (FAST ↔ MESX) &amp; Khách hàng (3 hệ) để chốt nguồn tin cậy chính.</li>
+                <li><strong>Vận hành hằng ngày:</strong> Kiểm duyệt gói dữ liệu tại Phòng đệm; khi có cảnh báo lỗi thì sửa thẳng trên phần mềm gốc; đối soát khớp 100% số liệu báo cáo BI.</li>
+              </ul>
+            </div>
+            <div class="card top-blue">
+              <div class="card-head"><span>3. Bộ phận CNTT PQN (Cấp 4 Kỹ thuật)</span><span class="card-tag">CẦU NỐI BIÊN</span></div>
+              <p style="margin:0; font-size:12.5px; color:var(--blue-700); font-weight:700;">Giữ kết nối biên an toàn — Không gánh trực lõi 24/7</p>
+              <ul class="exec-list">
+                <li>Kiểm kê kiến trúc dữ liệu 4 PM riêng, đo kiểm đường truyền và kiểm tra năng lực máy chủ biên hiện có.</li>
+                <li>Mở quyền truy cập chỉ đọc an toàn ngoài giờ cao điểm/chốt sổ kế toán để không làm chậm tác nghiệp.</li>
+                <li>Giám sát bộ thu thập dữ liệu nhẹ tại PQN và phối hợp đội kỹ thuật Cấp 5 TCT khi có sự cố an ninh (diễn tập 72h).</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout ok">
+            <strong>Thông điệp then chốt tới Trưởng các Phòng ban:</strong> Quy chế TCT quy định <em>"Chất lượng dữ liệu là một tiêu chí đánh giá mức độ hoàn thành nhiệm vụ"</em> — thành công của Data Platform phụ thuộc 70% vào kỷ luật nhập đúng và chuẩn hóa của các phòng nghiệp vụ.
+          </div>
+        </div>
+      </section>
+      <!-- S11: LỘ TRÌNH TRIỂN KHAI DỰ KIẾN 5 BƯỚC -->
+      <section class="slide" data-slide="11" data-act="4 · LỘ TRÌNH &amp; NGUỒN LỰC"
+        data-title="Lộ trình Triển khai Dự kiến 5 Bước tại PTSC Quảng Ngãi">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">9 · LỘ TRÌNH TRIỂN KHAI DỰ KIẾN (BÁM SÁT CÁC GIAI ĐOẠN CỦA TỔNG CÔNG TY)</div>
+            <h1 class="slide-h1">Lộ trình Triển khai Dự kiến: <span class="c-blue">5 Bước Từ Khảo sát đến Vận hành Chính thức</span></h1>
+            <p class="slide-sub">Khởi động từ kiểm kê nội bộ → Chốt thiết kế &amp; chi phí tại GĐ2A → Đối soát số liệu chuẩn xác 100% trước khi Go-Live</p>
+          </div>
+          <span class="status-tag proposed">ĐỀ XUẤT LỘ TRÌNH · CHỜ LỊCH ĐOÀN TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-5">
+            <div class="card top-navy" style="padding:12px;">
+              <div class="card-head" style="font-size:13px;"><span>Bước 1 · Chuẩn bị</span><span class="card-tag">GĐ 1</span></div>
+              <ul class="exec-list" style="font-size:12px;">
+                <li>Chỉ định bộ khung Cấp 3–4 &amp; đầu mối 6 phần mềm.</li>
+                <li>Rà soát 4 PM riêng, các file Excel tổng hợp tay &amp; dữ liệu lịch sử.</li>
+                <li>Kiểm tra đường truyền &amp; thiết bị sẵn có tại PQN.</li>
+              </ul>
+              <div class="sub-box" style="margin-top:auto;"><p><strong>Kết quả:</strong> Hồ sơ hiện trạng PQN hoàn chỉnh tiếp đoàn TCT.</p></div>
+            </div>
+            <div class="card top-blue" style="padding:12px;">
+              <div class="card-head" style="font-size:13px;"><span>Bước 2 · Thống nhất</span><span class="card-tag">GĐ 2A</span></div>
+              <ul class="exec-list" style="font-size:12px;">
+                <li>Chốt từ điển chỉ tiêu đặc thù của PQN (cảng, vật tư, doanh thu).</li>
+                <li>Chốt quy chế duyệt Phòng đệm &amp; phân quyền xem báo cáo nội bộ.</li>
+                <li>Làm rõ cấp L3/L4 &amp; công thức chia chi phí với TCT.</li>
+              </ul>
+              <div class="sub-box" style="margin-top:auto;"><p><strong>Kết quả:</strong> Ký chốt thiết kế &amp; phương án tài chính PQN.</p></div>
+            </div>
+            <div class="card top-warn" style="padding:12px;">
+              <div class="card-head" style="font-size:13px;"><span>Bước 3 · Khớp mã</span><span class="card-tag">GĐ 2B</span></div>
+              <ul class="exec-list warn" style="font-size:12px;">
+                <li>Kế toán, Vật tư, Thương mại, Cảng đối chiếu trùng mã Vật tư &amp; Khách hàng.</li>
+                <li>Kiểm tra phương án ghép mã mới mà không làm hỏng chứng từ kế toán cũ.</li>
+                <li>Đặt lịch lấy dữ liệu tránh giờ chốt sổ.</li>
+              </ul>
+              <div class="sub-box warn" style="margin-top:auto;"><p><strong>Kết quả:</strong> Bộ quy tắc ánh xạ mã chuẩn dùng chung.</p></div>
+            </div>
+            <div class="card top-ok" style="padding:12px;">
+              <div class="card-head" style="font-size:13px;"><span>Bước 4 · Thử nghiệm</span><span class="card-tag">GĐ 3</span></div>
+              <ul class="exec-list ok" style="font-size:12px;">
+                <li>Mở kết nối thử nghiệm về phân vùng riêng của PQN tại TCT.</li>
+                <li>Key User các phòng đối chiếu số liệu trên báo cáo BI mới với số gốc.</li>
+                <li>Kiểm tra che thông tin cá nhân &amp; quyền xem theo từng chức danh.</li>
+              </ul>
+              <div class="sub-box ok" style="margin-top:auto;"><p><strong>Kết quả:</strong> Biên bản đối soát khớp số liệu 100%.</p></div>
+            </div>
+            <div class="card top-blue" style="padding:12px;">
+              <div class="card-head" style="font-size:13px;"><span>Bước 5 · Vận hành</span><span class="card-tag">GO-LIVE</span></div>
+              <ul class="exec-list" style="font-size:12px;">
+                <li>Bỏ dần báo cáo Excel ghép tay; sử dụng Dashboard chuẩn toàn đơn vị.</li>
+                <li>Duy trì kiểm duyệt hằng ngày tại Phòng đệm &amp; sửa lỗi ngay tại nguồn.</li>
+                <li>Rà soát ngưỡng chất lượng định kỳ hằng năm với TCT.</li>
+              </ul>
+              <div class="sub-box" style="margin-top:auto;"><p><strong>Kết quả:</strong> Vận hành 1 nguồn sự thật (SSOT) ổn định.</p></div>
+            </div>
+          </div>
+          <div class="callout warn">
+            <strong>Lưu ý tiến độ:</strong> Thời gian cụ thể từng mốc phụ thuộc vào lịch làm việc của Đoàn Khảo sát TCT và tiến độ Giai đoạn 1 tại Văn phòng TCT — PQN chuẩn bị trước Bước 1 để không bị động.
+          </div>
+        </div>
+      </section>
+      <!-- S12: NGUỒN LỰC, CHI PHÍ THAM CHIẾU & CƠ CHẾ PHƯƠNG ÁN 3 -->
+      <section class="slide" data-slide="12" data-act="4 · LỘ TRÌNH &amp; NGUỒN LỰC"
+        data-title="Bài toán Nguồn lực &amp; Cơ chế Đầu tư Kết hợp (Phương án 3)">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">10 · DỰ TRÙ NGUỒN LỰC &amp; CƠ CHẾ CHIA SẺ CHI PHÍ ĐẦU TƯ</div>
+            <h1 class="slide-h1">Ước tính Nguồn lực &amp; <span class="c-blue">Cơ chế Đầu tư Kết hợp (Phương án 3)</span></h1>
+            <p class="slide-sub">So sánh chi phí tham chiếu thị trường L3 vs L4 · Cơ chế TCT ứng trước – ghi nợ nếu đơn vị chưa kịp ngân sách</p>
+          </div>
+          <div class="status-row"><span class="status-tag assumed">GIẢ ĐỊNH THAM CHIẾU THỊ TRƯỜNG</span><span class="status-tag proposed">ĐỀ XUẤT: PHƯƠNG ÁN 3</span></div>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2-wide">
+            <div class="card top-blue">
+              <div class="card-head"><span>So sánh Ước tính Tham chiếu: L3 vs L4 (Tỷ VNĐ)</span><span class="card-tag">CHƯA PHẢI BÁO GIÁ CHÍNH THỨC</span></div>
+              <div class="chart-box" style="min-height:160px;"><canvas id="execCostChart"></canvas></div>
+              <table class="exec-table" style="font-size:11.8px;">
+                <thead><tr><th>Giai đoạn chi phí (cho 4 PM riêng PQN)</th><th>L3 Tenant (Đề xuất)</th><th>L4 Spoke (Dự phòng)</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Năm 1 (Triển khai ban đầu)</strong></td><td class="hl-col">~6,5 – 8,0 tỷ (không mua cụm máy chủ)</td><td>~19,0 – 21,0 tỷ (tự mua dHCI + dựng Spoke)</td></tr>
+                  <tr><td><strong>Duy trì hằng năm (từ Năm 2)</strong></td><td class="hl-col">~0,9 – 1,2 tỷ / năm (phân bổ dùng chung)</td><td>~3,9 – 4,4 tỷ / năm (license + đội trực 24/7)</td></tr>
+                  <tr><td><strong>Tổng 5 năm (Tham chiếu tiết kiệm)</strong></td><td class="hl-col">~10 – 13 tỷ <strong>(tiết kiệm ~24–26 tỷ)</strong></td><td>~35 – 39 tỷ</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="card top-ok">
+              <div class="card-head"><span>Cơ chế Đầu tư Kiến nghị — Phương án 3</span><span class="card-tag">TÀI LIỆU HỘI THẢO TR.63</span></div>
+              <div class="sub-box">
+                <h4>Vì sao chọn PA3 thay vì PA1 hay PA2?</h4>
+                <p><strong>PA1</strong> (TCT ôm hết) gây nặng ngân sách tập trung &amp; thiếu gắn kết trách nhiệm; <strong>PA2</strong> (Đơn vị tự lo hết) dễ lệch chuẩn &amp; mất lợi thế đàm phán giá bản quyền chung.</p>
+              </div>
+              <div class="sub-box ok">
+                <h4>Cách chia trách nhiệm theo PA3 (Đề xuất)</h4>
+                <p>• <strong>TCT đầu tư:</strong> Hạ tầng trung tâm, nền tảng dùng chung, bản quyền khung &amp; tích hợp hệ dùng chung (E-Office, HRM).<br/>• <strong>PQN chi trả:</strong> Tích hợp 4 phần mềm riêng của PQN theo định mức chuẩn &amp; phí vận hành hằng năm theo mức dùng thực tế.<br/>• <strong>Cơ chế linh hoạt:</strong> Đơn vị chưa bố trí kịp ngân sách được <strong>TCT đầu tư trước và ghi nợ</strong>.</p>
+              </div>
+              <div class="callout danger" style="margin-top:auto;">
+                <strong>Cảnh báo tính chính xác:</strong> Các con số trên là <strong>ước tính tham chiếu thị trường</strong> để Ban Giám đốc thấy độ chênh lệch L3–L4; khái toán chính thức và tỷ lệ % phân bổ PA3 chỉ có sau GĐ2A.
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- S13: ĐIỀU KIỆN THÀNH CÔNG & CƠ CHẾ PHỐI HỢP -->
+      <section class="slide" data-slide="13" data-act="4 · LỘ TRÌNH &amp; NGUỒN LỰC"
+        data-title="3 Điều kiện Thành công &amp; Cơ chế Phối hợp Thực thi tại PQN">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">11 · NGUỒN LỰC, ĐIỀU KIỆN TIÊN QUYẾT &amp; KỶ LUẬT VẬN HÀNH</div>
+            <h1 class="slide-h1">3 Điều kiện Để Triển khai Thành công &amp; <span class="c-ok">Không Gây Gánh nặng cho Đơn vị</span></h1>
+            <p class="slide-sub">Bộ máy nhân sự kiêm nhiệm rõ người · Kỷ luật sửa lỗi tại gốc · Khảo sát minh bạch ngay từ đầu</p>
+          </div>
+          <span class="status-tag proposed">ĐỀ XUẤT TỔ CHỨC NỘI BỘ PQN</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="card top-blue">
+              <div class="card-head"><span>Điều kiện 1 · Nhân sự Đầu mối Đủ</span><span class="card-tag">6 PM × 3 VAI</span></div>
+              <ul class="exec-list">
+                <li><strong>Cấp 3:</strong> 01 Lãnh đạo Ban Giám đốc làm Chủ quản dữ liệu &amp; đầu mối quyết định với TCT.</li>
+                <li><strong>Cấp 4:</strong> Cử Data Steward rà soát chất lượng &amp; đủ 3 đầu mối cho mỗi hệ thống trong 6 PM (IT + Key User + Phụ trách mảng).</li>
+                <li><strong>Không tuyển ồ ạt:</strong> Theo hướng L3, bố trí trên biên chế hiện hữu của các phòng và Team IT.</li>
+              </ul>
+            </div>
+            <div class="card top-ok">
+              <div class="card-head"><span>Điều kiện 2 · Kỷ luật "1 Nguồn sự thật"</span><span class="card-tag">NGUYÊN TẮC SSOT</span></div>
+              <ul class="exec-list ok">
+                <li><strong>Sửa thẳng tại phần mềm gốc:</strong> Khi cổng kiểm tra báo thiếu/sai dữ liệu, phòng nghiệp vụ sửa trực tiếp trên FAST, MESX, Cảng — không sửa tay ngoài Excel.</li>
+                <li><strong>Chốt nguồn tin cậy:</strong> Các phòng thống nhất rõ danh mục Vật tư (FAST vs MESX) hay Khách hàng lấy hệ nào làm chuẩn gốc.</li>
+                <li><strong>Đưa vào KPI công việc:</strong> Gắn chất lượng dữ liệu vào đánh giá hoàn thành nhiệm vụ theo quy chế TCT.</li>
+              </ul>
+            </div>
+            <div class="card top-warn">
+              <div class="card-head"><span>Điều kiện 3 · Khảo sát Trung thực &amp; Rà kỹ</span><span class="card-tag">CHỐNG BỎ SÓT</span></div>
+              <ul class="exec-list warn">
+                <li><strong>Không giấu "vùng tối" dữ liệu:</strong> Kê khai đủ cả file Excel quan trọng, phần mềm cũ đã ngưng hoặc cân cảng OT nếu lãnh đạo vẫn đang dùng số liệu đó.</li>
+                <li><strong>Đo kiểm trước hạ tầng biên:</strong> Rà sớm năng lực máy chủ và đường truyền PQN để biết chính xác có cần bổ sung gì không trước khi vào GĐ2A.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="callout">
+            <strong>Hành lang hỗ trợ từ TCT:</strong> Đơn vị không tự làm từ con số 0 — Bộ tiêu chuẩn, khung hồ sơ pháp lý Luật 91/2025 mẫu, kịch bản ứng cứu sự cố 72h và quy trình điện tử đều do TCT ban hành đồng bộ để PQN áp dụng theo.
+          </div>
+        </div>
+      </section>
+      <!-- S14: 5 NỘI DUNG CẦN CHỈ ĐẠO & LÀM RÕ VỚI TCT -->
+      <section class="slide" data-slide="14" data-act="5 · ĐỊNH HƯỚNG &amp; QUYẾT ĐỊNH"
+        data-title="5 Nội dung Cần Ban Giám đốc Định hướng &amp; Đàm phán với TCT">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">12 · CÁC VẤN ĐỀ CẦN ĐỊNH HƯỚNG CHỈ ĐẠO &amp; XÁC MINH VỚI TỔNG CÔNG TY</div>
+            <h1 class="slide-h1">5 Nội dung Cần Ban Giám đốc Định hướng &amp; <span class="c-warn">Làm rõ với Đoàn TCT</span></h1>
+            <p class="slide-sub">Đưa PTSC Quảng Ngãi vào thế chủ động khi đàm phán phạm vi, cấp mô hình và cơ chế tài chính tại GĐ2A</p>
+          </div>
+          <span class="status-tag verify">CẦN XÁC MINH &amp; CHỐT TẠI GĐ2A</span>
+        </div>
+        <div class="slide-body">
+          <div class="card top-navy">
+            <table class="exec-table">
+              <thead><tr><th>STT</th><th>Vấn đề cần định hướng / xác minh với TCT</th><th>Hiện trạng thông tin</th><th>Lợi ích / Tác động cần bảo vệ cho PQN</th></tr></thead>
+              <tbody>
+                <tr><td><strong>01</strong></td><td><strong>Chốt danh mục 4 phần mềm riêng của PQN</strong> (rõ vai trò của <code>Bán hàng</code> vs <code>HSEQ</code> &amp; dữ liệu cân cảng/Excel ngầm)</td><td><span class="status-tag verify">CẦN XÁC MINH</span></td><td>Không bỏ sót hệ thống đang phục vụ điều hành nhưng cũng tránh tích hợp thừa phần mềm sắp bỏ.</td></tr>
+                <tr><td><strong>02</strong></td><td><strong>Tiến độ thật GĐ1 TCT &amp; lộ trình ERP chung:</strong> Hub TCT đã chạy tới đâu; PQN có nằm trong lộ trình chuyển đổi sang ERP chung không?</td><td><span class="status-tag verify">CẦN XÁC MINH</span></td><td>Tránh đầu tư tốn kém vào tích hợp phần mềm kế toán nếu TCT sắp thay thế đồng bộ.</td></tr>
+                <tr><td><strong>03</strong></td><td><strong>Xác nhận tiêu chí chọn cấp L3 Tenant vs L4 Spoke:</strong> Ngưỡng dung lượng/nhân lực cụ thể để giữ phương án L3 cho PQN</td><td><span class="status-tag proposed">ĐỀ XUẤT L3</span></td><td>Bảo vệ phương án đầu tư tiết kiệm vốn và vừa sức quân số CNTT Quảng Ngãi.</td></tr>
+                <tr><td><strong>04</strong></td><td><strong>Công thức phân bổ chi phí Phương án 3:</strong> Tỷ lệ % chia chi phí hằng năm, danh mục phần mềm miễn phí bản quyền &amp; miễn phí E-Office/HRM</td><td><span class="status-tag assumed">CHƯA CHỐT %</span></td><td>Chủ động dự trù ngân sách hằng năm và cơ chế TCT ứng vốn ghi nợ (nếu cần).</td></tr>
+                <tr><td><strong>05</strong></td><td><strong>Quy chế vận hành Phòng đệm &amp; Cam kết dịch vụ (SLA):</strong> Tần suất phê duyệt, giới hạn băng thông và thời gian ứng cứu 2 chiều</td><td><span class="status-tag verify">CHỐT GĐ2A</span></td><td>Rõ trách nhiệm pháp lý giữa Cấp 3–4 tại PQN và đội ngũ vận hành Cấp 5 tại TCT.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+      <!-- S15: KẾT LUẬN & 4 QUYẾT ĐỊNH XIN PHÊ DUYỆT -->
+      <section class="slide" data-slide="15" data-act="5 · ĐỊNH HƯỚNG &amp; QUYẾT ĐỊNH"
+        data-title="Kết luận &amp; 4 Nội dung Xin Ban Giám đốc Phê duyệt Ngay">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">13 · KẾT LUẬN &amp; ĐỀ XUẤT BƯỚC TIẾP THEO</div>
+            <h1 class="slide-h1">4 Nội dung Kính trình <span class="c-blue">Ban Giám đốc PQN</span> Thống nhất &amp; Phê duyệt</h1>
+            <p class="slide-sub">Tạo hành lang pháp lý &amp; nhân sự nội bộ để triển khai ngay bước chuẩn bị trước khi Đoàn Khảo sát TCT vào làm việc</p>
+          </div>
+          <span class="status-tag proposed">XIN PHÊ DUYỆT BƯỚC TIẾP THEO</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="card top-ok">
+              <div class="card-head"><span>1 · Thống nhất Chủ trương Định hướng theo L3 Tenant</span><span class="card-tag">PHƯƠNG ÁN ƯU TIÊN</span></div>
+              <p style="margin:0; font-size:13.2px; color:var(--slate-700); line-height:1.5;">
+                Cho phép lấy phương án <strong>thuê phân vùng riêng trên nền tảng Hub TCT (L3 Tenant)</strong> làm định hướng ưu tiên khi làm việc với TCT để tối ưu chi phí và phù hợp quân số IT hiện tại; chỉ xem xét phương án L4 nếu kết quả GĐ2A chứng minh đủ 4 điều kiện bắt buộc.
+              </p>
+            </div>
+            <div class="card top-blue">
+              <div class="card-head"><span>2 · Chỉ định Bộ khung Nhân sự Phối hợp (Cấp 3 &amp; Cấp 4)</span><span class="card-tag">CHỐT ĐẦU MỐI</span></div>
+              <p style="margin:0; font-size:13.2px; color:var(--slate-700); line-height:1.5;">
+                Phân công 01 Lãnh đạo Ban Giám đốc làm <strong>Chủ quản dữ liệu (Cấp 3)</strong>, chỉ định nhân sự điều phối chất lượng (Cấp 4) và yêu cầu các phòng ban cử đủ <strong>3 đầu mối / mỗi phần mềm</strong> (<em>IT + Key User + Phụ trách mảng</em>) cho đủ 6 hệ thống.
+              </p>
+            </div>
+            <div class="card top-warn">
+              <div class="card-head"><span>3 · Cho phép Triển khai Kiểm kê &amp; Đo kiểm Hiện trạng PQN</span><span class="card-tag">CHUẨN BỊ GĐ1</span></div>
+              <p style="margin:0; font-size:13.2px; color:var(--slate-700); line-height:1.5;">
+                Giao các phòng nghiệp vụ và bộ phận CNTT rà soát, chốt danh mục thực tế 4 phần mềm riêng (làm rõ HSEQ/Bán hàng), kiểm kê file Excel/dữ liệu lịch sử cần giữ, và đo kiểm năng lực đường truyền + máy chủ hiện có tại Quảng Ngãi.
+              </p>
+            </div>
+            <div class="card top-navy">
+              <div class="card-head"><span>4 · Giao Đầu mối Làm việc &amp; Xác minh 5 Vấn đề với TCT</span><span class="card-tag">ĐÀM PHÁN GĐ2A</span></div>
+              <p style="margin:0; font-size:13.2px; color:var(--slate-700); line-height:1.5;">
+                Giao Tổ công tác chuẩn bị bộ câu hỏi chính thức (Slide 14) để làm rõ tiến độ GĐ1 TCT, định hướng ERP dài hạn, quy chế Phòng đệm và công thức chia chi phí Phương án 3 ngay trong phiên làm việc GĐ2A với Tổng công ty.
+              </p>
+            </div>
+          </div>
+          <div class="callout ok">
+            <strong>Kính trình Ban Giám đốc xem xét cho ý kiến chỉ đạo</strong> để các phòng ban và bộ phận CNTT triển khai ngay công tác chuẩn bị Bước 1!
+          </div>
+        </div>
+      </section>
+      <!-- S16: PHỤ LỤC THAM KHẢO - HẬU PHƯƠNG AN TOÀN TCT -->
+      <section class="slide" data-slide="16" data-act="6 · PHỤ LỤC THAM KHẢO"
+        data-title="Phụ lục: Hậu phương An toàn &amp; Nền tảng Công nghệ do TCT Đầu tư">
+        <div class="header-band">
+          <div class="headline-group">
+            <div class="q-kicker">PHỤ LỤC THAM KHẢO DÀNH CHO BAN GIÁM ĐỐC · KHÔNG ĐI SÂU KỸ THUẬT TRONG PHIÊN CHÍNH</div>
+            <h1 class="slide-h1">Hậu phương Công nghệ TCT: <span class="c-ok">An toàn Dữ liệu</span> &amp; <span class="c-blue">Tận dụng Hệ sinh thái Microsoft</span></h1>
+            <p class="slide-sub">Tóm tắt ngắn gọn nền tảng kỹ thuật lớn mà TCT đã thiết kế sẵn làm bệ đỡ cho các đơn vị</p>
+          </div>
+          <span class="status-tag confirmed">PHỤ LỤC THAM KHẢO · HỒ SƠ TCT</span>
+        </div>
+        <div class="slide-body">
+          <div class="grid-4">
+            <div class="stat-tile ok"><div class="big">3 Bản</div><div class="tit">Dữ liệu gốc giữ tại VN</div><div class="desc">Lưu tại Trung tâm chính, điểm dự phòng DR &amp; nền tảng nội bộ — tuyệt đối không đẩy thô ra nước ngoài.</div></div>
+            <div class="stat-tile"><div class="big">≤ 10 giây</div><div class="tit">Khôi phục chống Ransomware</div><div class="desc">Sao lưu liên tục theo nhật ký kèm bản sao khóa cứng chống mã hóa tống tiền.</div></div>
+            <div class="stat-tile warn"><div class="big">7 Lớp</div><div class="tit">Bảo mật ISO 27001 &amp; DOC</div><div class="desc">Giám sát tập trung 24/7 tại Trung tâm điều hành dữ liệu TCT; lưu nhật ký 6–12 tháng.</div></div>
+            <div class="stat-tile ok"><div class="big">6 / 6</div><div class="tit">Chọn Microsoft Fabric</div><div class="desc">Tận dụng trực tiếp Microsoft 365, Power BI và tài khoản đăng nhập chung toàn PTSC &amp; PVN.</div></div>
+          </div>
+          <div class="grid-2">
+            <div class="card top-blue">
+              <div class="card-head"><span>Cam kết An toàn Cho Hệ thống Đang Chạy tại PQN</span></div>
+              <ul class="exec-list">
+                <li><strong>Không gây chậm phần mềm kế toán hay cảng:</strong> Hệ thống đọc dữ liệu gián tiếp qua sổ phụ hoặc lịch ngoài giờ cao điểm, không chạy lệnh nặng giờ chốt sổ.</li>
+                <li><strong>Chống gửi nhầm tài liệu mật ra ngoài:</strong> Tự động kiểm soát chặn việc gửi bảng Excel chứa dữ liệu nhạy cảm qua email cá nhân hoặc dịch vụ lưu trữ công cộng.</li>
+                <li><strong>Khả năng tra cứu bằng Tiếng Việt:</strong> Hỗ trợ đặt câu hỏi bằng tiếng Việt thông minh chạy ngay trong mạng nội bộ Việt Nam, không rò rỉ ra AI bên ngoài.</li>
+              </ul>
+            </div>
+            <div class="card top-navy">
+              <div class="card-head"><span>Tài liệu Kỹ thuật Chi tiết Đã được Rà soát Riêng</span></div>
+              <p style="margin:0; font-size:13px; color:var(--slate-700); line-height:1.5;">
+                Toàn bộ thông số chi tiết về máy chủ phân tách (dHCI), 8 nút xử lý, lưu trữ SAN, ảo hóa VMware, bản đồ 12 phân hệ chức năng và bảng cấu hình BOM cấp TCT đã được bộ phận CNTT tổng hợp đầy đủ trong bộ tài liệu riêng <strong>PTSC Data Platform — Technical Review &amp; Readiness Alignment (28 slides)</strong> để rà soát kỹ thuật với TCT tại GĐ2A.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SPEAKER NOTES DRAWER -->
+    <aside class="notes-drawer" id="notesDrawer" hidden>
+      <div class="notes-head">
+        <span>GỢI Ý TRÌNH BÀY CHO BAN GIÁM ĐỐC (Bấm N để ẩn/hiện)</span>
+        <button type="button" class="nav-btn" style="width:24px;height:24px;font-size:12px;background:#133B6D;color:#FFF;border-color:#1D4ED8;" onclick="toggleNotes()">✕</button>
+      </div>
+      <div class="notes-body" id="notesBody"></div>
+    </aside>
+
+    <!-- BOTTOM CHROME -->
+    <footer class="bottom-bar">
+      <div class="brand">
+        <img src="data:image/png;base64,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" alt="Logo PTSC Quảng Ngãi" class="brand-logo" />
+        <span class="brand-tag">PTSC QUẢNG NGÃI</span>
+      </div>
+      <nav class="act-trail" id="actTrail" aria-label="Tiến trình trình bày"></nav>
+      <div class="nav-cluster">
+        <div class="jump-menu" id="jumpMenu" hidden></div>
+        <button type="button" class="nav-btn" onclick="toggleNotes()" title="Gợi ý trình bày (Phím N)">📝</button>
+        <button type="button" class="nav-btn" onclick="toggleJumpMenu()" title="Danh sách slide (Phím G)">☰</button>
+        <button type="button" class="nav-btn" onclick="prevSlide()" title="Slide trước (←)">‹</button>
+        <div class="page-readout" id="pageReadout">01 / 16</div>
+        <button type="button" class="nav-btn" onclick="nextSlide()" title="Slide tiếp (→)">›</button>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const totalSlides = slides.length;
+    let currentSlide = 1;
+
+    const NOTES = {
+      1: "Kính thưa Ban Giám đốc và các anh chị Trưởng phòng. Hôm nay nhóm xin báo cáo định hướng triển khai PTSC Data Platform tại PTSC Quảng Ngãi theo 4 trọng tâm: Hiểu đúng giá trị quản trị, cam kết bảo vệ chủ quyền dữ liệu của đơn vị, phương án tham gia đề xuất (L3 Tenant) và 4 quyết định xin Ban Giám đốc phê duyệt để PQN chủ động chuẩn bị.",
+      2: "Bối cảnh bắt buộc phải làm ngay: TCT đã đầu tư xong Giai đoạn 1 ở VP TCT và cần mở rộng xuống các đơn vị có dữ liệu SXKD thật như PQN; đồng thời CĐS Mức 3-5 và 4 Luật mới 2025-2026 (nhất là Luật Bảo vệ DLCN 91/2025) đòi hỏi dữ liệu sạch, truy vết thống nhất. Lưu ý chúng ta cần xác minh lại phạm vi thực tế GĐ1 TCT.",
+      3: "Nhìn về hiện trạng: các phần mềm của mình đang chạy rời rạc; toàn PTSC đang duy trì tới 310 báo cáo Excel thủ công. Ví dụ minh họa như cùng 1 đối tác có thể mang mã NCC-001 bên kế toán và KH-118 bên vật tư. Lưu ý tài liệu đang ghi HSEQ ở đầu nhưng Bán hàng ở phần sau — chúng ta cần rà soát chốt lại đúng thực tế PQN.",
+      4: "Chốt bản chất Data Platform bằng ngôn ngữ nghiệp vụ: KHÔNG thay thế FAST, MESX, Cảng, E-Office hay HRM. Nó là lớp tổng hợp phía sau biến dữ liệu phân mảnh thành 1 nguồn sự thật duy nhất (6 chữ vàng), mở khóa Dashboard điều hành tức thời cho các chỉ tiêu thực tế của PQN.",
+      5: "Sơ đồ 3 trạm dễ hiểu nhất về mô hình Lai (Hybrid): (1) Giữ nguyên phần mềm tại PQN; (2) Dữ liệu về Phòng đệm riêng của PQN ở Trung tâm nội bộ tại Việt Nam — toàn bộ dữ liệu gốc dừng lại tại VN; (3) Chỉ dữ liệu sạch đã duyệt mới lên Power BI & phân tích thông minh.",
+      6: "Trả lời thẳng câu hỏi lớn nhất của Ban Lãnh đạo: Đưa dữ liệu lên TCT có mất kiểm soát không? KHÔNG — nhờ 5 cam kết trong quy chế TCT: có Phòng đệm bấm Approve/Reject, cách ly từng đơn vị, tự che DLCN Luật 91/2025, lưu vết 100%, và TCT gánh phần kỹ thuật làm sạch nặng.",
+      7: "So sánh hai phương án khả dĩ cho PQN trong Nhóm 4: Thuê phân vùng riêng (L3 Tenant) vs Tự dựng trạm máy chủ riêng (L4 Spoke). ĐỀ XUẤT GĐ đầu theo L3 vì không tốn mua cụm máy chủ mới và không cần tuyển đội trực kỹ thuật 24/7. Nhấn mạnh: chưa chốt chính thức, xác định sau khảo sát GĐ2A.",
+      8: "Ranh giới rõ ràng: PQN giữ nguyên 4 PM riêng, giữ nút duyệt dữ liệu và sửa lỗi tại gốc; toàn bộ cụm máy chủ lớn, lưu trữ 3 bản, bảo mật 24/7 và luồng sẵn của E-Office/HRM do TCT đảm nhiệm.",
+      9: "Quyền lợi song hành trách nhiệm: PQN được thừa hưởng hạ tầng và chuẩn hóa giao dịch, đổi lại phải cử đủ đầu mối, giữ kỷ luật sửa lỗi ngay tại phần mềm gốc (không sửa tay Excel) và minh bạch khi khảo sát.",
+      10: "Phân vai rõ cho 3 khối: Ban Giám đốc (Cấp 3) chỉ quản trị và nắm nút dừng; Trưởng phòng ban & Key User (Cấp 4) cầm trịch định nghĩa nghiệp vụ, gỡ điểm nóng trùng mã vật tư/khách hàng và duyệt số liệu; Bộ phận CNTT lo kết nối biên an toàn.",
+      11: "Lộ trình 5 bước dự kiến tại PQN từ Bước 1 (Chuẩn bị hồ sơ hiện trạng) đến Bước 5 (Vận hành ổn định theo SSOT). Bước 1 làm chủ động ngay, lịch các bước sau gắn với Đoàn TCT.",
+      12: "Bài toán nguồn lực & cơ chế PA3: trình bày biểu đồ ước tính tham chiếu thị trường (nhấn mạnh KHÔNG phải báo giá chính thức PTSC) để thấy L3 tiết kiệm khoảng 24-26 tỷ sau 5 năm so với L4. Cơ chế PA3 chia trách nhiệm hợp lý và có phương án TCT ứng trước ghi nợ nếu đơn vị chưa kịp ngân sách.",
+      13: "3 điều kiện quyết định thành công: đủ đầu mối 6 PM x 3 người, giữ kỷ luật sửa tại nguồn (gắn đánh giá chất lượng dữ liệu vào KPI), và khảo sát minh bạch không bỏ sót file Excel hay dữ liệu cân cảng.",
+      14: "5 nội dung PQN cần Ban Giám đốc định hướng và giao đầu mối xác minh/đàm phán với Đoàn TCT trong phiên GĐ2A.",
+      15: "Kính trình Ban Giám đốc cho ý kiến và phê duyệt 4 nội dung ngay hôm nay để các phòng ban và bộ phận CNTT bắt tay vào chuẩn bị Bước 1.",
+      16: "Phụ lục tham khảo tóm tắt hậu phương an toàn công nghệ TCT đã đầu tư sẵn (3 bản dữ liệu tại VN, chống mã hóa tống tiền <= 10s, bảo mật 7 lớp ISO 27001, MS Fabric 6/6) — chỉ mở khi Ban Giám đốc hỏi sâu thêm về độ an toàn."
+    };
+
+    const acts = [];
+    slides.forEach((s) => {
+      const act = s.dataset.act;
+      const num = Number(s.dataset.slide);
+      if (!acts.find((a) => a.name === act)) acts.push({ name: act, firstSlide: num });
+    });
+
+    function buildNavigation() {
+      const trail = document.getElementById('actTrail');
+      trail.innerHTML = acts.map((a, idx) =>
+        `${idx > 0 ? '<span class="trail-sep">›</span>' : ''}<button type="button" class="act-crumb" data-act-name="${a.name}" onclick="goToSlide(${a.firstSlide})">${a.name}</button>`
+      ).join('');
+
+      const menu = document.getElementById('jumpMenu');
+      let html = '';
+      let lastAct = '';
+      slides.forEach((s) => {
+        const num = Number(s.dataset.slide);
+        const act = s.dataset.act;
+        const title = s.dataset.title;
+        if (act !== lastAct) {
+          html += `<div class="jump-group">${act}</div>`;
+          lastAct = act;
+        }
+        html += `<button type="button" class="jump-item" data-jump="${num}" onclick="goToSlide(${num}); toggleJumpMenu(false);"><span class="idx">${String(num).padStart(2, '0')}</span><span>${title}</span></button>`;
+      });
+      menu.innerHTML = html;
+    }
+
+    function goToSlide(n) {
+      currentSlide = Math.max(1, Math.min(totalSlides, n));
+      slides.forEach((s) => s.classList.toggle('active', Number(s.dataset.slide) === currentSlide));
+      const activeSlide = slides[currentSlide - 1];
+      const actName = activeSlide.dataset.act;
+
+      document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
+      document.getElementById('pageReadout').textContent = `${String(currentSlide).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+      document.getElementById('notesBody').textContent = NOTES[currentSlide] || '';
+
+      document.querySelectorAll('.act-crumb').forEach((b) => b.classList.toggle('is-active', b.dataset.actName === actName));
+      document.querySelectorAll('.jump-item').forEach((b) => b.classList.toggle('is-active', Number(b.dataset.jump) === currentSlide));
+
+      if (typeof Chart !== 'undefined' && Chart.instances) {
+        Object.values(Chart.instances).forEach((ch) => { try { ch.resize(); ch.update('none'); } catch (_) {} });
+      }
+    }
+
+    function nextSlide() { if (currentSlide < totalSlides) goToSlide(currentSlide + 1); }
+    function prevSlide() { if (currentSlide > 1) goToSlide(currentSlide - 1); }
+    function toggleJumpMenu(force) {
+      const m = document.getElementById('jumpMenu');
+      m.hidden = typeof force === 'boolean' ? !force : !m.hidden;
+    }
+    function toggleNotes() {
+      const d = document.getElementById('notesDrawer');
+      d.hidden = !d.hidden;
+    }
+
+    function initExecChart() {
+      if (typeof Chart === 'undefined') return;
+      Chart.defaults.animation = false;
+      const c = document.getElementById('execCostChart');
+      if (!c) return;
+      new Chart(c, {
+        type: 'bar',
+        data: {
+          labels: ['Đầu tư Năm 1', 'Duy trì / năm (từ N2)', 'Tổng tham chiếu 5 năm'],
+          datasets: [
+            { label: 'L3 Tenant (Đề xuất · Tỷ VNĐ)', data: [7.25, 1.05, 11.5], backgroundColor: '#047857', borderRadius: 5 },
+            { label: 'L4 Spoke (Dự phòng · Tỷ VNĐ)', data: [20.0, 4.15, 37.0], backgroundColor: '#D97706', borderRadius: 5 }
+          ]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false,
+          plugins: {
+            legend: { labels: { color: '#0F172A', font: { family: 'Be Vietnam Pro', size: 11, weight: '600' } } },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => {
+                  const ranges = [
+                    ['~6,5–8,0 tỷ', '~0,9–1,2 tỷ/năm', '~10–13 tỷ'],
+                    ['~19,0–21,0 tỷ', '~3,9–4,4 tỷ/năm', '~35–39 tỷ']
+                  ];
+                  return `${ctx.dataset.label.split(' ')[0]}: ${ranges[ctx.datasetIndex][ctx.dataIndex]}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#0F172A', font: { family: 'Be Vietnam Pro', size: 11, weight: '600' } }, grid: { display: false } },
+            y: { beginAtZero: true, suggestedMax: 44, ticks: { color: '#475569', font: { family: 'JetBrains Mono', size: 10 }, callback: (v) => v + ' tỷ' }, grid: { color: '#E2E8F0' } }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'ArrowDown') { e.preventDefault(); nextSlide(); }
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); prevSlide(); }
+      else if (e.key === 'Home') { e.preventDefault(); goToSlide(1); }
+      else if (e.key === 'End') { e.preventDefault(); goToSlide(totalSlides); }
+      else if (e.key === 'n' || e.key === 'N') toggleNotes();
+      else if (e.key === 'g' || e.key === 'G') toggleJumpMenu();
+      else if (e.key === 'Escape') {
+        toggleJumpMenu(false);
+        document.getElementById('notesDrawer').hidden = true;
+      }
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.nav-cluster')) toggleJumpMenu(false);
+    });
+
+    buildNavigation();
+    initExecChart();
+    goToSlide(1);
+
+  </script>
+</body>
+</html>
