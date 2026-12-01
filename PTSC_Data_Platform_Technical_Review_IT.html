@@ -3205,31 +3205,29 @@
           </div>
         </div>
       </section>
-      <!-- SLIDE 15: KIẾN TRÚC 3 TẦNG DỰ KIẾN TẠI PQN (L3) -->
+      <!-- SLIDE 15: KIẾN TRÚC 3 TẦNG DỰ KIẾN TẠI PQN (L3 VS L4) -->
       <section class="slide" data-slide="15" data-act="4 · PQN &amp; MÔ HÌNH TRIỂN KHAI"
-        data-title="Kiến trúc 3 Tầng Dự kiến PQN (L3): Giữ gì tại chỗ — Dùng gì trên Hub">
+        data-title="Kiến trúc 3 Tầng Dự kiến PQN: L3 Tenant vs L4 Spoke">
         <div class="header-band">
           <div class="headline-group">
-            <div class="q-kicker">MÔ HÌNH KIẾN TRÚC L3 DỰ KIẾN · BẤM LỌC ĐỂ KIỂM TRA TỪNG LUỒNG KỸ THUẬT</div>
-            <h1 class="slide-h1">Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span class="c-cyan">Biên PQN → Hub TCT → Fabric</span></h1>
-            <p class="slide-sub">Tận dụng hạ tầng biên hiện có (giả định Dell R760xs &amp; SD-WAN) · Cách ly Tenant trên Hub 8 node · Hồi lưu mã chuẩn 2 chiều</p>
+            <div class="q-kicker">MÔ HÌNH KIẾN TRÚC DỰ KIẾN PQN · CHUYỂN TAB SO SÁNH TRỰC QUAN L3 TENANT VS L4 SPOKE</div>
+            <h1 class="slide-h1" id="pqnArchHeading">Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span class="c-cyan">Biên PQN → Hub TCT → Fabric</span></h1>
+            <p class="slide-sub" id="pqnArchSub">Tận dụng hạ tầng biên hiện có (giả định Dell R760xs &amp; SD-WAN) · Cách ly Tenant trên Hub 8 node · Hồi lưu mã chuẩn 2 chiều</p>
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
-            <span class="status-tag assumed">GIẢ ĐỊNH HẠ TẦNG BIÊN PQN</span>
-            <div class="pill-group" id="pqnFlowBtns">
-              <button type="button" class="pill-btn active" onclick="highlightPqn('all')">Toàn cảnh 3 Tầng</button>
-              <button type="button" class="pill-btn" onclick="highlightPqn('local')">4 PM riêng PQN</button>
-              <button type="button" class="pill-btn warn" onclick="highlightPqn('shared')">E-Office &amp; HRM TCT</button>
-              <button type="button" class="pill-btn ok" onclick="highlightPqn('return')">Hồi lưu Mã chuẩn &amp; BI</button>
+            <span class="status-tag assumed" id="pqnArchBadge">GIẢ ĐỊNH HẠ TẦNG BIÊN PQN</span>
+            <div class="pill-group" id="pqnArchTabs">
+              <button type="button" class="pill-btn ok active" onclick="switchPqnArch('l3')">Kiến trúc L3 (Tenant · Đề xuất)</button>
+              <button type="button" class="pill-btn warn" onclick="switchPqnArch('l4')">Kiến trúc L4 (Spoke · Dự phòng)</button>
             </div>
           </div>
         </div>
         <div class="slide-body">
           <div class="panel" style="padding:10px; flex:1.15;">
             <div class="diagram-stage">
-              <svg id="pqnArchSvg" viewBox="0 0 960 285" xmlns="http://www.w3.org/2000/svg">
+              <svg id="pqnSvgL3" viewBox="0 0 960 285" xmlns="http://www.w3.org/2000/svg">
                 <!-- Tier 1: At PQN -->
-                <g class="d-node" data-pzone="local">
+                <g class="d-node">
                   <rect x="10" y="12" width="242" height="170" rx="10" fill="rgba(56,189,248,0.07)" stroke="#38BDF8"
                     stroke-width="1.6" />
                   <text x="131" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="11"
@@ -3253,7 +3251,7 @@
                 </g>
 
                 <!-- Shared TCT Apps -->
-                <g class="d-node" data-pzone="shared">
+                <g class="d-node">
                   <rect x="10" y="196" width="242" height="76" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981"
                     stroke-width="1.5" />
                   <text x="131" y="217" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5"
@@ -3267,19 +3265,19 @@
                 </g>
 
                 <!-- WAN Edge -->
-                <g class="d-edge" data-pzone="local" fill="none" stroke="#38BDF8" stroke-width="2.2">
+                <g class="d-edge" fill="none" stroke="#38BDF8" stroke-width="2.2">
                   <path d="M252 149 H338" class="anim-stream" />
                 </g>
-                <g class="d-node" data-pzone="local" font-family="JetBrains Mono" font-size="9.5" fill="#38BDF8">
+                <g class="d-node" font-family="JetBrains Mono" font-size="9.5" fill="#38BDF8">
                   <text x="295" y="138" text-anchor="middle">MPLS / SD-WAN</text>
                   <text x="295" y="164" text-anchor="middle" fill="#94A3B8">Zero Trust mTLS</text>
                 </g>
-                <g class="d-edge" data-pzone="shared" fill="none" stroke="#10B981" stroke-width="2.2">
+                <g class="d-edge" fill="none" stroke="#10B981" stroke-width="2.2">
                   <path d="M252 234 H316 V178 H338" class="anim-stream" />
                 </g>
 
                 <!-- Tier 2: Hub TCT (Zone 5 + LZ + Tenant PQN) -->
-                <g class="d-node" data-pzone="local shared">
+                <g class="d-node">
                   <rect x="338" y="12" width="382" height="260" rx="10" fill="rgba(15,23,42,0.88)" stroke="#60A5FA"
                     stroke-width="1.6" />
                   <text x="529" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="11"
@@ -3315,13 +3313,11 @@
                     24/7</text>
                 </g>
 
-                <path class="d-edge" data-pzone="local shared" d="M516 101 H536" fill="none" stroke="#38BDF8"
-                  stroke-width="2" class="anim-stream" />
-                <path class="d-edge" data-pzone="local shared" d="M706 101 H760" fill="none" stroke="#F59E0B"
-                  stroke-width="2.2" class="anim-stream" />
+                <path class="d-edge anim-stream" d="M516 101 H536" fill="none" stroke="#38BDF8" stroke-width="2" />
+                <path class="d-edge anim-stream" d="M706 101 H760" fill="none" stroke="#F59E0B" stroke-width="2.2" />
 
                 <!-- Tier 3: Cloud Fabric -->
-                <g class="d-node" data-pzone="return">
+                <g class="d-node">
                   <rect x="760" y="12" width="190" height="260" rx="10" fill="rgba(245,158,11,0.08)" stroke="#F59E0B"
                     stroke-width="1.6" />
                   <text x="855" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="10.8"
@@ -3344,18 +3340,130 @@
                 </g>
 
                 <!-- Return Flow (Dashed Orange) -->
-                <g class="d-edge" data-pzone="return" fill="none" stroke="#F59E0B" stroke-width="2.2"
-                  stroke-dasharray="6 4">
+                <g class="d-edge" fill="none" stroke="#F59E0B" stroke-width="2.2" stroke-dasharray="6 4">
                   <path d="M621 154 V232 H268 V115 H242" />
                 </g>
-                <g class="d-node" data-pzone="return" font-family="JetBrains Mono" font-size="9.5" fill="#F59E0B">
+                <g class="d-node" font-family="JetBrains Mono" font-size="9.5" fill="#F59E0B">
                   <text x="442" y="226" text-anchor="middle">↺ Hồi lưu 2 chiều: Mã chuẩn MDM (Golden Record) trả ngược
                     về FAST / MESX qua ESB</text>
                 </g>
               </svg>
+
+              <svg id="pqnSvgL4" viewBox="0 0 960 285" xmlns="http://www.w3.org/2000/svg" style="display:none;">
+                <!-- Tier 1: L4 Spoke At PQN -->
+                <g class="d-node">
+                  <rect x="10" y="12" width="430" height="190" rx="10" fill="rgba(245,158,11,0.08)" stroke="#F59E0B"
+                    stroke-width="1.6" />
+                  <text x="225" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="10.8"
+                    font-weight="700" fill="#F59E0B">TẦNG 1 · TRẠM SPOKE RIÊNG TẠI PTSC QUẢNG NGÃI</text>
+
+                  <!-- 4 Local Systems -->
+                  <rect x="20" y="44" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="62" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">PM Cảng</text>
+                  <rect x="20" y="78" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="96" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">ERP FAST</text>
+                  <rect x="20" y="112" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="130" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">MESX</text>
+                  <rect x="20" y="146" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="164" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">PM Bán hàng</text>
+                  <text x="71" y="191" text-anchor="middle" font-family="JetBrains Mono" font-size="9.2" fill="#FDBA74">OT / IoT cường độ cao</text>
+
+                  <!-- Arrows from 4 PM to Spoke Cluster -->
+                  <path d="M122 86 H150" fill="none" stroke="#F59E0B" stroke-width="2" class="anim-stream" />
+                  <path d="M122 134 H150" fill="none" stroke="#F59E0B" stroke-width="2" class="anim-stream" />
+
+                  <!-- Dedicated dHCI Spoke Cluster -->
+                  <rect x="150" y="44" width="278" height="148" rx="7" fill="rgba(15,23,42,0.86)" stroke="#F59E0B"
+                    stroke-width="1.3" />
+                  <text x="289" y="63" text-anchor="middle" font-family="JetBrains Mono" font-size="10.2"
+                    font-weight="700" fill="#FBBF24">CỤM dHCI SPOKE RIÊNG (~5 NODE + SAN)</text>
+                  <text x="162" y="84" font-size="10.5" fill="#F1F5F9">• Ingestion CDC &amp; Landing Zone tại chỗ</text>
+                  <text x="162" y="104" font-size="10.5" fill="#F1F5F9">• Lakehouse tại chỗ: MinIO + Iceberg (RAW→SILVER)</text>
+                  <text x="162" y="124" font-size="10.5" fill="#F1F5F9">• Spark / Trino · Phân tích OT &amp; chuyên ngành</text>
+                  <text x="162" y="144" font-size="10.5" font-weight="700" fill="#10B981">• Nút Approve / Reject (Duyệt trước khi gửi Hub)</text>
+                  <text x="162" y="164" font-size="10" fill="#FCA5A5">• VMware HA + Veeam Immutable + Audit Log</text>
+                  <text x="289" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="9.2" fill="#CBD5E1">Đội IT PQN trực vận hành K8s / Storage 24/7</text>
+                </g>
+
+                <!-- Shared TCT Apps -->
+                <g class="d-node">
+                  <rect x="10" y="210" width="430" height="54" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981"
+                    stroke-width="1.5" />
+                  <text x="22" y="241" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#10B981">DÙNG CHUNG TCT</text>
+                  <rect x="150" y="222" width="128" height="30" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="214" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">E-Office TCT</text>
+                  <rect x="292" y="222" width="136" height="30" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="360" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">HRM TCT</text>
+                </g>
+
+                <!-- WAN Edge -->
+                <path d="M440 108 H532" fill="none" stroke="#F59E0B" stroke-width="2.2" class="anim-stream" />
+                <g font-family="JetBrains Mono" font-size="9" text-anchor="middle">
+                  <text x="486" y="96" fill="#F59E0B">MPLS / SD-WAN</text>
+                  <text x="486" y="123" fill="#CBD5E1">Thưa hơn</text>
+                  <text x="486" y="135" fill="#94A3B8">Chỉ Tổng hợp</text>
+                </g>
+                <path d="M440 237 H486 V152 H532" fill="none" stroke="#10B981" stroke-width="2" class="anim-stream" />
+
+                <!-- Tier 2: Hub TCT -->
+                <g class="d-node">
+                  <rect x="532" y="12" width="232" height="252" rx="10" fill="rgba(15,23,42,0.88)" stroke="#60A5FA"
+                    stroke-width="1.6" />
+                  <text x="648" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5"
+                    font-weight="700" fill="#93C5FD">TẦNG 2 · HUB CQTCT (8 NODE)</text>
+
+                  <rect x="544" y="44" width="208" height="52" rx="6" fill="rgba(56,189,248,0.10)" stroke="#38BDF8" />
+                  <text x="648" y="61" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8"
+                    font-weight="700" fill="#38BDF8">VÙNG 5 · TRỤC ESB DUY NHẤT</text>
+                  <text x="648" y="77" text-anchor="middle" font-size="10" fill="#F1F5F9">• KHÔNG có ESB riêng tại PQN</text>
+                  <text x="648" y="90" text-anchor="middle" font-size="9.8" fill="#CBD5E1">• Kiểm soát đồng bộ Spoke ↔ Hub</text>
+
+                  <rect x="544" y="104" width="208" height="52" rx="6" fill="rgba(96,165,250,0.12)" stroke="#60A5FA" />
+                  <text x="648" y="121" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8"
+                    font-weight="700" fill="#93C5FD">HUB HỢP NHẤT &amp; MDM TCT</text>
+                  <text x="648" y="137" text-anchor="middle" font-size="10" fill="#F1F5F9">• Nhận bảng tổng hợp &amp; dùng chung</text>
+                  <text x="648" y="150" text-anchor="middle" font-size="9.8" fill="#F59E0B">• MDM 10 CN (Golden Record)</text>
+
+                  <rect x="544" y="164" width="208" height="44" rx="6" fill="rgba(248,113,113,0.12)" stroke="#EF4444" />
+                  <text x="648" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8"
+                    font-weight="700" fill="#FCA5A5">SIEM TRUNG TÂM &amp; DOC 24/7</text>
+                  <text x="648" y="198" text-anchor="middle" font-size="9.6" fill="#E2E8F0">Spoke đẩy audit log về Node 7 SIEM TCT</text>
+
+                  <text x="648" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5"
+                    fill="#FBBF24">⚠ PQN tự chịu CAPEX dHCI (~8,5 tỷ)</text>
+                  <text x="648" y="248" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5"
+                    fill="#FCA5A5">+ thêm 4–5 kỹ sư trực 24/7</text>
+                </g>
+
+                <path d="M764 108 H784" fill="none" stroke="#F59E0B" stroke-width="2.2" class="anim-stream" />
+
+                <!-- Tier 3: Cloud Fabric -->
+                <g class="d-node">
+                  <rect x="784" y="12" width="166" height="252" rx="10" fill="rgba(245,158,11,0.08)" stroke="#F59E0B"
+                    stroke-width="1.6" />
+                  <text x="867" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="10.2"
+                    font-weight="700" fill="#F59E0B">TẦNG 3 · FABRIC CLOUD</text>
+                  <text x="867" y="49" text-anchor="middle" font-size="9.6" fill="#FED7AA">Workspace BI PQN</text>
+                  <rect x="794" y="64" width="146" height="44" rx="6" fill="#0B1328" stroke="#F59E0B" />
+                  <text x="867" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F1F5F9">OneLake (Chỉ GOLD)</text>
+                  <text x="867" y="99" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Không đẩy Raw lên mây</text>
+                  <rect x="794" y="118" width="146" height="44" rx="6" fill="#0B1328" stroke="#F59E0B" />
+                  <text x="867" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F1F5F9">Power BI + NLP</text>
+                  <text x="867" y="153" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Báo cáo điều hành PQN</text>
+                  <rect x="794" y="172" width="146" height="44" rx="6" fill="#0B1328" stroke="#10B981" />
+                  <text x="867" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10B981">Purview + Entra ID</text>
+                  <text x="867" y="207" text-anchor="middle" font-size="9.5" fill="#CBD5E1">RLS tách riêng PQN</text>
+                </g>
+
+                <!-- Return Flow (Dashed Orange along clear bottom corridor) -->
+                <path d="M648 264 V276 H486 V178 H440" fill="none" stroke="#F59E0B" stroke-width="2"
+                  stroke-dasharray="6 4" />
+                <text x="720" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="9.3"
+                  fill="#F59E0B">↺ Hồi lưu 2 chiều: Mã chuẩn MDM trả ngược về Spoke PQN &amp; 4 PM qua ESB</text>
+              </svg>
             </div>
             <div id="pqnArchInfo" class="callout" style="font-size:12px;">
-              <strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ
+              <strong>Tóm tắt mô hình đề xuất L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ
               + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). E-Office &amp; HRM dùng sẵn luồng chung TCT. Toàn bộ xử
               lý nặng, lưu trữ, MDM, SIEM chạy trên phân vùng Tenant cách ly của PQN tại Hub TCT.
             </div>
@@ -4347,7 +4455,7 @@
       12: "Chính sách lưu trữ đa bản sao: 3 bản Raw tại VN (DC - DR - On-Prem Platform) + 2 bản Data Product + 5 yêu cầu bắt buộc (CDP <= 10s, Veeam Immutable chống ransomware).",
       13: "Bảo mật 7 lớp ISO 27001, Phòng DOC 16 màn hình & 5 cơ chế kỹ thuật bảo vệ đơn vị (Landing Zone Approve/Reject, Tenant RBAC/ABAC, Purview masking DLCN Luật 91/2025, SIEM audit log, TCT gánh làm sạch).",
       14: "Khung L1-L4: PQN thuộc Nhóm 4 (có thể L3 hoặc L4). Nhấn mạnh: ĐỀ XUẤT đi L3 Tenant giai đoạn đầu — chưa phải quyết định phê duyệt chính thức của TCT (chốt sau GĐ2A).",
-      15: "Sơ đồ 3 tầng L3 dự kiến cho PQN (bấm 3 nút lọc): chỉ đặt 4 PM riêng + 1-2 VM Agent nhẹ tại PQN (dựa trên giả định Dell R760xs & SD-WAN còn tải). Không dựng ESB/SIEM/Lakehouse tại chỗ.",
+      15: "Chuyển 2 tab góc phải để so sánh trực quan kiến trúc 3 tầng L3 Tenant (chỉ đặt 4 PM + 1-2 VM Agent tại PQN, 0 mua dHCI) vs L4 Spoke (tự dựng cụm dHCI ~5 node + Lakehouse RAW->SILVER tại PQN, vẫn dùng chung ESB Vùng 5 & MDM/SIEM TCT).",
       16: "Chi tiết 6 hệ thống PQN: 2 hệ dùng chung TCT (E-Office 4 API, HRM PII) + 4 hệ riêng. Lưu ý điểm nóng trùng mã Vật tư (FAST<->MESX) & KH (3 hệ) và mâu thuẫn tài liệu HSEQ vs Bán hàng.",
       17: "Chuyển 2 tab để Team IT thấy rõ: L3 chỉ làm 3 mảng (biên & VM Agent, DB/Log/PII 6 nguồn, Landing Zone/UAT), KHÔNG phải trực 24/7 K8s/MinIO/Backup như L4.",
       18: "Bảng tự đánh giá 4 trụ cột sẵn sàng kỹ thuật tại PQN: Hạ tầng biên & WAN, DB 4 PM riêng, Mã chuẩn/Dual-Code/OT & Nhân sự IT.",
@@ -4763,32 +4871,36 @@
       document.getElementById('s22Body').innerHTML = S22_VIEWS[idx];
     }
 
-    // Slide 25: PQN 3-Tier SVG highlight
-    function highlightPqn(mode) {
-      const svg = document.getElementById('pqnArchSvg');
-      const btns = document.querySelectorAll('#pqnFlowBtns .pill-btn');
-      const map = { all: 0, local: 1, shared: 2, return: 3 };
-      btns.forEach((b, i) => b.classList.toggle('active', i === map[mode]));
-      const els = svg.querySelectorAll('.d-node, .d-edge');
-      els.forEach((el) => el.classList.remove('hl'));
+    // Slide 15: Switch between L3 Tenant & L4 Spoke 3-Tier Architecture
+    function switchPqnArch(arch) {
+      const isL3 = arch === 'l3';
+      const btns = document.querySelectorAll('#pqnArchTabs .pill-btn');
+      if (btns.length >= 2) {
+        btns[0].classList.toggle('active', isL3);
+        btns[1].classList.toggle('active', !isL3);
+      }
+      document.getElementById('pqnSvgL3').style.display = isL3 ? 'block' : 'none';
+      document.getElementById('pqnSvgL4').style.display = isL3 ? 'none' : 'block';
+
+      const heading = document.getElementById('pqnArchHeading');
+      const sub = document.getElementById('pqnArchSub');
+      const badge = document.getElementById('pqnArchBadge');
       const info = document.getElementById('pqnArchInfo');
 
-      if (mode === 'all') {
-        svg.classList.remove('svg-dim');
-        info.innerHTML = '<strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). E-Office &amp; HRM dùng sẵn luồng chung TCT. Toàn bộ xử lý nặng, lưu trữ, MDM, SIEM chạy trên phân vùng Tenant cách ly của PQN tại Hub TCT.';
-        return;
-      }
-      svg.classList.add('svg-dim');
-      els.forEach((el) => {
-        const z = (el.getAttribute('data-pzone') || '').split(/\s+/);
-        if (z.includes(mode)) el.classList.add('hl');
-      });
-      if (mode === 'local') {
-        info.innerHTML = '<strong>Luồng 4 phần mềm riêng tại PQN (Cảng, FAST, MESX, Bán hàng):</strong> Giữ nguyên tại phòng máy PQN, gắn 1–2 VM Agent (Debezium/Airbyte) đẩy qua đường truyền MPLS/SD-WAN mã hóa mTLS vào Vùng 5 &amp; Landing Zone riêng của PQN.';
-      } else if (mode === 'shared') {
-        info.innerHTML = '<strong>Luồng 2 hệ thống dùng chung TCT (E-Office &amp; HRM):</strong> Hưởng sẵn kết nối chuẩn của TCT (4 API E-Office + nguồn tin cậy HRM), PQN chỉ cần khai báo user, phân quyền và gắn nhãn che DLCN (lương, CCCD) — không phải phát triển lại connector.';
+      if (isL3) {
+        heading.innerHTML = 'Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span class="c-cyan">Biên PQN → Hub TCT → Fabric</span>';
+        sub.textContent = 'Tận dụng hạ tầng biên hiện có (giả định Dell R760xs & SD-WAN) · Cách ly Tenant trên Hub 8 node · Hồi lưu mã chuẩn 2 chiều';
+        badge.className = 'status-tag assumed';
+        badge.textContent = 'GIẢ ĐỊNH HẠ TẦNG BIÊN PQN';
+        info.className = 'callout';
+        info.innerHTML = '<strong>Tóm tắt mô hình đề xuất L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). E-Office &amp; HRM dùng sẵn luồng chung TCT. Toàn bộ xử lý nặng, lưu trữ, MDM, SIEM chạy trên phân vùng Tenant cách ly của PQN tại Hub TCT.';
       } else {
-        info.innerHTML = '<strong>Luồng đầu ra &amp; hồi lưu 2 chiều:</strong> Dữ liệu sạch GOLD đẩy lên Workspace BI riêng của PQN trên Microsoft Fabric (bảo vệ RLS); đồng thời mã chuẩn Golden Record từ MDM Hub trả ngược về đồng bộ cho FAST/MESX qua ESB.';
+        heading.innerHTML = 'Kiến trúc 3 Tầng PQN (<span class="c-warn">Dự phòng L4</span>): <span class="c-warn">Spoke PQN</span> → Hub TCT → Fabric';
+        sub.textContent = 'Tự đầu tư cụm dHCI (~5 node) & Lakehouse RAW→SILVER tại chỗ · Vẫn dùng chung 1 ESB Vùng 5 & MDM/SIEM TCT · Chỉ lên khi đủ 4 ĐK bắt buộc';
+        badge.className = 'status-tag verify';
+        badge.textContent = 'CẦN ĐỦ 4 ĐK & ĐỘI 24/7';
+        info.className = 'callout warn';
+        info.innerHTML = '<strong>Tóm tắt mô hình dự phòng L4 Spoke tại PQN:</strong> Dữ liệu chi tiết/OT xử lý &amp; lưu ngay tại cụm dHCI Spoke ~5 node ở PQN; đường WAN chỉ đẩy bảng tổng hợp về Hub TCT. Tuy nhiên vẫn dùng chung <strong>1 ESB Vùng 5, MDM &amp; SIEM TCT</strong>, và PQN phải chi thêm <strong>~12–13 tỷ Năm 1</strong> + nuôi đội <strong>4–5 kỹ sư trực K8s/Storage 24/7</strong>.';
       }
     }
 
