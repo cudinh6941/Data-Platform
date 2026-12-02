@@ -1389,32 +1389,23 @@
   <div class="deck-shell">
     <main class="slide-stage">
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 1: COVER -->
-      <!-- ========================================================= -->
-      <section class="slide active is-hero" data-slide="1" data-act="MỞ ĐẦU & DP"
+      <section class="slide active is-hero" data-slide="1" data-act="TỔNG QUAN KT"
         data-title="Trang bìa: Kỹ thuật Data Platform & Định hướng PTSC Quảng Ngãi">
         <div class="cover-ambient" aria-hidden="true"></div>
         <div class="cover-grid">
           <div class="cover-left">
-            <div class="cover-eyebrow"><span class="cover-eyebrow-dot"></span><span>BÁO CÁO BAN LÃNH ĐẠO PTSC QUẢNG NGÃI
-                · TEAM IT</span></div>
+
             <div>
               <h1 class="cover-title">
                 PTSC Data Platform
                 <span class="cover-title-accent">&amp; Định hướng Triển khai tại PTSC Quảng Ngãi</span>
               </h1>
               <p class="cover-sub" style="margin-top:16px;">
-                Làm rõ <strong>Data Platform là gì</strong> · Phân tích sâu kiến trúc kỹ thuật <strong>Hybrid Data
-                  Platform</strong> của TCT (5 Chương + 2 Phụ lục) · <strong>Định hướng L3/L4, Hệ thống dự kiến 6 PM
-                  &amp; Kế hoạch Team IT PQN</strong>
+                Giải thích sâu <strong>Kiến trúc Kỹ thuật TCT (5 Chương + 2 Phụ lục)</strong> · <strong>12 Phân hệ &amp;
+                  Hạ tầng dHCI</strong> · <strong>Kỹ thuật Kết nối 6 Hệ thống PQN</strong>
               </p>
             </div>
-            <div class="badge-row">
-              <span class="t-badge doc">36 Slides Toàn diện</span>
-              <span class="t-badge warn">Bám sát Hồ sơ Kỹ thuật TCT (07/2025)</span>
-              <span class="t-badge ok">Định hướng L3 Tenant · 6 Hệ thống PQN</span>
-            </div>
+
             <div class="cover-meta">
               <span>Trình bày: <strong>Ban dự án CĐS — PTSC Quảng Ngãi</strong></span>
 
@@ -1551,75 +1542,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 2 (MỚI): 3 NỖI ĐAU & DATA PLATFORM THỰC CHẤT LÀ GÌ? -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="2" data-act="MỞ ĐẦU & DP"
-        data-title="3 Vấn đề hiện tại & Data Platform thực chất là gì?">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-warn">MỞ ĐẦU · HIỂU ĐÚNG BẢN CHẤT TRƯỚC KHI ĐI SÂU KỸ THUẬT</div>
-            <h1 class="slide-h1">3 Nỗi đau Hiện tại &amp; <span class="c-cyan">Data Platform thực chất là gì?</span>
-            </h1>
-
-          </div>
-
-        </div>
-        <div class="slide-body">
-          <div class="grid-2">
-            <!-- Left: 3 Nỗi đau -->
-            <div class="panel glow-danger">
-              <div class="panel-title"><span>3 Nỗi đau Dữ liệu tại Đơn vị &amp; Toàn PTSC</span><span
-                  class="mono-label danger">HIỆN TRẠNG</span></div>
-              <div class="sub-card l-danger">
-                <h4>01 · Dữ liệu phân mảnh (Silo) trong 6 phần mềm rời rạc</h4>
-                <p>Tại PTSC Quảng Ngãi: 4 hệ riêng (<strong>Cảng, ERP FAST, MESX, HSEQ</strong>) và 2 hệ chung
-                  TCT (<strong>E-Office, HRM</strong>) chưa tự liên thông được với nhau.</p>
-              </div>
-              <div class="sub-card l-warn">
-                <h4>02 · Báo cáo Excel thủ công (310 báo cáo rời rạc toàn PTSC)</h4>
-                <p>Mỗi kỳ báo cáo gửi Lãnh đạo, CBNV vẫn phải xuất Excel thủ công, chậm trễ và dễ
-                  sai lệch khi cập nhật số liệu.</p>
-              </div>
-              <div class="sub-card l-warn">
-                <h4>03 · Lệch mã danh mục &amp; Áp lực pháp lý bảo vệ dữ liệu</h4>
-                <p>Ví dụ minh họa <em>(không phải mã thật)</em>: cùng 1 nhà cung cấp, FAST ghi <code>NCC-001</code> còn
-                  MESX ghi <code>KH-118</code> — máy không hiểu là một.
-              </div>
-            </div>
-
-            <!-- Right: DP là gì & 3 cái KHÔNG -->
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>Data Platform thực chất là gì với PTSC Quảng Ngãi?</span><span
-                  class="mono-label">ĐỊNH NGHĨA</span></div>
-              <div class="callout">
-                Data Platform <strong>KHÔNG phải phần mềm tác nghiệp mới</strong>
-                thay thế FAST hay MESX — nó là <strong>hạ tầng trung gian dùng chung</strong> do TCT xây ở phía sau để
-                gom, làm sạch và chuẩn hóa dữ liệu từ các phần mềm rời rạc thành <strong>1 nguồn dữ liệu thống nhất
-                </strong>.
-              </div>
-              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-                <div class="sub-card l-ok">
-                  <h4>Với CBNV tác nghiệp</h4>
-                  <p>Giữ nguyên 6 phần mềm và thói quen làm việc; chỉ sửa tại nguồn khi cổng QC báo thiếu hoặc sai
-                    chuẩn.</p>
-                </div>
-                <div class="sub-card l-cyan">
-                  <h4>Với Ban Lãnh đạo</h4>
-                  <p>Xem báo cáo tổng hợp tức thời từ 6 phần mềm thay vì chờ ghép Excel thủ công; số liệu có nguồn gốc
-                    rõ ràng và <strong>Đơn vị chủ động kiểm duyệt</strong> trước khi chia sẻ lên kho dùng chung TCT.</p>
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 2: CHƯƠNG 1 - MỤC TIÊU & 6 NGUYÊN TẮC -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="3" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="2" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
         data-title="Mục tiêu trọng tâm & 6 Nguyên tắc đánh giá (Chương 1)">
         <div class="header-band">
           <div class="headline-group">
@@ -1939,8 +1862,7 @@
 
             <!-- Right: 6 Nguyên tắc -->
             <div class="panel glow-warn">
-              <div class="panel-title"><span>6 Nguyên tắc Đánh giá &amp; Yêu cầu Tổng thể</span><span
-                  class="mono-label warn">CHƯƠNG 1 · MỤC 3–4</span></div>
+              <div class="panel-title"><span>6 Nguyên tắc Đánh giá &amp; Yêu cầu Tổng thể</span></div>
               <ul class="clean-list warn-bullets">
                 <li><strong>1. Tuân thủ pháp lý dữ liệu:</strong> Toàn bộ <code>Raw Data</code> lưu và xử lý trong lãnh
                   thổ Việt Nam; cấm chuyển dữ liệu/log ra nước ngoài nếu chưa được phép; mã hóa khi truyền &amp; lưu
@@ -1967,10 +1889,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 3: PHỤ LỤC 1 - THỰC TẾ KHẢO SÁT -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="4" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="3" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
         data-title="Thực tế Khảo sát 5 Hãng Cloud & 10 SI (Phụ lục 1)">
         <div class="header-band">
           <div class="headline-group">
@@ -1979,10 +1898,6 @@
               10 SI</h1>
             <p class="slide-sub">Tổ Dữ liệu &amp; R&amp;D (Ban Dự án CĐS PTSC) thực hiện khảo sát bài bản từ 28/04/2025
               đến 27/06/2025 làm cơ sở khách quan cho lựa chọn giải pháp.</p>
-          </div>
-          <div class="badge-row">
-            <span class="t-badge ok">3/5 Hãng Cloud phản hồi</span>
-            <span class="t-badge doc">9/10 Đơn vị SI nộp hồ sơ</span>
           </div>
         </div>
         <div class="slide-body">
@@ -2085,10 +2000,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 4: CHƯƠNG 2 - SO SÁNH 3 MÔ HÌNH KIẾN TRÚC -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="5" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="4" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
         data-title="Đánh giá 3 Mô hình: On-Prem vs Cloud vs Hybrid (Chương 2)">
         <div class="header-band">
           <div class="headline-group">
@@ -2216,10 +2128,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 5: KIẾN TRÚC HYBRID & PHÂN BỔ 12 PHÂN HỆ -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="6" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="5" data-act="CHƯƠNG 1–2 · ĐỊNH HƯỚNG"
         data-title="Phân bổ 12 Phân hệ Chức năng: On-Prem vs Cloud">
         <div class="header-band">
           <div class="headline-group">
@@ -2425,10 +2334,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 6: CHƯƠNG 3 - PHẠM VI THIẾT KẾ KIẾN TRÚC DỮ LIỆU -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="7" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
+      <section class="slide" data-slide="6" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
         data-title="Phạm vi Thiết kế Kiến trúc Dữ liệu & DDD (Chương 3)">
         <div class="header-band">
           <div class="headline-group">
@@ -2438,7 +2344,6 @@
             <p class="slide-sub">Ánh xạ chặt chẽ từ phân tích hệ sinh thái ứng dụng hiện hữu đến 5 đầu việc thiết kế cốt
               lõi (a–e) phủ trọn 12 phân hệ.</p>
           </div>
-          <span class="t-badge doc">Áp dụng Domain-Driven Design (DDD)</span>
         </div>
         <div class="slide-body">
           <div class="grid-2-narrow">
@@ -2525,10 +2430,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 7: LAKEHOUSE 5 LỚP & DATA GOVERNANCE -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="8" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
+      <section class="slide" data-slide="7" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
         data-title="Kiến trúc Data Lakehouse 5 Lớp & Mô hình Data Governance">
         <div class="header-band">
           <div class="headline-group">
@@ -2612,10 +2514,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 8: 4 QUY CHUẨN THIẾT KẾ CÒN LẠI (INTERACTIVE TABS) -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="9" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
+      <section class="slide" data-slide="8" data-act="CHƯƠNG 3 · KIẾN TRÚC DỮ LIỆU"
         data-title="Thiết kế ESB, ERD/Master Data, SSO/RBAC & Data Pipeline">
         <div class="header-band">
           <div class="headline-group">
@@ -2641,10 +2540,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 9: CHƯƠNG 4 (I.1) - INGESTION -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="10" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="9" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 1: Thu thập dữ liệu (Ingestion & CDC)">
         <div class="header-band">
           <div class="headline-group">
@@ -2654,7 +2550,6 @@
             <p class="slide-sub">Tự động hóa thu thập dữ liệu đa nguồn (Batch + Real-time CDC + Event-driven), bảo toàn
               định dạng gốc và không gây tải ngược lên hệ thống nguồn.</p>
           </div>
-          <span class="t-badge doc">400+ Connectors · Batch + Streaming</span>
         </div>
         <div class="slide-body">
           <div class="grid-2-wide">
@@ -2743,10 +2638,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 10: CHƯƠNG 4 (I.2 & I.3) - LAKEHOUSE STORAGE & ESB -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="11" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="10" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 2 (Lưu trữ Lakehouse) & Phân hệ 3 (Trục ESB)">
         <div class="header-band">
           <div class="headline-group">
@@ -2818,10 +2710,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 11: CHƯƠNG 4 (I.4) - MDM 10 CHỨC NĂNG -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="12" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="11" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 4: Quản lý Dữ liệu Chủ (MDM — 10 Chức năng)">
         <div class="header-band">
           <div class="headline-group">
@@ -2831,7 +2720,6 @@
             <p class="slide-sub">Tạo lập "Bản ghi vàng" (Golden Record) cho Khách hàng, Sản phẩm, Nhân sự, Tổ chức, Tài
               sản — đầy đủ 10 chức năng tại On-Prem, Cloud chỉ nhận bản công bố (#9).</p>
           </div>
-          <span class="t-badge warn">IBM InfoSphere MDM · SAP MDG · Hoặc tự phát triển chuẩn mở</span>
         </div>
         <div class="slide-body">
           <div class="card-grid-5" id="mdmGrid">
@@ -2921,10 +2809,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 12: CHƯƠNG 4 (I.5, I.6, I.7) - RBAC, SSO, TRANSFORM -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="13" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="12" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 5 (RBAC), 6 (IAM/SSO) & 7 (Biến đổi/Xử lý dữ liệu)">
         <div class="header-band">
           <div class="headline-group">
@@ -3007,10 +2892,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 13: CHƯƠNG 4 (I.8, I.9, I.10) - BI, NLP, ML -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="14" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="13" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 8 (Power BI), 9 (NLP Text-to-Data) & 10 (AI/ML)">
         <div class="header-band">
           <div class="headline-group">
@@ -3098,10 +2980,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 14: CHƯƠNG 4 (I.11 & I.12) - SIEM & METADATA -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="15" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
+      <section class="slide" data-slide="14" data-act="CHƯƠNG 4A · 12 PHÂN HỆ ON-PREM"
         data-title="Phân hệ 11 (SIEM An ninh) & Phân hệ 12 (Metadata Governance)">
         <div class="header-band">
           <div class="headline-group">
@@ -3167,10 +3046,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 15: CHƯƠNG 4 (II.2.1) - CLOUD NỘI ĐỊA VS QUỐC TẾ -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="16" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
+      <section class="slide" data-slide="15" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
         data-title="So sánh Cloud Nội địa vs Cloud Quốc tế (Chương 4 – II)">
         <div class="header-band">
           <div class="headline-group">
@@ -3180,7 +3056,6 @@
             <p class="slide-sub">Khi dữ liệu nhạy cảm đã được giữ an toàn tại On-Premise, Cloud cần ưu tiên kiến trúc
               mở, Data Mesh/Fabric, AI/ML và chuẩn bảo mật quốc tế.</p>
           </div>
-          <span class="t-badge ok">Kết luận: Chọn Cloud Quốc tế</span>
         </div>
         <div class="slide-body">
           <div class="grid-2-wide">
@@ -3268,10 +3143,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 16: CHƯƠNG 4 (II.2.2 & II.3) - 5 CLOUD QT → MS FABRIC -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="17" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
+      <section class="slide" data-slide="16" data-act="CHƯƠNG 4B · CLOUD PLATFORM"
         data-title="Đánh giá 5 Cloud Quốc tế → Chốt Microsoft Fabric (GĐ 1)">
         <div class="header-band">
           <div class="headline-group">
@@ -3282,7 +3154,6 @@
             <p class="slide-sub">Tận dụng triệt để hệ sinh thái Microsoft 365, Power BI, Teams, SharePoint &amp; Entra
               ID đã đầu tư đồng bộ tại Tổng công ty PTSC.</p>
           </div>
-          <span class="t-badge ok">Đồng bộ chiến lược dữ liệu PVN</span>
         </div>
         <div class="slide-body">
           <div class="grid-2-wide">
@@ -3384,10 +3255,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 17: CHƯƠNG 5 (1) - TRUYỀN THỐNG VS HCI VS dHCI -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="18" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="17" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="So sánh Hạ tầng: Truyền thống vs HCI vs dHCI (Chương 5)">
         <div class="header-band">
           <div class="headline-group">
@@ -3397,7 +3265,6 @@
             <p class="slide-sub">Kết hợp ưu điểm tách biệt mở rộng Compute/Storage độc lập của SAN chuyên dụng với quản
               trị tập trung thông minh bằng AI của HCI.</p>
           </div>
-          <span class="t-badge doc">Disaggregated HCI (dHCI)</span>
         </div>
         <div class="slide-body">
           <div class="grid-2-narrow">
@@ -3535,10 +3402,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 18: CHƯƠNG 5 (2) - TÀI NGUYÊN 8 NODE, ĐỘ TRỄ & MẠNG -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="19" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="18" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Tài nguyên 8 Node On-Prem, IOPS, Độ trễ & Mạng (Chương 5)">
         <div class="header-band">
           <div class="headline-group">
@@ -3669,10 +3533,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 19: CHƯƠNG 5 (3 & 6.2) - LƯU TRỮ ĐA BẢN SAO & 5 YÊU CẦU BẮT BUỘC -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="20" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="19" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Lưu trữ Đa tầng – Đa bản sao (3 Raw + 2 Product) & 5 Yêu cầu Bắt buộc">
         <div class="header-band">
           <div class="headline-group">
@@ -3786,10 +3647,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 20: CHƯƠNG 5 (4.1–4.7) - THIẾT KẾ CHI TIẾT HẠ TẦNG -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="21" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="20" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Thiết kế Chi tiết: Switch, Compute, SAN, VMware & Veeam">
         <div class="header-band">
           <div class="headline-group">
@@ -3866,10 +3724,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 21: CHƯƠNG 5 (4.8 & 4.9) - BẢO MẬT 7 LỚP & DOC -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="22" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="21" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Bảo mật Chiều sâu 7 Lớp & Trung tâm Vận hành Dữ liệu (DOC)">
         <div class="header-band">
           <div class="headline-group">
@@ -3880,7 +3735,6 @@
             <p class="slide-sub">Chuyển trọng tâm bảo vệ từ mạng sang dữ liệu, danh tính và hành vi truy cập theo Luật
               ANM &amp; ISO/IEC 27001; thiết lập đầu mối DOC giám sát 24/7.</p>
           </div>
-          <span class="t-badge danger">Luật ANM · ISO/IEC 27001</span>
         </div>
         <div class="slide-body">
           <div class="grid-2">
@@ -3963,10 +3817,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 23: PHỤ LỤC 2 - PHẠM VI CUNG CẤP (BOM I–V) -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="23" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
+      <section class="slide" data-slide="22" data-act="CHƯƠNG 5 · HẠ TẦNG & DOC"
         data-title="Phụ lục 2: Tổng hợp Phạm vi Cung cấp (BOM I–V) cấp TCT">
         <div class="header-band">
           <div class="headline-group">
@@ -3989,138 +3840,37 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 24 (MỚI): KHUNG L1–L4 & ĐỊNH HƯỚNG PTSC QUẢNG NGÃI -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="24" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
-        data-title="Khung L1–L4 & Định hướng PTSC Quảng Ngãi: L3 Tenant vs L4 Spoke">
+      <section class="slide" data-slide="23" data-act="KỸ THUẬT TẠI PQN"
+        data-title="Kiến trúc Dự kiến PQN: So sánh L3 Tenant vs L4 Spoke">
         <div class="header-band">
           <div class="headline-group">
-            <div class="q-kicker is-warn">PHẦN 6 · ĐỊNH HƯỚNG TRIỂN KHAI TẠI PTSC QUẢNG NGÃI (PQN)</div>
-            <h1 class="slide-h1">Khung L1–L4: PTSC Quảng Ngãi nên đi theo <span class="c-ok">L3 Tenant</span> hay <span
-                class="c-warn">L4 Spoke</span>?</h1>
-            <p class="slide-sub">Quảng Ngãi thuộc Nhóm 4 (có thể L3 hoặc L4 — cấp chính thức chốt sau khảo sát GĐ2A).
-              Đánh giá thực tế giúp Ban Lãnh đạo chọn hướng tối ưu nhất.</p>
+            <div class="q-kicker is-ok">KIẾN TRÚC KỸ THUẬT TẠI PQN · CHUYỂN TAB SO SÁNH TRỰC QUAN L3 TENANT VS L4 SPOKE
+            </div>
+            <h1 class="slide-h1" id="pqnArchHeading">Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span
+                class="c-cyan">Giữ gì tại PQN</span> — <span class="c-warn">Dùng gì trên Hub TCT</span>?</h1>
+            <p class="slide-sub" id="pqnArchSub">4 phần mềm riêng tại PQN + 2 phần mềm chung TCT hội tụ về phân vùng
+              Tenant riêng có khóa trên Hub TCT.</p>
           </div>
-          <span class="t-badge ok">Kiến nghị GĐ đầu: L3 Tenant</span>
-        </div>
-        <div class="slide-body">
-          <div class="grid-4">
-            <div class="sub-card">
-              <h4>MỨC L1 · Dùng chung 100%</h4>
-              <p>Chi nhánh nhỏ (DBI 0–2), dữ liệu ít, dùng trọn hạ tầng &amp; báo cáo chuẩn TCT. <strong>0 máy chủ
-                  riêng.</strong></p>
-            </div>
-            <div class="sub-card">
-              <h4>MỨC L2 · Dùng chung &gt;70%</h4>
-              <p>Chi nhánh vừa (DBI 0–2), dùng chung phần lớn Hub TCT, thêm ít PM/báo cáo riêng. <strong>0 máy chủ
-                  riêng.</strong></p>
-            </div>
-            <div class="sub-card l-ok" style="background:rgba(52,211,153,0.08); border-color:var(--color-ok-border);">
-              <h4 style="color:var(--color-ok);">MỨC L3 · PQN KIẾN NGHỊ</h4>
-              <p><strong>Thuê phân vùng riêng có khóa (Tenant)</strong> trên Hub 8 node của TCT. Giữ nguyên 6 PM tại
-                PQN, <strong>0 mua dHCI mới</strong>.</p>
-            </div>
-            <div class="sub-card l-warn">
-              <h4 style="color:var(--color-warn);">MỨC L4 · DỰ PHÒNG (DBI &gt; 3,5)</h4>
-              <p><strong>Tự dựng trạm Spoke riêng</strong> tại đơn vị (mua dHCI + nuôi đội trực 24/7). Chỉ lên khi đủ
-                <strong>4 tiêu chí bắt buộc</strong>.
-              </p>
-            </div>
-          </div>
-
-          <div class="grid-2-wide">
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>Ma trận So sánh Trực diện: L3 Tenant vs L4 Spoke cho PQN</span><span
-                  class="mono-label">CƠ SỞ QUYẾT ĐỊNH</span></div>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Tiêu chí kỹ thuật &amp; vận hành</th>
-                    <th class="col-hl">L3 Tenant (Kiến nghị)</th>
-                    <th>L4 Spoke (Dự phòng)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>Hạ tầng máy chủ tại PQN</strong></td>
-                    <td class="col-hl"><span class="c-ok">0 mua dHCI</span> — chỉ cần 1–2 VM Agent nhẹ (tận dụng Dell
-                      R760xs)</td>
-                    <td>Tự mua cụm dHCI (~5 node) + SAN + Backup Immutable</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Nơi lưu &amp; xử lý dữ liệu thô</strong></td>
-                    <td class="col-hl">Phân vùng Tenant cách ly (RBAC/ABAC) trên Hub 8 node TCT</td>
-                    <td>Lưu &amp; xử lý chi tiết/OT trực tiếp tại Spoke PQN</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Lưu lượng đường truyền WAN</strong></td>
-                    <td class="col-hl">Dày hơn (đẩy dữ liệu thô cần dùng qua SD-WAN/VPN)</td>
-                    <td>Thưa hơn (chỉ gửi bảng tổng hợp &amp; dữ liệu dùng chung)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Trục tích hợp ESB</strong></td>
-                    <td class="col-hl">Dùng chung 1 ESB duy nhất tại Vùng 5 Hub TCT</td>
-                    <td><strong>Vẫn dùng 1 ESB duy nhất tại Hub</strong> (không có ESB riêng)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Nhân sự IT PQN cần có</strong></td>
-                    <td class="col-hl">Phù hợp quân số hiện tại (6 PM + Agent/API + Data Steward)</td>
-                    <td>Phải bổ sung đội trực 24/7 K8s, Storage, Lakehouse, Patching</td>
-                  </tr>
-                  <tr>
-                    <td><strong>Quyền kiểm duyệt (Landing Zone)</strong></td>
-                    <td class="col-hl"><span class="c-ok">PQN giữ nút Approve/Reject</span> trước khi vào kho chung</td>
-                    <td>PQN giữ nút Approve/Reject trước khi đồng bộ lên Hub</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <div class="panel glow-warn">
-              <div class="panel-title"><span>4 Điều kiện Bắt buộc lên L4 &amp; Ranh giới Cứng</span><span
-                  class="mono-label warn">TIÊU CHÍ TCT</span></div>
-              <ul class="clean-list warn-bullets">
-                <li><strong>ĐK 1:</strong> Khối lượng và tốc độ tăng dữ liệu rất lớn tại chỗ.</li>
-                <li><strong>ĐK 2:</strong> Cần phân tích chuyên ngành / OT cường độ cao tại chỗ liên tục.</li>
-                <li><strong>ĐK 3:</strong> Ràng buộc pháp lý hoặc hợp đồng buộc lưu trữ dữ liệu ngay tại đơn vị.</li>
-                <li><strong>ĐK 4:</strong> <strong>Đủ đội ngũ IT tự vận hành 24/7</strong> theo đúng chuẩn SLA của TCT.
-                </li>
-              </ul>
-              <div class="callout danger" style="margin-top:auto;">
-                <strong>Nguyên tắc cứng từ TCT:</strong> Dù chọn L3 hay L4, đơn vị <strong>không bao giờ tự xây Hub
-                  lớn</strong> và <strong>không có trục ESB riêng</strong>. Với quy mô hiện tại, chọn <strong>L3
-                  Tenant</strong> tránh lãng phí ~12–13 tỷ Năm 1 và phù hợp biên chế IT PQN.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 25 (MỚI): HỆ THỐNG DỰ KIẾN CỦA PTSC QUẢNG NGÃI (L3) -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="25" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
-        data-title="Hệ thống Dự kiến của PTSC Quảng Ngãi (Mô hình L3 Tenant)">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-ok">HỆ THỐNG DỰ KIẾN PTSC QUẢNG NGÃI · KIẾN TRÚC 3 TẦNG (L3 TENANT)</div>
-            <h1 class="slide-h1">Hệ thống Dự kiến PQN: <span class="c-cyan">Giữ gì tại Quảng Ngãi</span> — <span
-                class="c-warn">Dùng gì trên Hub TCT</span>?</h1>
-            <p class="slide-sub">4 phần mềm riêng đặt tại PQN + 2 phần mềm dùng chung sẵn trên TCT hội tụ về phân vùng
-              Tenant riêng có khóa của PQN.</p>
-          </div>
-          <div class="tab-bar" id="pqnFlowBtns">
-            <button type="button" class="pill-btn active" onclick="highlightPqn('all')">Toàn cảnh 3 Tầng</button>
-            <button type="button" class="pill-btn" onclick="highlightPqn('local')">4 PM riêng PQN</button>
-            <button type="button" class="pill-btn ok" onclick="highlightPqn('shared')">E-Office &amp; HRM TCT</button>
-            <button type="button" class="pill-btn warn" onclick="highlightPqn('return')">Hồi lưu Mã chuẩn &amp;
-              BI</button>
+          <div class="tab-bar" id="pqnArchTabs">
+            <button type="button" class="pill-btn ok active" onclick="switchPqnArch('l3')">1 · Kiến trúc L3
+              (Tenant)</button>
+            <button type="button" class="pill-btn warn" onclick="switchPqnArch('l4')">2 · Kiến trúc L4 (Spoke)</button>
+            <button type="button" class="pill-btn" onclick="switchPqnArch('diff')">3 · Khác biệt L3 ↔ L4</button>
           </div>
         </div>
         <div class="slide-body">
-          <div class="panel" style="padding:10px; flex:1.15;">
-            <div class="diagram-stage">
+          <div class="panel" style="padding:10px; flex:1.15; display:flex; flex-direction:column; gap:8px;">
+            <!-- Sub-filter bar (only shown on L3) -->
+            <div class="tab-bar" id="pqnFlowBtns" style="justify-content:flex-start;">
+              <button type="button" class="pill-btn active" onclick="highlightPqn('all')">Toàn cảnh 3 Tầng</button>
+              <button type="button" class="pill-btn" onclick="highlightPqn('local')">4 PM riêng PQN</button>
+              <button type="button" class="pill-btn ok" onclick="highlightPqn('shared')">E-Office &amp; HRM TCT</button>
+              <button type="button" class="pill-btn warn" onclick="highlightPqn('return')">Hồi lưu Mã chuẩn &amp;
+                BI</button>
+            </div>
+
+            <!-- View 1: L3 SVG -->
+            <div class="diagram-stage" id="pqnViewL3">
               <svg id="pqnArchSvg" viewBox="0 0 960 285" xmlns="http://www.w3.org/2000/svg">
                 <!-- Tier 1: At PQN -->
                 <g class="d-node" data-pzone="local">
@@ -4248,6 +3998,203 @@
                 </g>
               </svg>
             </div>
+
+            <!-- View 2: L4 SVG -->
+            <div class="diagram-stage" id="pqnViewL4" style="display:none;">
+              <svg id="pqnSvgL4" viewBox="0 0 960 285" xmlns="http://www.w3.org/2000/svg">
+                <!-- Tier 1: L4 Spoke At PQN -->
+                <g class="d-node">
+                  <rect x="10" y="12" width="430" height="190" rx="10" fill="rgba(245,158,11,0.08)" stroke="#F59E0B"
+                    stroke-width="1.6" />
+                  <text x="225" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="10.8"
+                    font-weight="700" fill="#F59E0B">TẦNG 1 · TRẠM SPOKE RIÊNG TẠI PTSC QUẢNG NGÃI</text>
+
+                  <!-- 4 Local Systems -->
+                  <rect x="20" y="44" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="62" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">PM
+                    Cảng</text>
+                  <rect x="20" y="78" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="96" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">ERP
+                    FAST</text>
+                  <rect x="20" y="112" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="130" text-anchor="middle" font-size="10.5" font-weight="600"
+                    fill="#F1F5F9">MESX</text>
+                  <rect x="20" y="146" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="164" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">PM Bán
+                    hàng</text>
+                  <text x="71" y="191" text-anchor="middle" font-family="JetBrains Mono" font-size="9.2"
+                    fill="#FDBA74">OT / IoT cường độ cao</text>
+
+                  <!-- Arrows from 4 PM to Spoke Cluster -->
+                  <path d="M122 86 H150" fill="none" stroke="#F59E0B" stroke-width="2" class="anim-stream" />
+                  <path d="M122 134 H150" fill="none" stroke="#F59E0B" stroke-width="2" class="anim-stream" />
+
+                  <!-- Dedicated dHCI Spoke Cluster -->
+                  <rect x="150" y="44" width="278" height="148" rx="7" fill="rgba(15,23,42,0.86)" stroke="#F59E0B"
+                    stroke-width="1.3" />
+                  <text x="289" y="63" text-anchor="middle" font-family="JetBrains Mono" font-size="10.2"
+                    font-weight="700" fill="#FBBF24">CỤM dHCI SPOKE RIÊNG (~5 NODE + SAN)</text>
+                  <text x="162" y="84" font-size="10.5" fill="#F1F5F9">• Ingestion CDC &amp; Landing Zone tại chỗ</text>
+                  <text x="162" y="104" font-size="10.5" fill="#F1F5F9">• Lakehouse tại chỗ: MinIO + Iceberg
+                    (RAW→SILVER)</text>
+                  <text x="162" y="124" font-size="10.5" fill="#F1F5F9">• Spark / Trino · Phân tích OT &amp; chuyên
+                    ngành</text>
+                  <text x="162" y="144" font-size="10.5" font-weight="700" fill="#10B981">• Nút Approve / Reject (Duyệt
+                    trước khi gửi Hub)</text>
+                  <text x="162" y="164" font-size="10" fill="#FCA5A5">• VMware HA + Veeam Immutable + Audit Log</text>
+                  <text x="289" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="9.2"
+                    fill="#CBD5E1">Đội IT PQN trực vận hành K8s / Storage 24/7</text>
+                </g>
+
+                <!-- Shared TCT Apps -->
+                <g class="d-node">
+                  <rect x="10" y="210" width="430" height="54" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981"
+                    stroke-width="1.5" />
+                  <text x="22" y="241" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#10B981">DÙNG
+                    CHUNG TCT</text>
+                  <rect x="150" y="222" width="128" height="30" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="214" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">E-Office
+                    TCT</text>
+                  <rect x="292" y="222" width="136" height="30" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="360" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">HRM
+                    TCT</text>
+                </g>
+
+                <!-- WAN Edge -->
+                <path d="M440 108 H532" fill="none" stroke="#F59E0B" stroke-width="2.2" class="anim-stream" />
+                <g font-family="JetBrains Mono" font-size="9" text-anchor="middle">
+                  <text x="486" y="96" fill="#F59E0B">MPLS / SD-WAN</text>
+                  <text x="486" y="123" fill="#CBD5E1">Thưa hơn</text>
+                  <text x="486" y="135" fill="#94A3B8">Chỉ Tổng hợp</text>
+                </g>
+                <path d="M440 237 H486 V152 H532" fill="none" stroke="#10B981" stroke-width="2" class="anim-stream" />
+
+                <!-- Tier 2: Hub TCT -->
+                <g class="d-node">
+                  <rect x="532" y="12" width="232" height="252" rx="10" fill="rgba(15,23,42,0.88)" stroke="#60A5FA"
+                    stroke-width="1.6" />
+                  <text x="648" y="32" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5"
+                    font-weight="700" fill="#93C5FD">TẦNG 2 · HUB CQTCT (8 NODE)</text>
+
+                  <rect x="544" y="44" width="208" height="52" rx="6" fill="rgba(56,189,248,0.10)" stroke="#38BDF8" />
+                  <text x="648" y="61" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8"
+                    font-weight="700" fill="#38BDF8">VÙNG 5 · TRỤC ESB DUY NHẤT</text>
+                  <text x="648" y="77" text-anchor="middle" font-size="10" fill="#F1F5F9">• KHÔNG có ESB riêng tại
+                    PQN</text>
+                  <text x="648" y="90" text-anchor="middle" font-size="9.8" fill="#CBD5E1">• Kiểm soát đồng bộ Spoke ↔
+                    Hub</text>
+
+                  <rect x="544" y="104" width="208" height="52" rx="6" fill="rgba(96,165,250,0.12)" stroke="#60A5FA" />
+                  <text x="648" y="121" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8"
+                    font-weight="700" fill="#93C5FD">HUB HỢP NHẤT &amp; MDM TCT</text>
+                  <text x="648" y="137" text-anchor="middle" font-size="10" fill="#F1F5F9">• Nhận bảng tổng hợp &amp;
+                    dùng chung</text>
+                  <text x="648" y="150" text-anchor="middle" font-size="9.8" fill="#F59E0B">• MDM 10 CN (Golden
+                    Record)</text>
+
+                  <rect x="544" y="164" width="208" height="44" rx="6" fill="rgba(248,113,113,0.12)" stroke="#EF4444" />
+                  <text x="648" y="182" text-anchor="middle" font-family="JetBrains Mono" font-size="9.8"
+                    font-weight="700" fill="#FCA5A5">SIEM TRUNG TÂM &amp; DOC 24/7</text>
+                  <text x="648" y="198" text-anchor="middle" font-size="9.6" fill="#E2E8F0">Spoke đẩy audit log về Node
+                    7 SIEM TCT</text>
+
+                  <text x="648" y="232" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5"
+                    fill="#FBBF24">⚠ PQN tự đầu tư cụm dHCI + SAN + Backup</text>
+                  <text x="648" y="248" text-anchor="middle" font-family="JetBrains Mono" font-size="9.5"
+                    fill="#FCA5A5">+ thêm 4–5 kỹ sư trực 24/7</text>
+                </g>
+
+                <path d="M764 108 H784" fill="none" stroke="#F59E0B" stroke-width="2.2" class="anim-stream" />
+
+                <!-- Tier 3: Cloud Fabric -->
+                <g class="d-node">
+                  <rect x="784" y="12" width="166" height="252" rx="10" fill="rgba(245,158,11,0.08)" stroke="#F59E0B"
+                    stroke-width="1.6" />
+                  <text x="867" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="10.2"
+                    font-weight="700" fill="#F59E0B">TẦNG 3 · FABRIC CLOUD</text>
+                  <text x="867" y="49" text-anchor="middle" font-size="9.6" fill="#FED7AA">Workspace BI PQN</text>
+                  <rect x="794" y="64" width="146" height="44" rx="6" fill="#0B1328" stroke="#F59E0B" />
+                  <text x="867" y="83" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F1F5F9">OneLake
+                    (Chỉ GOLD)</text>
+                  <text x="867" y="99" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Không đẩy Raw lên mây</text>
+                  <rect x="794" y="118" width="146" height="44" rx="6" fill="#0B1328" stroke="#F59E0B" />
+                  <text x="867" y="137" text-anchor="middle" font-size="10.5" font-weight="700" fill="#F1F5F9">Power BI
+                    + NLP</text>
+                  <text x="867" y="153" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Báo cáo điều hành PQN</text>
+                  <rect x="794" y="172" width="146" height="44" rx="6" fill="#0B1328" stroke="#10B981" />
+                  <text x="867" y="191" text-anchor="middle" font-size="10.5" font-weight="700" fill="#10B981">Purview +
+                    Entra ID</text>
+                  <text x="867" y="207" text-anchor="middle" font-size="9.5" fill="#CBD5E1">RLS tách riêng PQN</text>
+                </g>
+
+                <!-- Return Flow (Dashed Orange along clear bottom corridor) -->
+                <path d="M648 264 V276 H486 V178 H440" fill="none" stroke="#F59E0B" stroke-width="2"
+                  stroke-dasharray="6 4" />
+                <text x="720" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="9.3" fill="#F59E0B">↺
+                  Hồi lưu 2 chiều: Mã chuẩn MDM trả ngược về Spoke PQN &amp; 4 PM qua ESB</text>
+              </svg>
+            </div>
+
+            <!-- View 3: Direct Architectural Diff Table L3 vs L4 -->
+            <div id="pqnViewDiff" style="display:none; flex:1 1 auto; overflow-y:auto;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th style="width:18%;">Thành phần Kiến trúc</th>
+                    <th style="width:41%;">Mô hình L3 · Tenant trên Hub (Đề xuất GĐ đầu)</th>
+                    <th style="width:41%;">Mô hình L4 · Spoke riêng tại PQN (Dự phòng)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>1. Hạ tầng tại PQN</strong></td>
+                    <td><strong>Không mua dHCI mới</strong> — chỉ bố trí 1–2 VM Agent nhẹ
+                      (<code>Debezium / Airbyte</code>) trên server sẵn có (<code>Dell R760xs</code>).</td>
+                    <td><strong>Tự đầu tư cụm dHCI (~5 node)</strong> + SAN + Switch 10G + Backup
+                      <code>Veeam Immutable</code> &amp; K8s đặt tại phòng máy PQN.
+                    </td>
+                  </tr>
+                  <tr>
+                    <td><strong>2. Lưu trữ &amp; Xử lý Raw/OT</strong></td>
+                    <td>Đẩy dữ liệu thô cần dùng qua WAN về <strong>Tenant cách ly</strong> trên Hub 8 node TCT
+                      (MinIO/Iceberg/Spark/Trino).</td>
+                    <td><strong>Lưu &amp; xử lý RAW → SILVER/OT ngay tại Spoke PQN</strong>; đáp ứng bài toán phân tích
+                      cảm biến/thiết bị thời gian thực cường độ cao.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>3. Đường truyền WAN</strong></td>
+                    <td><strong>Dày hơn</strong> (đẩy dữ liệu chi tiết cần dùng qua MPLS/SD-WAN mã hóa
+                      <code>mTLS</code>, có tuyến dự phòng).
+                    </td>
+                    <td><strong>Thưa hơn</strong> (xử lý tại chỗ xong chỉ đẩy bảng tổng hợp &amp; dữ liệu dùng chung về
+                      Hub TCT).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>4. Trục ESB &amp; MDM</strong></td>
+                    <td>Dùng chung <strong>1 trục ESB Vùng 5</strong> &amp; <strong>MDM 10 CN</strong> tại Hub TCT; hồi
+                      lưu mã chuẩn về FAST/MESX.</td>
+                    <td><strong>GIỐNG L3:</strong> Vẫn dùng chung <strong>1 trục ESB Vùng 5</strong> &amp; <strong>MDM
+                        TCT</strong> (không dựng ESB riêng tại đơn vị).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>5. An ninh &amp; Landing Zone</strong></td>
+                    <td>PQN giữ nút <code>Approve / Reject</code> tại Landing Zone riêng; Node 7 SIEM TCT giám sát audit
+                      log tách theo Tenant.</td>
+                    <td>PQN tự giữ Landing Zone/Audit cục bộ &amp; đẩy log liên tục về Node 7 SIEM trung tâm; tự vận
+                      hành backup/DR tại chỗ.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>6. Nhân sự Vận hành</strong></td>
+                    <td><strong>Phù hợp quân số IT hiện tại:</strong> giữ kết nối biên, VM Agent, quyền DB
+                      <code>read-only</code> &amp; đối soát BI (Cấp 5 TCT trực lõi 24/7).
+                    </td>
+                    <td>Cần bổ sung <strong>4–5 kỹ sư chuyên sâu K8s / Storage / Lakehouse trực 24/7</strong> theo chuẩn
+                      SLA của TCT.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
             <div id="pqnArchInfo" class="callout" style="font-size:12px;">
               <strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ
               + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). E-Office &amp; HRM dùng sẵn luồng chung TCT. Toàn bộ xử
@@ -4257,10 +4204,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 26 (MỚI): CHI TIẾT 6 HỆ THỐNG PQN & TÁC ĐỘNG KỸ THUẬT -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="26" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="24" data-act="KỸ THUẬT TẠI PQN"
         data-title="6 Hệ thống Nguồn PQN, Điểm nóng MDM & Tác động Kỹ thuật">
         <div class="header-band">
           <div class="headline-group">
@@ -4270,7 +4214,6 @@
             <p class="slide-sub">Tận dụng sẵn luồng chuẩn E-Office/HRM từ TCT để giảm khối lượng tích hợp; tập trung bảo
               vệ hiệu năng và chuẩn hóa mã cho 4 phần mềm riêng.</p>
           </div>
-          <span class="t-badge warn">Điểm nóng: Vật tư (FAST↔MESX) · KH (3 hệ)</span>
         </div>
         <div class="slide-body">
           <div class="panel glow-cyan">
@@ -4355,183 +4298,7 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 27 (MỚI): VẬN HÀNH CON NGƯỜI & 3 NHỊP HẰNG NGÀY PQN -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="27" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
-        data-title="Vận hành Con người (Cấp 3–4–5) & 3 Nhịp Vận hành tại PQN">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker">QUẢN TRỊ &amp; VẬN HÀNH · KHÔNG PHẢI LẬP ĐỘI TRỰC HẠ TẦNG 24/7 TẠI PQN</div>
-            <h1 class="slide-h1">Phân vai Nhân sự <span class="c-cyan">(Cấp 3–4–5)</span> &amp; <span class="c-warn">3
-                Nhịp Vận hành Khép kín</span></h1>
-            <p class="slide-sub">Ở mô hình L3, Ban Giám đốc PQN giữ quyền quản trị tối cao, còn toàn bộ việc trực máy
-              chủ 24/7 do TCT gánh.</p>
-          </div>
-        </div>
-        <div class="slide-body">
-          <div class="grid-3">
-            <div class="panel glow-warn">
-              <div class="panel-title"><span>Cấp 3 · Ban Giám đốc PQN</span><span class="mono-label warn">DATA
-                  OWNER</span></div>
-              <ul class="clean-list warn-bullets">
-                <li><strong>Chỉ làm quản trị, không thao tác kỹ thuật:</strong> Chịu trách nhiệm giải trình
-                  (Accountable) về dữ liệu của đơn vị.</li>
-                <li><strong>Phê duyệt 10/12 quy trình số hóa:</strong> Đăng ký tài sản dữ liệu, chất lượng, thay đổi, sự
-                  cố, bản ghi chuẩn khi mâu thuẫn, phân quyền, gắn nhãn 6 chiều, từ điển, vòng đời &amp; chia sẻ.</li>
-                <li><strong>Quyền kiểm soát tối cao:</strong> Chỉ định nhân sự Cấp 4 và có quyền <strong>dừng cung cấp /
-                    chia sẻ ngay</strong> khi phát hiện rủi ro.</li>
-              </ul>
-            </div>
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>Cấp 4 · Nghiệp vụ &amp; Team IT PQN</span><span class="mono-label">STEWARD
-                  · KEY USER · IT</span></div>
-              <ul class="clean-list">
-                <li><strong>Data Steward:</strong> Rà soát gói dữ liệu mới tại cổng Landing Zone PQN → bấm
-                  <code>Approve</code> (vào kho chung) hoặc <code>Reject</code> (cách ly).
-                </li>
-                <li><strong>Key User 6 phần mềm:</strong> Nhận ticket khi bị Reject và <strong>sửa dữ liệu ngay tại phần
-                    mềm gốc</strong> (không sửa tay trên Excel).</li>
-                <li><strong>Team IT PQN:</strong> Quản trị 1–2 VM Agent, Adapter, mạng biên SD-WAN/VPN, phối hợp ánh xạ
-                  mã chuẩn và đối soát số liệu BI đầu ra.</li>
-              </ul>
-            </div>
-            <div class="panel glow-ok">
-              <div class="panel-title"><span>Cấp 5 · Tổng công ty (TCT)</span><span class="mono-label ok">DOC · SOC ·
-                  NOC 24/7</span></div>
-              <ul class="clean-list ok-bullets">
-                <li><strong>Vận hành lõi 24/7:</strong> Ban NCPT&amp;CĐS, DOC, SOC/NOC trực toàn bộ cụm Hub 8 node dHCI,
-                  ESB, Lakehouse, MDM, Backup Veeam và SIEM.</li>
-                <li><strong>Không sở hữu dữ liệu PQN:</strong> Chỉ đảm bảo hạ tầng chạy ổn định, an ninh, tách log theo
-                  tenant và diễn tập ứng cứu sự cố 72 giờ.</li>
-                <li><em>(Khung 5 cấp toàn TCT có thêm Cấp 1–2 là HĐ cấp TCT — đơn vị chỉ bố trí Cấp 3 &amp; Cấp 4.)</em>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="panel" style="flex:0 0 auto;">
-            <div class="panel-title"><span>3 Nhịp Vận hành Hằng ngày Khép kín (Nguyên tắc SSOT: Sửa tại
-                nguồn)</span><span class="mono-label">DAILY LOOP</span></div>
-            <div class="grid-3">
-              <div class="sub-card l-cyan">
-                <h4>Nhịp 1 · Tự động theo lịch &amp; sự kiện</h4>
-                <p>6 hệ đẩy dữ liệu qua Vùng 5 → QC cửa vào → Pipeline chạy <code>RAW → SILVER → GOLD</code> → MDM khớp
-                  mã → Power BI cập nhật &amp; trả mã chuẩn về nguồn; SIEM + Veeam chạy song song.</p>
-              </div>
-              <div class="sub-card l-warn">
-                <h4>Nhịp 2 · PQN kiểm soát tại Landing Zone</h4>
-                <p>Data Steward PQN rà gói mới/thay đổi → bấm <strong>Approve</strong> hoặc <strong>Reject</strong>; gắn
-                  <strong>nhãn 6 chiều</strong> (chia sẻ, quan trọng, bí mật, DLCN, nguồn gốc, vòng đời) che DLCN theo
-                  Luật 91/2025.
-                </p>
-              </div>
-              <div class="sub-card l-ok">
-                <h4>Nhịp 3 · Quản trị &amp; Kiểm toán định kỳ</h4>
-                <p>Chạy 12 quy trình điện tử có lưu vết; rà soát ngưỡng chất lượng (DQ) hằng năm; báo cáo đánh giá nội
-                  bộ theo quý, gửi TCT/PVN hằng năm; diễn tập ứng cứu 72h.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 28 (MỚI): CHI PHÍ ƯỚC TÍNH (L3 vs L4) & CƠ CHẾ ĐẦU TƯ -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="28" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
-        data-title="Chi phí Ước tính Tham khảo (L3 vs L4) & Cơ chế Đầu tư PA3">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-warn">BÀI TOÁN ĐẦU TƯ &amp; NGÂN SÁCH TẠI PTSC QUẢNG NGÃI</div>
-            <h1 class="slide-h1">Chi phí Tham khảo <span class="c-ok">L3 vs L4</span> &amp; Cơ chế Đầu tư <span
-                class="c-cyan">Phương án 3</span></h1>
-            <p class="slide-sub">Số ước tính tham chiếu thị trường cho 4 hệ riêng PQN (không phải báo giá chính thức
-              PTSC — khái toán chính thức chốt sau GĐ2A).</p>
-          </div>
-          <span class="t-badge ok">L3 tiết kiệm ~24–26 tỷ sau 5 năm</span>
-        </div>
-        <div class="slide-body">
-          <div class="grid-2-wide">
-            <!-- Left: Chart + Breakdown Table -->
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>So sánh Ước tính Chi phí L3 vs L4 (Đơn vị: Tỷ VNĐ)</span><span
-                  class="mono-label">THAM CHIẾU THỊ TRƯỜNG</span></div>
-              <div class="chart-box" style="min-height:145px;"><canvas id="pqnCostChart"></canvas></div>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Hạng mục ước tính (4 PM riêng PQN)</th>
-                    <th class="col-hl">L3 Tenant (Chọn)</th>
-                    <th>L4 Spoke (Dự phòng)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>1. Phần cứng máy chủ &amp; Lưu trữ</strong></td>
-                    <td class="col-hl"><span class="c-ok"><strong>0 đ</strong></span> (tận dụng VM Dell R760xs)</td>
-                    <td>~8,5 tỷ (~5 node dHCI + Switch 10G)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>2. License hạ tầng (VMware/Veeam)</strong></td>
-                    <td class="col-hl"><span class="c-ok"><strong>0 đ</strong></span></td>
-                    <td>~1,5–2,0 tỷ / năm</td>
-                  </tr>
-                  <tr>
-                    <td><strong>3. Triển khai &amp; Tích hợp 4 PM riêng</strong></td>
-                    <td class="col-hl">~4,0–5,5 tỷ</td>
-                    <td>~7,0–8,5 tỷ (thêm dựng Spoke)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>4. License nền tảng (10 mục · 12T)</strong></td>
-                    <td class="col-hl">~0,3–0,6 tỷ / năm</td>
-                    <td>~0,5–1,0 tỷ / năm</td>
-                  </tr>
-                  <tr>
-                    <td><strong>5. Nhân sự &amp; Vận hành (từ Năm 2)</strong></td>
-                    <td class="col-hl">~0,6 tỷ / năm (phân bổ Hub)</td>
-                    <td>~2,4 tỷ / năm (đội 4–5 kỹ sư 24/7)</td>
-                  </tr>
-                  <tr>
-                    <td><strong>TỔNG NĂM 1 / DUY TRÌ / 5 NĂM</strong></td>
-                    <td class="col-hl"><strong>~6,5–8 tỷ · ~0,9–1,2 tỷ/n · ~10–13 tỷ</strong></td>
-                    <td>~19–21 tỷ · ~3,9–4,4 tỷ/n · ~35–39 tỷ</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-
-            <!-- Right: Mechanism PA3 -->
-            <div class="panel glow-warn">
-              <div class="panel-title"><span>Cơ chế Đầu tư Kiến nghị — Phương án 3 (Kết hợp)</span><span
-                  class="mono-label warn">CHIA TRÁCH NHIỆM</span></div>
-              <div class="sub-card l-cyan">
-                <h4>1. Tổng công ty bỏ vốn (Lõi dùng chung)</h4>
-                <p>• Hạ tầng Hub Tầng 10 CQTCT (dHCI 8 node, ESB Vùng 5, Lakehouse, MDM, SIEM, DOC).<br />• Khung Cloud
-                  Microsoft Fabric F16, Purview &amp; tích hợp hệ dùng chung toàn TCT (<strong>E-Office, HRM</strong>).
-                </p>
-              </div>
-              <div class="sub-card l-warn">
-                <h4>2. PTSC Quảng Ngãi chi trả (theo mức L3)</h4>
-                <p>• <strong>0 tốn CAPEX</strong> mua cụm máy chủ lõi.<br />• Chi trả tích hợp <strong>4 phần mềm riêng
-                    PQN</strong> (Cảng, FAST, MESX, Bán hàng) theo định mức.<br />• Phân bổ hằng năm tiền license (10
-                  mục) &amp; phí vận hành theo mức dùng thực tế. <em>(Thiếu vốn ngay: TCT đầu tư trước &amp; ghi
-                    nợ.)</em></p>
-              </div>
-              <div class="callout danger" style="margin-top:auto;">
-                <strong>3 điểm cần chốt minh bạch với TCT ở GĐ2A:</strong> (1) Mục nào trong 10 license dùng Open Source
-                (0đ) vs thương mại; (2) Tỷ lệ % phân bổ chi phí chung chính thức; (3) Miễn phí tích hợp cho 2 hệ dùng
-                chung E-Office &amp; HRM.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 29 (MỚI): TEAM IT PTSC QUẢNG NGÃI CẦN LÀM GÌ? -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="29" data-act="PTSC QUẢNG NGÃI · ĐỊNH HƯỚNG"
+      <section class="slide" data-slide="25" data-act="KỸ THUẬT TẠI PQN"
         data-title="Team IT PTSC Quảng Ngãi cần làm cụ thể gì? (L3 vs L4)">
         <div class="header-band">
           <div class="headline-group">
@@ -4552,459 +4319,62 @@
         </div>
       </section>
 
-      <!-- ========================================================= -->
-      <!-- SLIDE 30: GĐ 1 - CHUẨN BỊ TỔ CHỨC & KHẢO SÁT HIỆN TRẠNG -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="30" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
-        data-title="GĐ 1: Chuẩn bị Nhân sự, Kiểm kê 6 PM & Đo mạng biên">
+      <section class="slide" data-slide="26" data-act="KỸ THUẬT TẠI PQN"
+        data-title="Cấu hình Kỹ thuật Thực thi (GĐ1–GĐ3) &amp; 5 Câu hỏi Kỹ thuật Chốt với TCT">
         <div class="header-band">
           <div class="headline-group">
-            <div class="q-kicker is-ok">LỘ TRÌNH PQN · GIAI ĐOẠN 1 (CHƯƠNG 3 – MỤC B.1)</div>
-            <h1 class="slide-h1">GĐ 1 · Chuẩn bị <span class="c-cyan">Nhân sự</span>, <span class="c-warn">Kiểm kê 6
-                PM</span> &amp; Đo Mạng biên</h1>
-            <p class="slide-sub">Bước tiếp đoàn khảo sát TCT/Nhà thầu — chuẩn bị kỹ từ đầu để bản thiết kế không bỏ sót
-              dữ liệu thực tế của Quảng Ngãi.</p>
+            <div class="q-kicker is-cyan">CHI TIẾT KỸ THUẬT BÊN DƯỚI LỘ TRÌNH · HỒ SƠ KHẢO SÁT &amp; CÂU HỎI ĐOÀN TCT
+            </div>
+            <h1 class="slide-h1">Hạng mục <span class="c-cyan">Cấu hình Kỹ thuật (GĐ1–GĐ3)</span> &amp; <span
+                class="c-warn">5 Câu hỏi Kỹ thuật</span> Làm việc với TCT</h1>
+            <p class="slide-sub">Chi tiết kỹ thuật bên dưới 5 bước lộ trình quản trị: Mạng biên · Quyền DB/Log ·
+              Dual-Code · UAT &amp; 5 điểm chốt GĐ2A</p>
           </div>
-          <span class="t-badge doc">Bước 1 / 5</span>
-        </div>
-        <div class="slide-body">
-          <div class="grid-3">
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>1.1. Bộ máy Nhân sự Phối hợp</span><span class="mono-label">6 PM × 3
-                  NGƯỜI</span></div>
-              <ul class="clean-list">
-                <li><strong>Ban Giám đốc (Cấp 3):</strong> Chỉ định người làm <strong>Data Owner</strong> chịu trách
-                  nhiệm cao nhất và người điều phối chung.</li>
-                <li><strong>Đầu mối 6 hệ thống (Cấp 4):</strong> Mỗi PM cử đủ 3 vai — <strong>IT</strong> + <strong>Key
-                    User</strong> + <strong>Phụ trách mảng</strong> (Cảng, FAST, MESX, Bán hàng, E-Office, HRM).</li>
-                <li><strong>Data Steward:</strong> Chỉ định người rà soát chất lượng dữ liệu từng mảng.</li>
-              </ul>
-              <div class="callout" style="margin-top:auto;"><strong>Kết quả đạt:</strong> Danh sách nhân sự đầu mối
-                chính thức (tên, vai trò, liên hệ) sẵn sàng tiếp đoàn TCT.</div>
-            </div>
-            <div class="panel glow-warn">
-              <div class="panel-title"><span>1.2. Kiểm kê 6 PM &amp; Dữ liệu ngầm</span><span
-                  class="mono-label warn">KHÔNG BỎ SÓT</span></div>
-              <ul class="clean-list warn-bullets">
-                <li><strong>4 PM riêng PQN:</strong> Lập hồ sơ kỹ thuật DB (SQL Server/Oracle…), phiên bản, dung lượng,
-                  tốc độ tăng/năm, khả năng mở API / <code>read-only</code>.</li>
-                <li><strong>Rà "vùng tối" ngoài 6 PM:</strong> File Excel tổng hợp tay quan trọng, phần mềm cũ đã ngưng
-                  còn dữ liệu lịch sử, thiết bị OT (cân cảng).</li>
-                <li><strong>Báo cáo lệch số:</strong> Liệt kê chỗ đang phải ghép Excel tay &amp; số liệu vênh giữa các
-                  phòng.</li>
-              </ul>
-              <div class="callout warn" style="margin-top:auto;"><strong>Kết quả đạt:</strong> <strong>Biên bản Hiện
-                  trạng PQN</strong> có xác nhận hai bên, không bỏ sót PM ngầm hay dữ liệu lịch sử.</div>
-            </div>
-            <div class="panel glow-ok">
-              <div class="panel-title"><span>1.3. Đo Hạ tầng Biên tại PQN</span><span class="mono-label ok">MẠNG &amp;
-                  VM</span></div>
-              <ul class="clean-list ok-bullets">
-                <li><strong>Đo băng thông SD-WAN / VPN:</strong> Kiểm tra độ ổn định tuyến về Cơ quan TCT vào giờ cao
-                  điểm.</li>
-                <li><strong>Đường truyền dự phòng:</strong> Rà soát phương án dự phòng Internet / 4G-5G khi đứt tuyến
-                  chính.</li>
-                <li><strong>Kiểm tra Server sẵn có:</strong> Đánh giá tài nguyên trống trên <code>Dell R760xs</code> để
-                  cấp 1–2 VM nhẹ chạy Agent.</li>
-              </ul>
-              <div class="callout ok" style="margin-top:auto;"><strong>Kết quả đạt:</strong> Báo cáo năng lực mạng biên
-                &amp; chốt vị trí đặt 1–2 VM Agent tại phòng máy PQN.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 31: GĐ 2A - KHỚP NỐI GOVERNANCE, ESB & SSO/RBAC -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="31" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
-        data-title="GĐ 2A: Khớp nối Governance, Quy chuẩn ESB & Ma trận RBAC">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-ok">LỘ TRÌNH PQN · GIAI ĐOẠN 2A (CHƯƠNG 3 – MỤC B.2.1, B.2.2, B.2.4)</div>
-            <h1 class="slide-h1">GĐ 2A · Khớp nối <span class="c-cyan">Governance</span>, <span class="c-warn">Quy chuẩn
-                ESB</span> &amp; <span class="c-ok">RBAC</span></h1>
-            <p class="slide-sub">Nhà thầu vẽ thiết kế chung — PTSC Quảng Ngãi tham gia chốt ranh giới quyền kiểm soát,
-              định nghĩa nghiệp vụ và phân quyền bảo mật.</p>
-          </div>
-          <span class="t-badge doc">Bước 2A / 5</span>
-        </div>
-        <div class="slide-body">
-          <div class="grid-3">
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>2.1. Lakehouse &amp; Governance</span><span class="mono-label">MỤC
-                  B.2.1</span></div>
-              <ul class="clean-list">
-                <li><strong>Từ điển nghiệp vụ:</strong> Chốt định nghĩa các chỉ số đặc thù PQN (cảng, tồn kho, doanh
-                  thu…) để lên TCT không hiểu sai.</li>
-                <li><strong>Quy chế Landing Zone:</strong> Thống nhất ai bấm <em>Approve / Reject</em> và thời hạn SLA
-                  xử lý gói lỗi.</li>
-                <li><strong>Gắn nhãn PII nhạy cảm:</strong> Đánh dấu cột lương, CCCD (nhất là HRM) để che bắt buộc theo
-                  Luật <code>91/2025</code>.</li>
-              </ul>
-              <div class="callout" style="margin-top:auto;"><strong>Kết quả cần đạt:</strong> Chốt thiết kế phân vùng
-                Tenant + Landing Zone PQN &amp; quy chế duyệt dữ liệu.</div>
-            </div>
-            <div class="panel glow-warn">
-              <div class="panel-title"><span>2.2. Quy chuẩn Trục ESB</span><span class="mono-label warn">MỤC
-                  B.2.2</span></div>
-              <ul class="clean-list warn-bullets">
-                <li><strong>Chuẩn định dạng PQN:</strong> Cung cấp quy chuẩn ngày giờ, tiền tệ, đơn vị tính, cấu trúc mã
-                  chứng từ của 4 PM riêng.</li>
-                <li><strong>Hệ dùng chung TCT:</strong> Xác nhận tích hợp ngang hàng 4 API của <strong>E-Office</strong>
-                  (<code>CreateTicket</code>, <code>ApproveSignEO</code>, <code>UpdateDocument</code>,
-                  <code>UpdateInvoice</code>).
-                </li>
-                <li><strong>Luồng liên thông:</strong> Chốt nhu cầu trao đổi dữ liệu giữa 4 PM riêng PQN qua ESB.</li>
-              </ul>
-              <div class="callout warn" style="margin-top:auto;"><strong>Kết quả cần đạt:</strong> Bộ quy tắc chuẩn hóa
-                &amp; luồng trao đổi dữ liệu qua ESB cho PQN.</div>
-            </div>
-            <div class="panel glow-ok">
-              <div class="panel-title"><span>2.3. Định danh SSO &amp; RBAC</span><span class="mono-label ok">MỤC
-                  B.2.4</span></div>
-              <ul class="clean-list ok-bullets">
-                <li><strong>Rà soát tài khoản:</strong> Đối chiếu danh sách user PQN trên Azure AD (M365), E-Office, HRM
-                  và 4 PM riêng.</li>
-                <li><strong>Lập Ma trận RBAC nội bộ:</strong> Quy định rõ Ban Giám đốc, Trưởng phòng, Kế toán, Vật tư,
-                  Cảng, IT được xem/sửa/xuất/duyệt bảng &amp; báo cáo nào.</li>
-                <li><strong>Bật MFA:</strong> Áp xác thực đa lớp cho tài khoản quản trị &amp; dữ liệu nhạy cảm.</li>
-              </ul>
-              <div class="callout ok" style="margin-top:auto;"><strong>Kết quả cần đạt:</strong> Ma trận RBAC riêng cho
-                Tenant PQN &amp; Power BI RLS (không lộ chéo).</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 32: GĐ 2B - KHỚP NỐI MASTER DATA & DATA PIPELINE -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="32" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
-        data-title="GĐ 2B: Xử lý Điểm nóng Mã chuẩn MDM & Đặc tả Pipeline">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-warn">LỘ TRÌNH PQN · GIAI ĐOẠN 2B (CHƯƠNG 3 – MỤC B.2.3 &amp; B.2.5)</div>
-            <h1 class="slide-h1">GĐ 2B · Chốt <span class="c-warn">Khớp mã Master Data</span> &amp; <span
-                class="c-cyan">Đặc tả Pipeline An toàn</span></h1>
-            <p class="slide-sub">Hai đầu việc quan trọng nhất để không gãy dữ liệu lịch sử khi đồng bộ mã chuẩn và không
-              làm chậm phần mềm lúc chốt sổ.</p>
-          </div>
-          <span class="t-badge warn">Bước 2B / 5</span>
-        </div>
-        <div class="slide-body">
-          <div class="grid-2">
-            <div class="panel glow-warn">
-              <div class="panel-title"><span>2.4. Chuẩn hóa Master Data PQN (Nghiệp vụ + IT)</span><span
-                  class="mono-label warn">MỤC B.2.3</span></div>
-              <div class="sub-card l-danger">
-                <h4>Điểm nóng 1 · Trùng mã Vật tư / Tài sản (FAST ↔ MESX)</h4>
-                <p>Kế toán (FAST) và Vật tư (MESX) ngồi đối chiếu danh mục, thống nhất <strong>đâu là nguồn tin cậy
-                    chính</strong>.</p>
-              </div>
-              <div class="sub-card l-warn">
-                <h4>Điểm nóng 2 · Trùng mã Khách hàng (Bán hàng ↔ FAST ↔ Cảng)</h4>
-                <p>Rà soát khách hàng trùng trên 3 hệ thống để lập quy tắc gộp thành 1 Golden Record.</p>
-              </div>
-              <div class="sub-card l-cyan">
-                <h4>Kiểm tra DB 4 PM riêng (Dual-Code vs Mapping)</h4>
-                <p>Team IT kiểm tra PM nào cho thêm cột mã chuẩn (<code>Dual-Code</code>) nhận hồi lưu từ MDM, PM nào
-                  đóng phải dịch qua bảng ánh xạ trên Hub.</p>
-              </div>
-              <div class="callout warn" style="margin-top:auto;">
-                <strong>Kết quả đạt:</strong> Bảng ánh xạ mã chuẩn PQN &amp; phương án nhận lại mã vàng MDM
-                <strong>không làm gãy chứng từ cũ</strong>.
-              </div>
-            </div>
-
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>2.5. Thiết kế Kỹ thuật Data Pipeline (Team IT)</span><span
-                  class="mono-label">MỤC B.2.5</span></div>
-              <ul class="clean-list">
-                <li><strong>Chỉ rõ giờ cao điểm &amp; chốt sổ:</strong> Thông báo cho nhà thầu lịch chốt sổ kế toán
-                  (FAST), giờ cao điểm Cảng/Bán hàng để <strong>né lịch kéo dữ liệu</strong>.</li>
-                <li><strong>Chốt phương thức từng phần mềm:</strong> Hệ nào kéo <code>CDC</code> (đọc Transaction Log),
-                  hệ nào gọi <code>API</code>, hệ nào chạy <code>Batch</code> ban đêm.</li>
-                <li><strong>Cơ chế chịu lỗi đường truyền:</strong> Thiết kế <code>Idempotency</code> &amp;
-                  <code>Backfill/Replay</code> để khi đứt WAN tạm thời, nối lại không mất hay trùng bản ghi.
-                </li>
-              </ul>
-              <div class="callout" style="margin-top:auto;">
-                <strong>Kết quả đạt:</strong> Bản đặc tả kỹ thuật Pipeline cho 4 PM riêng (nguồn → đích, tần suất) với
-                cam kết <strong>0% gây lock bảng hay chậm phần mềm tác nghiệp</strong>.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 33: GĐ 3 - TRIỂN KHAI KẾT NỐI & KIỂM THỬ UAT -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="33" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
-        data-title="GĐ 3: Cấu hình Mạng biên, Mở quyền DB & Đối soát UAT">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-ok">LỘ TRÌNH PQN · GIAI ĐOẠN 3 (CHƯƠNG 4 &amp; CHƯƠNG 5)</div>
-            <h1 class="slide-h1">GĐ 3 · Mở Cổng Kỹ thuật, <span class="c-cyan">Nối Pipeline</span> &amp; <span
-                class="c-ok">Đối soát Số liệu UAT</span></h1>
-            <p class="slide-sub">Ba bước triển khai thực tế tại PTSC Quảng Ngãi trước khi đưa hệ thống vào vận hành
-              chính thức (Go-Live).</p>
-          </div>
-          <span class="t-badge ok">Bước 3 / 5</span>
-        </div>
-        <div class="slide-body">
-          <div class="grid-3">
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>3.1. Mạng biên &amp; VM Agent</span><span class="mono-label">HẠ TẦNG
-                  BIÊN</span></div>
-              <ul class="clean-list">
-                <li><strong>Cấu hình bảo mật kết nối:</strong> Mở Firewall rule, cấp <code>IP Whitelist</code>, cài
-                  chứng chỉ <code>mTLS / VPN IPSec</code> nối vào Vùng 5 Hub TCT.</li>
-                <li><strong>Dựng 1–2 VM nhẹ:</strong> Cấp VM trên Dell R760xs để cài Agent thu thập
-                  (<code>Debezium / Airbyte</code>).</li>
-                <li><strong>Đồng bộ hệ thống:</strong> Cấu hình <code>NTP</code> &amp; kiểm tra định tuyến
-                  <code>DNS</code> tới 4 server nguồn.
-                </li>
-              </ul>
-              <div class="callout" style="margin-top:auto;"><strong>Kết quả cần đạt:</strong> Đường truyền mã hóa PQN →
-                Vùng 5 Hub thông suốt, có tuyến dự phòng.</div>
-            </div>
-            <div class="panel glow-warn">
-              <div class="panel-title"><span>3.2. Mở quyền DB &amp; Log an toàn</span><span
-                  class="mono-label warn">READ-ONLY</span></div>
-              <ul class="clean-list warn-bullets">
-                <li><strong>Tài khoản chỉ đọc:</strong> Tạo account <code>read-only</code> hoặc quyền đọc Transaction
-                  Log trên Cảng, FAST, MESX, Bán hàng (không cấp quyền ghi).</li>
-                <li><strong>Tăng Log Retention:</strong> Giữ lịch sử Transaction Log đủ dài trên DB nguồn để chống mất
-                  dữ liệu khi đứt WAN tạm thời.</li>
-                <li><strong>Chạy thử luồng lên LZ:</strong> Kiểm tra dữ liệu 4 PM riêng + 2 PM chung chảy về Landing
-                  Zone PQN.</li>
-              </ul>
-              <div class="callout warn" style="margin-top:auto;"><strong>Kết quả cần đạt:</strong> Dữ liệu chảy đủ về
-                Landing Zone, <strong>0% làm chậm</strong> phần mềm nhập liệu gốc.</div>
-            </div>
-            <div class="panel glow-ok">
-              <div class="panel-title"><span>3.3. Test UAT &amp; Đối soát BI</span><span class="mono-label ok">NGHIỆM
-                  THU</span></div>
-              <ul class="clean-list ok-bullets">
-                <li><strong>Đối soát số liệu 100%:</strong> Key User đối chiếu từng chỉ số trên Power BI với phần mềm
-                  gốc tại PQN.</li>
-                <li><strong>Kiểm tra che PII:</strong> Xác nhận các cột nhạy cảm (lương, CCCD) đã được masking đúng
-                  chuẩn Luật 91/2025.</li>
-                <li><strong>Kiểm tra phân quyền RLS:</strong> Thử đăng nhập các vai khác nhau để chắc chắn không lộ chéo
-                  dữ liệu.</li>
-              </ul>
-              <div class="callout ok" style="margin-top:auto;"><strong>Kết quả cần đạt:</strong> Biên bản <strong>nghiệm
-                  thu khớp số BI 100%</strong> &amp; xác nhận an toàn phân quyền.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 34: GĐ 4 & 5 - VẬN HÀNH HẰNG NGÀY & CHỐT CƠ CHẾ TCT -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="34" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
-        data-title="GĐ 4–5: Vận hành Hằng ngày (SSOT) & Đàm phán Chốt TCT">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-warn">LỘ TRÌNH PQN · GIAI ĐOẠN 4 &amp; 5 (GO-LIVE &amp; PHÁP LÝ / NGÂN SÁCH)</div>
-            <h1 class="slide-h1">GĐ 4–5 · Vận hành <span class="c-cyan">SSOT Hằng ngày</span> &amp; <span
-                class="c-warn">Đàm phán Chốt với TCT</span></h1>
-            <p class="slide-sub">Giữ kỷ luật dữ liệu sạch từ nguồn khi vận hành thật, đồng thời chốt rõ các điều khoản
-              tài chính &amp; SLA với Tổng công ty.</p>
-          </div>
-          <span class="t-badge warn">Bước 4–5 / 5</span>
         </div>
         <div class="slide-body">
           <div class="grid-2">
             <div class="panel glow-cyan">
-              <div class="panel-title"><span>GĐ 4 · Vận hành Hằng ngày (3 Nhịp &amp; SSOT)</span><span
-                  class="mono-label">SAU GO-LIVE</span></div>
+              <div class="panel-title"><span>1. Các Cấu hình Kỹ thuật Trọng yếu tại PQN (GĐ1 → GĐ3)</span><span
+                  class="mono-label">INFRA · DB · UAT</span></div>
               <ul class="clean-list">
-                <li><strong>Data Steward duyệt Landing Zone:</strong> Hằng ngày rà gói dữ liệu mới → bấm
-                  <code>Approve</code> (vào kho chung) hoặc <code>Reject</code> (cách ly cảnh báo).
+                <li><strong>Kiểm kê Hạ tầng &amp; Vùng tối (GĐ1):</strong> Đo thực tế băng thông/độ trễ
+                  <code>SD-WAN/VPN</code> &amp; tài nguyên trống <code>Dell R760xs</code>; lập hồ sơ DBMS, dung
+                  lượng/tăng trưởng của 4 PM riêng + nguồn OT (cân cảng) &amp; dữ liệu lịch sử.
                 </li>
-                <li><strong>Key User sửa lỗi ngay tại nguồn (SSOT):</strong> Nhận ticket lỗi thì <strong>sửa thẳng trên
-                    FAST/MESX/Cảng/Bán hàng</strong> — tuyệt đối không sửa tay Excel hay sửa đè trong kho báo cáo.</li>
-                <li><strong>Ban Giám đốc (Cấp 3):</strong> Duyệt 10/12 quy trình số hóa &amp; giữ <strong>nút dừng chia
-                    sẻ ngay</strong> khi phát hiện rủi ro.</li>
-                <li><strong>Team IT PQN:</strong> Theo dõi sức khỏe VM Agent/SD-WAN &amp; phối hợp DOC TCT khi có sự cố
-                  (diễn tập 72h).</li>
+                <li><strong>Quy chuẩn ESB, PII &amp; Dual-Code (GĐ2):</strong> Xác nhận 4 API ngang hàng E-Office; đánh
+                  dấu cột lương/CCCD để <code>masking</code> theo Luật <code>91/2025</code>; kiểm tra DB nào thêm được
+                  cột <code>Dual-Code</code> vs phải ánh xạ trên Hub (không làm gãy chứng từ cũ).</li>
+                <li><strong>Mở Cổng Biên &amp; Bảo vệ DB (GĐ3):</strong> Mở Firewall rule, <code>IP Whitelist</code>,
+                  chứng chỉ <code>mTLS / IPSec</code>, đồng bộ <code>NTP / DNS</code>; cấp tài khoản
+                  <code>read-only</code> / đọc <code>Transaction Log</code>, tăng <code>Log Retention</code> chống mất
+                  dấu khi đứt WAN &amp; đặt lịch né giờ chốt sổ.
+                </li>
+                <li><strong>Kiểm thử Kỹ thuật (UAT):</strong> Kiểm chứng đối soát số liệu BI khớp 100% nguồn gốc, test
+                  phân quyền dòng/cột (<code>RLS/CLS</code>) &amp; kiểm tra ẩn PII trước Go-Live.</li>
               </ul>
-              <div class="callout" style="margin-top:auto;"><strong>Đạt:</strong> Dữ liệu điều hành sạch, truy vết được
-                &amp; PQN giữ toàn quyền kiểm soát.</div>
             </div>
 
             <div class="panel glow-warn">
-              <div class="panel-title"><span>GĐ 5 · Đàm phán Chốt Cơ chế &amp; Tài chính (GĐ 2A)</span><span
-                  class="mono-label warn">QUYỀN LỢI PQN</span></div>
-              <ul class="clean-list warn-bullets">
-                <li><strong>1. Chốt cấp chính thức:</strong> Xác nhận ngưỡng sizing để bảo vệ phương án <strong>L3
-                    Tenant</strong> (tiết kiệm vốn &amp; đúng sức IT).</li>
-                <li><strong>2. Chốt tỷ lệ % Phương án 3:</strong> Thống nhất công thức phân bổ chi phí hằng năm &amp; cơ
-                  chế TCT đầu tư trước – ghi nợ nếu chưa kịp ngân sách.</li>
-                <li><strong>3. Làm rõ License &amp; Miễn phí tích hợp:</strong> Xác định mục nào Open Source (0đ) vs
-                  thương mại; chốt miễn phí tích hợp 2 hệ chung (E-Office, HRM).</li>
-                <li><strong>4. Chốt tiến độ &amp; SLA thật:</strong> Lịch hoàn thành dHCI/ESB tại TCT và thời gian DOC
-                  phản hồi sự cố cho PQN.</li>
-              </ul>
-              <div class="callout warn" style="margin-top:auto;"><strong>Đạt:</strong> Văn bản/Biên bản thống nhất rõ
-                ràng về Cấp, Tỷ lệ chi phí &amp; SLA hai chiều.</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 35: MA TRẬN PHÂN VAI RACI & RANH GIỚI L3 TẠI PQN -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="35" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
-        data-title="Ma trận Phân vai Thực thi tại PQN (Ban GĐ · Nghiệp vụ · IT)">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-ok">TỔNG KẾT PHÂN VAI · NHÌN 1 TRANG BIẾT AI CẦM VIỆC NÀO</div>
-            <h1 class="slide-h1">Ma trận Phân vai Thực thi tại PQN &amp; <span class="c-ok">Ranh giới L3 với TCT</span>
-            </h1>
-            <p class="slide-sub">Phân công rõ 3 nhóm nhân sự tại Quảng Ngãi — toàn bộ phần hạ tầng lõi nặng nhất do Tổng
-              công ty đảm nhiệm.</p>
-          </div>
-        </div>
-        <div class="slide-body">
-          <div class="grid-2-wide">
-            <div class="panel glow-ok">
-              <div class="panel-title"><span>Ma trận Phân vai tại PTSC Quảng Ngãi</span><span class="mono-label ok">BAN
-                  GĐ · NGHIỆP VỤ · IT</span></div>
-              <table class="data-table">
-                <thead>
-                  <tr>
-                    <th>Giai đoạn / Mảng việc</th>
-                    <th>Ban Giám đốc (Cấp 3)</th>
-                    <th>Nghiệp vụ &amp; Key User (Cấp 4)</th>
-                    <th>Team IT PQN (Cấp 4)</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td><strong>1. Chủ trương &amp; Nhân sự</strong></td>
-                    <td>Chốt L3, cử Owner/Steward</td>
-                    <td>Cử Key User đủ 6 PM</td>
-                    <td>Cử IT đủ 6 PM, tổng hợp DS</td>
-                  </tr>
-                  <tr>
-                    <td><strong>2. Khảo sát &amp; Hạ tầng</strong></td>
-                    <td>Duyệt hồ sơ hiện trạng</td>
-                    <td>Rà Excel tay/PM ngầm, chỉ chỗ lệch</td>
-                    <td>Đo SD-WAN, kiểm kê DB, tính VM</td>
-                  </tr>
-                  <tr>
-                    <td><strong>3. Thiết kế &amp; Mã chuẩn</strong></td>
-                    <td>Duyệt quy chế Gov &amp; RBAC</td>
-                    <td>Chốt từ điển, khớp mã Vật tư/KH</td>
-                    <td>Mở <code>read-only</code>/Log, check Dual-Code</td>
-                  </tr>
-                  <tr>
-                    <td><strong>4. Triển khai &amp; UAT</strong></td>
-                    <td>Nghiệm thu kết quả</td>
-                    <td>Test UAT &amp; đối soát số liệu BI</td>
-                    <td>Mở Firewall/mTLS, cài Agent, mask PII</td>
-                  </tr>
-                  <tr>
-                    <td><strong>5. Vận hành hằng ngày</strong></td>
-                    <td>Duyệt 10/12 QT, nút dừng</td>
-                    <td>Steward duyệt LZ; sửa lỗi tại nguồn</td>
-                    <td>Giữ Agent &amp; WAN; phối hợp DOC</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>5 Kết quả Tổng thể &amp; Ranh giới L3</span><span class="mono-label">ĐÍCH
-                  ĐẾN CỦA PQN</span></div>
-              <ul class="clean-list ok-bullets">
-                <li><strong>1. Một nguồn sự thật (SSOT):</strong> Bỏ cảnh ghép Excel 6 mảng; số liệu sạch đồng nhất trên
-                  Power BI.</li>
-                <li><strong>2. Bộ mã chuẩn thông suốt:</strong> Khớp mã Vật tư (FAST↔MESX) &amp; Khách hàng (3 hệ) không
-                  gãy lịch sử.</li>
-                <li><strong>3. PQN giữ quyền kiểm soát:</strong> Duyệt tại Landing Zone, RBAC/RLS cô lập &amp; nút dừng
-                  chia sẻ tức thì.</li>
-                <li><strong>4. An toàn 6 PM &amp; Tuân thủ:</strong> Không lock DB chốt sổ; che PII chuẩn Luật
-                  <code>91/2025</code>.
-                </li>
-                <li><strong>5. Tiết kiệm tối đa:</strong> Không mua dHCI, không dựng ESB/SIEM, không trực K8s 24/7 (TCT
-                  gánh).</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ========================================================= -->
-      <!-- SLIDE 36: KẾ HOẠCH HÀNH ĐỘNG & 4 QUYẾT ĐỊNH XIN LÃNH ĐẠO -->
-      <!-- ========================================================= -->
-      <section class="slide" data-slide="36" data-act="PTSC QUẢNG NGÃI · LỘ TRÌNH"
-        data-title="Hồ sơ Khảo sát & 4 Nội dung Xin Ban Lãnh đạo Chốt">
-        <div class="header-band">
-          <div class="headline-group">
-            <div class="q-kicker is-ok">KẾT LUẬN · HÀNH ĐỘNG NGAY &amp; ĐỀ XUẤT BAN LÃNH ĐẠO PTSC QUẢNG NGÃI</div>
-            <h1 class="slide-h1">Hồ sơ Khảo sát Hiện trạng &amp; <span class="c-ok">4 Quyết định Xin Ban Lãnh đạo
-                Chốt</span></h1>
-            <p class="slide-sub">Đưa PTSC Quảng Ngãi vào thế chủ động hoàn toàn khi làm việc với Đoàn Khảo sát của Tổng
-              công ty.</p>
-          </div>
-          <span class="t-badge ok">Chủ động Giai đoạn 2A</span>
-        </div>
-        <div class="slide-body">
-          <div class="grid-2-wide">
-            <!-- Left: 4 Decisions for Leadership -->
-            <div class="panel glow-ok">
-              <div class="panel-title"><span>4 Nội dung Kính trình Ban Lãnh đạo PQN Phê duyệt Ngay</span><span
-                  class="mono-label ok">QUYẾT ĐỊNH CHỐT</span></div>
-              <div class="sub-card l-ok">
-                <h4>Quyết định 1 · Thống nhất định hướng tiếp cận theo L3 Tenant</h4>
-                <p>Chủ trương tham gia theo mô hình <strong>L3 Tenant (trên Hub TCT)</strong> để tối ưu ngân sách &amp;
-                  phù hợp quân số IT hiện tại; chỉ xem xét L4 khi có số liệu sizing chính thức ở GĐ2A chứng minh đủ 4
-                  điều kiện bắt buộc.</p>
-              </div>
+              <div class="panel-title"><span>2. Hồ sơ Kỹ thuật Chuẩn bị &amp; 5 Câu hỏi Chốt với Đoàn TCT</span><span
+                  class="mono-label warn">LÀM RÕ TẠI GĐ 2A</span></div>
               <div class="sub-card l-cyan">
-                <h4>Quyết định 2 · Chỉ định bộ khung nhân sự phối hợp (Cấp 3 &amp; Cấp 4)</h4>
-                <p>Phân công rõ <strong>Cấp 3 (Data Owner)</strong>, <strong>Cấp 4 (Data Steward)</strong> và <strong>3
-                    đầu mối / mỗi phần mềm</strong> (IT + Key User + Nghiệp vụ) cho đủ 6 hệ thống để làm việc trực tiếp
-                  với Đoàn TCT.</p>
+                <h4>4 Bộ Hồ sơ Kỹ thuật Team IT Chuẩn bị sẵn</h4>
+                <p>• Sơ đồ mạng biên, băng thông SD-WAN/VPN &amp; quy hoạch IP/Firewall.<br />• Danh mục kỹ thuật 6 hệ
+                  thống nguồn + phần mềm cũ/ngầm/cân cảng OT.<br />• Đặc tả DBMS, version, tốc độ tăng dung lượng &amp;
+                  khả năng mở Log/API.<br />• Khung giờ cao điểm / chốt sổ kế toán cần né tải cho từng phần mềm.</p>
               </div>
-              <div class="sub-card l-warn">
-                <h4>Quyết định 3 · Giao Team IT hoàn thiện hồ sơ khảo sát hiện trạng đơn vị</h4>
-                <p>Đo kiểm băng thông thực tế SD-WAN/VPN, rà soát cấu trúc DB/quyền <code>read-only</code> &amp; log của
-                  4 PM riêng, kiểm kê toàn bộ phần mềm cũ/ngầm còn dữ liệu lịch sử.</p>
-              </div>
-              <div class="sub-card l-purple">
-                <h4>Quyết định 4 · Giao đầu mối làm rõ 5 vấn đề kỹ thuật &amp; tài chính với TCT</h4>
-                <p>Chốt công thức chia chi phí Phương án 3, danh mục license Open Source vs thương mại, tiến độ GĐ1, cơ
-                  chế duyệt Landing Zone và phương án tích hợp ERP FAST.</p>
-              </div>
-            </div>
-
-            <!-- Right: Checklist + 5 questions -->
-            <div class="panel glow-cyan">
-              <div class="panel-title"><span>Hồ sơ Khảo sát &amp; 5 Câu hỏi Kỹ thuật Bắt buộc Chốt với TCT</span><span
-                  class="mono-label">TEAM IT CHECKLIST</span></div>
-              <div class="mono-label">Hồ sơ PQN chuẩn bị trước khảo sát</div>
-              <ul class="clean-list">
-                <li>Hiện trạng mạng, băng thông SD-WAN/VPN &amp; quy hoạch IP/Firewall.</li>
-                <li>Danh mục đủ 6 hệ thống (kể cả phần mềm ngầm, hệ thống cũ, OT/cân cảng).</li>
-                <li>Kiến trúc DB, phiên bản DBMS, tăng trưởng dung lượng &amp; quyền truy cập.</li>
-                <li>Danh sách 6 hệ thống × 3 đầu mối + Cấp 3 (Owner) &amp; Cấp 4 (Steward).</li>
-              </ul>
-              <div class="mono-label warn" style="margin-top:4px;">5 Câu hỏi Kỹ thuật bắt buộc chốt với Đoàn TCT</div>
+              <div class="mono-label warn" style="margin-top:4px;">5 Câu hỏi Kỹ thuật Chuyên sâu làm rõ với TCT</div>
               <ul class="clean-list warn-bullets">
-                <li><strong>1. Tiến độ thật GĐ1:</strong> Tình trạng thực tế license, hạ tầng dHCI &amp; trục ESB?</li>
-                <li><strong>2. Ingestion từng PM:</strong> Hệ nào dùng Debezium CDC, hệ nào Airbyte/API?</li>
-                <li><strong>3. Vận hành Landing Zone:</strong> Duyệt theo batch hay row-level, SLA tối đa?</li>
-                <li><strong>4. Chuẩn tích hợp &amp; ERP:</strong> PQN có trong lộ trình SAP S/4HANA &amp; spec API ESB?
-                </li>
-                <li><strong>5. Sizing L3 vs L4 &amp; Chi phí:</strong> Ngưỡng dữ liệu chốt cấp và tỷ lệ % phân bổ GĐ2A?
-                </li>
+                <li><strong>1. Tiến độ thật GĐ1:</strong> Tình trạng vận hành thực tế của cụm dHCI, trục ESB Vùng 5
+                  &amp; bộ bản quyền?</li>
+                <li><strong>2. Phương thức Ingestion từng PM:</strong> Hệ nào dùng <code>Debezium CDC</code>, hệ nào
+                  dùng <code>Airbyte / API / File</code>?</li>
+                <li><strong>3. Cơ chế kỹ thuật Landing Zone:</strong> Duyệt theo lô (<code>batch</code>) hay từng dòng
+                  (<code>row-level</code>), ngưỡng SLA xử lý lỗi?</li>
+                <li><strong>4. Định hướng ERP &amp; Spec ESB:</strong> PQN có trong lộ trình <code>SAP S/4HANA</code>
+                  không hay tích hợp dài hạn <code>ERP FAST</code>?</li>
+                <li><strong>5. Ngưỡng định lượng Sizing L3/L4 &amp; License:</strong> Ngưỡng dung lượng/độ trễ cụ thể và
+                  danh mục <code>Open Source</code> vs thương mại?</li>
               </ul>
             </div>
           </div>
@@ -5038,7 +4408,7 @@
           </svg>
         </button>
         <button type="button" class="page-readout-btn" id="pageReadout" title="Danh sách slide (Phím G)"
-          onclick="toggleJumpMenu()">01 / 36</button>
+          onclick="toggleJumpMenu()">01 / 26</button>
         <button type="button" class="nav-btn" title="Slide tiếp (→ / Space)" onclick="nextSlide()"
           aria-label="Slide tiếp">
           <svg viewBox="0 0 24 24">
@@ -5066,42 +4436,32 @@
 
     // Speaker notes for all 30 slides (Báo cáo Ban Lãnh đạo PTSC Quảng Ngãi)
     const NOTES = {
-      1: "Kính thưa Ban Lãnh đạo PTSC Quảng Ngãi. Hôm nay Team IT xin báo cáo toàn diện 3 nội dung: (1) Data Platform là gì & giải quyết nỗi đau nào; (2) Phân tích sâu kiến trúc kỹ thuật Hybrid Data Platform của TCT để Lãnh đạo thấy rõ nền tảng & Team IT nắm chắc từng thành phần; (3) Định hướng L3/L4, hệ thống dự kiến 6 PM tại Quảng Ngãi và kế hoạch hành động của Team IT.",
-      2: "Chốt ngay bản chất DP trước khi đi vào kỹ thuật: DP KHÔNG thay thế 6 phần mềm đang chạy (4 riêng: Cảng, FAST, MESX, Bán hàng + 2 chung TCT: E-Office, HRM). Nó là trục trung gian gom, làm sạch, chuẩn hóa phía sau để bỏ cảnh ghép tay 310 báo cáo Excel toàn PTSC, giải quyết lệch mã (VD minh họa NCC-001 vs KH-118) và đáp ứng Luật BVDLCN 91/2025/QH15.",
-      3: "Chương 1 của hồ sơ TCT đặt ra 6 mục tiêu trọng tâm và 6 nguyên tắc kỹ thuật cứng. Nhấn mạnh với Lãnh đạo PQN: 100% Raw Data lưu trong lãnh thổ Việt Nam và PTSC nắm trọn 6 tài sản kỹ thuật cốt lõi, không lệ thuộc tài khoản nhà cung cấp.",
-      4: "Phụ lục 1 chứng minh TCT lựa chọn giải pháp rất bài bản: 20 buổi làm việc chính thức (28/04–27/06/2025) với 5 hãng Cloud (Microsoft, IBM, AWS nộp; Google Cloud & Oracle từ chối) và 10 SI trong nước (9/10 nộp hồ sơ).",
-      5: "Chương 2 đặt 3 mô hình lên bàn cân. Bấm tab 'Chi phí Đầu tư & TCO' để minh họa: Hybrid Data Platform là phương án duy nhất vừa giữ an toàn pháp lý dữ liệu gốc tại Việt Nam, vừa khai thác AI/ML hiện đại và tối ưu TCO dài hạn đến 2035.",
-      6: "Kiến trúc Hybrid phân vai 12 phân hệ cực kỳ rõ ràng (bấm 3 nút lọc trên sơ đồ SVG): ESB và SIEM chỉ chạy On-Prem; AI/ML chỉ chạy Cloud; MDM chạy đủ 10 chức năng ở On-Prem còn Cloud chỉ nhận chức năng #9 Publishing.",
-      7: "Chương 3 quy định gói dịch vụ thiết kế kiến trúc dữ liệu trước khi triển khai, áp dụng Domain-Driven Design (Subdomains, Bounded Contexts, Ubiquitous Language) và ánh xạ 5 gói thiết kế (a)–(e) vào đủ 12 phân hệ.",
-      8: "Kiến trúc Data Lakehouse 5 lớp (Ingestion → Processing → Storage → Serving → Governance) kết hợp khung quản trị 2 cấp (TCT & ĐVTV) phân rõ 3 vai: Data Owner, Data Steward, Data Consumer.",
-      9: "Bấm lần lượt 4 tab (b) ESB → (c) ERD & Master Data → (d) SSO/RBAC → (e) Data Pipeline để trình bày nhanh yêu cầu kỹ thuật cốt lõi và deliverables nghiệm thu của Chương 3.",
-      10: "Đi sâu 12 phân hệ On-Prem (Chương 4). Phân hệ 1 (Ingestion) giải quyết đủ 5 loại nguồn thực tế — kể cả phần mềm đóng không có API (dùng CDC đọc Transaction Log) và báo cáo qua email; điều phối theo tải không làm treo nguồn (Airbyte/StreamSets/NiFi + Debezium/Maxwell).",
-      11: "Phân hệ 2 (Lakehouse On-Prem) dùng chuẩn mở S3 (MinIO) + Parquet + Apache Iceberg (ACID, snapshot/rollback, chịu hàng tỷ bản ghi). Phân hệ 3 (ESB — chỉ On-Prem) dùng Apache Camel / WSO2 / IBM App Connect để xóa kết nối 1:1 point-to-point.",
-      12: "Phân hệ 4 (MDM) có 10 chức năng cốt lõi tạo Golden Record. Bấm chọn CN 04 (Matching/Merging), CN 07 (Workflow phê duyệt) và CN 09 (Publishing — chức năng duy nhất lên Cloud) để minh họa. Giải pháp mở: IBM/SAP MDG hoặc tự phát triển chuẩn mở.",
-      13: "Phân hệ 5–6 siết phân quyền RBAC xuống tận bảng/cột/pipeline và tích hợp SSO trực tiếp Azure AD + MFA. Phân hệ 7 (Transform) hỗ trợ Batch & Streaming (windowing, watermark, late data) với Spark, Flink, Airflow, Presto/Trino.",
-      14: "Phân hệ 8 chốt Microsoft Power BI (Gateway Hybrid, RLS). Phân hệ 9 yêu cầu NLP Text-to-Data triển khai cục bộ tại On-Prem tránh rò rỉ. Phân hệ 10 chốt dứt khoát KHÔNG chạy ML On-Prem mà dùng Cloud-Native trên Microsoft Fabric.",
-      15: "Phân hệ 11 (SIEM — chạy riêng Node 7 cấu hình 32 vCPU / 256 GB RAM) giám sát đa định dạng log và phản ứng tự động. Phân hệ 12 (Metadata Governance) dùng OpenMetadata/Atlas/DataHub hỗ trợ Lineage cấp cột và Business Glossary.",
-      16: "So sánh Cloud nội địa vs Quốc tế (Chương 4 – II): khi dữ liệu nhạy cảm đã giữ tại On-Prem ở Việt Nam, Cloud nội địa bộc lộ 4 khoảng trống (Big Data/AI, Hybrid/OneLake shortcut, Purview Governance, SOC 2 Type II / ISO 27017) → chốt Cloud Quốc tế.",
-      17: "Trong 5 nền tảng Quốc tế, Microsoft Fabric đạt tuyệt đối 6/6 tiêu chí vì kế thừa trọn bộ M365, Power BI, Entra ID sẵn có tại PTSC và đồng bộ chiến lược dữ liệu PVN → chốt Microsoft Fabric cho GĐ 1 (2025–2027).",
-      18: "Chương 5 chọn hạ tầng On-Prem: Truyền thống rời rạc, HCI ép mua cả node gây lãng phí khi thiếu disk → chốt dHCI (HCI phân tách) cho phép mở rộng độc lập Compute và Storage, SAN hiệu năng cao, quản lý tập trung tích hợp AI.",
-      19: "Cụm 8 Node logic On-Prem (192 vCPU, 1.088 GB RAM, 40 TB → >200 TB, 15K–50K IOPS), đặc biệt Node 7 SIEM 256 GB RAM; độ trễ SSD ≤1ms, Metadata ≤0.5ms, Query ≤10ms; mạng 10GbE nội cụm ≤1–2ms.",
-      20: "Chiến lược lưu trữ đa bản sao: Raw Data lưu 3 bản tại VN (DC chính, DR site 2, On-Prem Platform — không tải ngược SXKD); Data Product lưu 2 bản (On-Prem + Cloud). Bắt buộc sao lưu liên tục CDP ≤10 giây và phát hiện ransomware thời gian thực.",
-      21: "Thiết kế chi tiết 6 lớp phần cứng & phần mềm lõi tại TCT: 2 Core Switch 25/100GbE VXLAN/EVPN, 4 Server Compute, 2 SAN, 192 license VMware vSphere Foundation (HA/FT/vMotion/Predictive DRS/Tanzu/HCX) và Veeam v12 Immutable chống ransomware.",
-      22: "Bảo mật chiều sâu 7 lớp cho 4 vùng dữ liệu (Public, Internal, Sensitive, Restricted) theo Luật ANM & ISO 27001, giữ audit log 6–12 tháng, DLP chặn gửi Excel nhạy cảm qua email cá nhân. Phòng DOC 9 chức năng với 16 màn hình ghép 55 inch.",
-      23: "Tổng hợp BOM cấp TCT (Phụ lục 2) với 4 tab tương tác. Nhấn mạnh với Lãnh đạo PQN: toàn bộ khối hạ tầng dHCI, phòng DOC và lõi Hybrid đồ sộ này là do TCT đầu tư sẵn làm hậu phương — từ Slide 24 mình đi thẳng vào phần của PTSC Quảng Ngãi.",
-      24: "Chuyển sang Phần 6 (trọng tâm của PTSC Quảng Ngãi). Giải thích khung L1–L4: PQN thuộc Nhóm 4 (có thể L3 hoặc L4, chốt sau GĐ2A). Kiến nghị GĐ đầu đi theo L3 Tenant (thuê phòng riêng trên Hub TCT, 0 mua dHCI mới, phù hợp quân số IT); chỉ lên L4 khi đủ 4 điều kiện bắt buộc.",
-      25: "Sơ đồ 3 tầng dự kiến của PQN theo L3 (bấm 3 nút lọc luồng): tại PQN chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ trên Dell R760xs + SD-WAN; E-Office & HRM dùng sẵn luồng TCT; trên Hub TCT có Landing Zone riêng do Data Owner PQN giữ nút Approve/Reject; mã chuẩn hồi lưu 2 chiều về FAST/MESX.",
-      26: "Bóc tách 6 hệ thống của PQN: 2 hệ dùng chung TCT (E-Office 4 API, HRM masking PII lương/CCCD) giúp giảm mạnh công tích hợp; 4 hệ riêng (FAST, MESX, Cảng, Bán hàng) lưu ý điểm nóng trùng mã vật tư (FAST↔MESX) và khách hàng (3 hệ), cùng yêu cầu kỹ thuật read-only/Transaction Log tránh lock giờ chốt sổ.",
-      27: "Phân vai con người ở L3 rất gọn cho PQN: Ban Giám đốc PQN là Cấp 3 (Data Owner — chỉ quản trị, duyệt 10/12 quy trình & có quyền dừng chia sẻ); Nghiệp vụ + IT PQN là Cấp 4; toàn bộ trực Hub 24/7 do Cấp 5 TCT gánh. Vận hành khép kín theo 3 nhịp & nguyên tắc SSOT (sửa tại nguồn).",
-      28: "Bài toán chi phí tham khảo (lưu ý nói rõ đây là ước tính thị trường cho 4 PM riêng, không phải báo giá PTSC): L3 (~6,5–8 tỷ Năm 1 + ~0,9–1,2 tỷ/năm) nhẹ hơn L4 (~19–21 tỷ Năm 1 + ~3,9–4,4 tỷ/năm) khoảng 24–26 tỷ sau 5 năm. Trình bày cơ chế chia vốn Phương án 3 và 3 điểm cần chốt minh bạch với TCT.",
-      29: "Slide trả lời thẳng câu hỏi Lãnh đạo: 'Team IT PQN cần làm gì?'. Bấm 2 tab để Lãnh đạo thấy rõ: nếu đi L3, Team IT làm gọn 3 mảng (mạng biên & VM Agent, chuẩn bị DB/PII 6 PM nguồn, vận hành Landing Zone & đối soát BI) và KHÔNG phải trực K8s/Storage 24/7 — còn bấm tab L4 sẽ thấy gánh nặng hạ tầng 24/7 vượt biên chế hiện tại.",
-      30: "GĐ 1 (Khảo sát): Để bản thiết kế không sót dữ liệu thực tế của PQN, đơn vị cần làm 3 việc: cử đủ bộ máy 6 PM × 3 người, kiểm kê kỹ thuật 4 PM riêng + dữ liệu ngầm/Excel/OT cân cảng, và đo băng thông SD-WAN + VM Dell R760xs.",
-      31: "GĐ 2A (Khớp nối thiết kế): Nhà thầu vẽ khung chung, PQN chốt 3 điểm bảo vệ quyền lợi: từ điển nghiệp vụ & quy chế duyệt Landing Zone (+ masking PII), quy chuẩn ESB (gồm 4 API E-Office), và Ma trận phân quyền RBAC nội bộ qua Azure AD + MFA.",
-      32: "GĐ 2B (Master Data & Pipeline): PQN xử lý 2 điểm nóng trùng mã (Vật tư FAST↔MESX, Khách hàng 3 hệ), kiểm tra PM nào hỗ trợ Dual-Code nhận mã chuẩn về, và thông báo giờ chốt sổ kế toán để thiết kế Pipeline chạy CDC/Batch không gây lock DB.",
-      33: "GĐ 3 (Triển khai & UAT): Team IT mở Firewall/mTLS, dựng 1–2 VM Agent, tạo tài khoản read-only/Transaction Log + tăng log retention; sau đó Key User đối soát khớp số liệu Power BI 100%, kiểm tra che PII và phân quyền RLS trước khi Go-Live.",
-      34: "GĐ 4–5 (Vận hành & Chốt TCT): Sau Go-Live chạy 3 nhịp với nguyên tắc SSOT (sai đâu sửa thẳng tại phần mềm gốc, không sửa tay Excel); song song GĐ 2A Ban Giám đốc & IT đàm phán chốt cấp L3, tỷ lệ % Phương án 3, license Open Source và SLA với TCT.",
-      35: "Ma trận Phân vai 1 trang: Ban Giám đốc (Cấp 3) giữ chủ trương & nút dừng; Nghiệp vụ/Key User (Cấp 4) làm sạch dữ liệu & duyệt Landing Zone; Team IT (Cấp 4) giữ mạng biên, Agent & quyền DB — toàn bộ hạ tầng lõi nặng nhất do TCT gánh.",
-      36: "Slide chốt buổi họp: trình bày hồ sơ khảo sát hiện trạng Team IT đã chuẩn bị, 5 câu hỏi kỹ thuật bắt buộc chốt với Đoàn TCT, và kính trình Ban Lãnh đạo PQN phê duyệt ngay 4 quyết định để đơn vị bước vào GĐ2A hoàn toàn chủ động."
+      1: "Tài liệu bổ trợ chuyên sâu đi kèm Báo cáo Định hướng Ban Lãnh đạo (file PPTX): dùng để giải thích sâu kiến trúc kỹ thuật 5 Chương + 2 Phụ lục của TCT, cấu tạo 12 phân hệ, hạ tầng dHCI và chi tiết kỹ thuật kết nối 6 hệ thống tại PTSC Quảng Ngãi khi Lãnh đạo hỏi sâu.",
+      2: "Chương 1 của hồ sơ TCT đặt ra 6 mục tiêu trọng tâm và 6 nguyên tắc kỹ thuật cứng. Nhấn mạnh với Lãnh đạo PQN: 100% Raw Data lưu trong lãnh thổ Việt Nam và PTSC nắm trọn 6 tài sản kỹ thuật cốt lõi, không lệ thuộc tài khoản nhà cung cấp.",
+      3: "Phụ lục 1 chứng minh TCT lựa chọn giải pháp rất bài bản: 20 buổi làm việc chính thức (28/04–27/06/2025) với 5 hãng Cloud (Microsoft, IBM, AWS nộp; Google Cloud & Oracle từ chối) và 10 SI trong nước (9/10 nộp hồ sơ).",
+      4: "Chương 2 đặt 3 mô hình lên bàn cân. Bấm tab 'Chi phí Đầu tư & TCO' để minh họa: Hybrid Data Platform là phương án duy nhất vừa giữ an toàn pháp lý dữ liệu gốc tại Việt Nam, vừa khai thác AI/ML hiện đại và tối ưu TCO dài hạn đến 2035.",
+      5: "Kiến trúc Hybrid phân vai 12 phân hệ cực kỳ rõ ràng (bấm 3 nút lọc trên sơ đồ SVG): ESB và SIEM chỉ chạy On-Prem; AI/ML chỉ chạy Cloud; MDM chạy đủ 10 chức năng ở On-Prem còn Cloud chỉ nhận chức năng #9 Publishing.",
+      6: "Chương 3 quy định gói dịch vụ thiết kế kiến trúc dữ liệu trước khi triển khai, áp dụng Domain-Driven Design (Subdomains, Bounded Contexts, Ubiquitous Language) và ánh xạ 5 gói thiết kế (a)–(e) vào đủ 12 phân hệ.",
+      7: "Kiến trúc Data Lakehouse 5 lớp (Ingestion → Processing → Storage → Serving → Governance) kết hợp khung quản trị 2 cấp (TCT & ĐVTV) phân rõ 3 vai: Data Owner, Data Steward, Data Consumer.",
+      8: "Bấm lần lượt 4 tab (b) ESB → (c) ERD & Master Data → (d) SSO/RBAC → (e) Data Pipeline để trình bày nhanh yêu cầu kỹ thuật cốt lõi và deliverables nghiệm thu của Chương 3.",
+      9: "Đi sâu 12 phân hệ On-Prem (Chương 4). Phân hệ 1 (Ingestion) giải quyết đủ 5 loại nguồn thực tế — kể cả phần mềm đóng không có API (dùng CDC đọc Transaction Log) và báo cáo qua email; điều phối theo tải không làm treo nguồn (Airbyte/StreamSets/NiFi + Debezium/Maxwell).",
+      10: "Phân hệ 2 (Lakehouse On-Prem) dùng chuẩn mở S3 (MinIO) + Parquet + Apache Iceberg (ACID, snapshot/rollback, chịu hàng tỷ bản ghi). Phân hệ 3 (ESB — chỉ On-Prem) dùng Apache Camel / WSO2 / IBM App Connect để xóa kết nối 1:1 point-to-point.",
+      11: "Phân hệ 4 (MDM) có 10 chức năng cốt lõi tạo Golden Record. Bấm chọn CN 04 (Matching/Merging), CN 07 (Workflow phê duyệt) và CN 09 (Publishing — chức năng duy nhất lên Cloud) để minh họa. Giải pháp mở: IBM/SAP MDG hoặc tự phát triển chuẩn mở.",
+      12: "Phân hệ 5–6 siết phân quyền RBAC xuống tận bảng/cột/pipeline và tích hợp SSO trực tiếp Azure AD + MFA. Phân hệ 7 (Transform) hỗ trợ Batch & Streaming (windowing, watermark, late data) với Spark, Flink, Airflow, Presto/Trino.",
+      13: "Phân hệ 8 chốt Microsoft Power BI (Gateway Hybrid, RLS). Phân hệ 9 yêu cầu NLP Text-to-Data triển khai cục bộ tại On-Prem tránh rò rỉ. Phân hệ 10 chốt dứt khoát KHÔNG chạy ML On-Prem mà dùng Cloud-Native trên Microsoft Fabric.",
+      14: "Phân hệ 11 (SIEM — chạy riêng Node 7 cấu hình 32 vCPU / 256 GB RAM) giám sát đa định dạng log và phản ứng tự động. Phân hệ 12 (Metadata Governance) dùng OpenMetadata/Atlas/DataHub hỗ trợ Lineage cấp cột và Business Glossary.",
+      15: "So sánh Cloud nội địa vs Quốc tế (Chương 4 – II): khi dữ liệu nhạy cảm đã giữ tại On-Prem ở Việt Nam, Cloud nội địa bộc lộ 4 khoảng trống (Big Data/AI, Hybrid/OneLake shortcut, Purview Governance, SOC 2 Type II / ISO 27017) → chốt Cloud Quốc tế.",
+      16: "Trong 5 nền tảng Quốc tế, Microsoft Fabric đạt tuyệt đối 6/6 tiêu chí vì kế thừa trọn bộ M365, Power BI, Entra ID sẵn có tại PTSC và đồng bộ chiến lược dữ liệu PVN → chốt Microsoft Fabric cho GĐ 1 (2025–2027).",
+      17: "Chương 5 chọn hạ tầng On-Prem: Truyền thống rời rạc, HCI ép mua cả node gây lãng phí khi thiếu disk → chốt dHCI (HCI phân tách) cho phép mở rộng độc lập Compute và Storage, SAN hiệu năng cao, quản lý tập trung tích hợp AI.",
+      18: "Cụm 8 Node logic On-Prem (192 vCPU, 1.088 GB RAM, 40 TB → >200 TB, 15K–50K IOPS), đặc biệt Node 7 SIEM 256 GB RAM; độ trễ SSD ≤1ms, Metadata ≤0.5ms, Query ≤10ms; mạng 10GbE nội cụm ≤1–2ms.",
+      19: "Chiến lược lưu trữ đa bản sao: Raw Data lưu 3 bản tại VN (DC chính, DR site 2, On-Prem Platform — không tải ngược SXKD); Data Product lưu 2 bản (On-Prem + Cloud). Bắt buộc sao lưu liên tục CDP ≤10 giây và phát hiện ransomware thời gian thực.",
+      20: "Thiết kế chi tiết 6 lớp phần cứng & phần mềm lõi tại TCT: 2 Core Switch 25/100GbE VXLAN/EVPN, 4 Server Compute, 2 SAN, 192 license VMware vSphere Foundation (HA/FT/vMotion/Predictive DRS/Tanzu/HCX) và Veeam v12 Immutable chống ransomware.",
+      21: "Bảo mật chiều sâu 7 lớp cho 4 vùng dữ liệu (Public, Internal, Sensitive, Restricted) theo Luật ANM & ISO 27001, giữ audit log 6–12 tháng, DLP chặn gửi Excel nhạy cảm qua email cá nhân. Phòng DOC 9 chức năng với 16 màn hình ghép 55 inch.",
+      22: "Tổng hợp BOM cấp TCT (Phụ lục 2) với 4 tab tương tác. Nhấn mạnh với Lãnh đạo PQN: toàn bộ khối hạ tầng dHCI, phòng DOC và lõi Hybrid đồ sộ này là do TCT đầu tư sẵn làm hậu phương — từ Slide 24 mình đi thẳng vào phần của PTSC Quảng Ngãi.",
+      23: "Slide kiến trúc PQN có 3 tab tương tác so sánh trực diện: Tab 1 (L3 Tenant — đề xuất GĐ đầu, có 4 nút lọc luồng), Tab 2 (L4 Spoke — dự phòng tự dựng cụm dHCI tại PQN), và Tab 3 (Bảng so sánh 6 điểm khác biệt kiến trúc L3 vs L4). Nhấn mạnh: dù L3 hay L4 vẫn dùng chung 1 ESB Vùng 5 & MDM tại TCT.",
+      24: "Bóc tách 6 hệ thống của PQN: 2 hệ dùng chung TCT (E-Office 4 API, HRM masking PII lương/CCCD) giúp giảm mạnh công tích hợp; 4 hệ riêng (FAST, MESX, Cảng, Bán hàng) lưu ý điểm nóng trùng mã vật tư (FAST↔MESX) và khách hàng (3 hệ), cùng yêu cầu kỹ thuật read-only/Transaction Log tránh lock giờ chốt sổ.",
+      25: "Slide trả lời thẳng câu hỏi Lãnh đạo: 'Team IT PQN cần làm gì?'. Bấm 2 tab để Lãnh đạo thấy rõ: nếu đi L3, Team IT làm gọn 3 mảng (mạng biên & VM Agent, chuẩn bị DB/PII 6 PM nguồn, vận hành Landing Zone & đối soát BI) và KHÔNG phải trực K8s/Storage 24/7 — còn bấm tab L4 sẽ thấy gánh nặng hạ tầng 24/7 vượt biên chế hiện tại.",
+      26: "Tổng hợp gọn toàn bộ các cấu hình kỹ thuật bên dưới lộ trình 5 bước (kiểm kê DBMS/WAN, Dual-Code vs Mapping, Firewall/mTLS/NTP/DNS, user read-only & Log Retention, đối soát UAT 100%) cùng 5 câu hỏi kỹ thuật chuyên sâu làm việc với Đoàn TCT tại GĐ2A."
     };
 
     // Build Acts & Jump Menu dynamically
@@ -5477,6 +4837,38 @@
     }
 
     // Slide 25: PQN 3-Tier SVG highlight
+    function switchPqnArch(mode) {
+      const btns = document.querySelectorAll('#pqnArchTabs .pill-btn');
+      const map = { l3: 0, l4: 1, diff: 2 };
+      btns.forEach((b, i) => b.classList.toggle('active', i === map[mode]));
+
+      document.getElementById('pqnViewL3').style.display = mode === 'l3' ? 'flex' : 'none';
+      document.getElementById('pqnViewL4').style.display = mode === 'l4' ? 'flex' : 'none';
+      document.getElementById('pqnViewDiff').style.display = mode === 'diff' ? 'block' : 'none';
+      document.getElementById('pqnFlowBtns').style.display = mode === 'l3' ? 'flex' : 'none';
+
+      const heading = document.getElementById('pqnArchHeading');
+      const sub = document.getElementById('pqnArchSub');
+      const info = document.getElementById('pqnArchInfo');
+
+      if (mode === 'l3') {
+        heading.innerHTML = 'Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span class="c-cyan">Giữ gì tại PQN</span> — <span class="c-warn">Dùng gì trên Hub TCT</span>?';
+        sub.textContent = '4 phần mềm riêng tại PQN + 2 phần mềm chung TCT hội tụ về phân vùng Tenant riêng có khóa trên Hub TCT.';
+        info.className = 'callout';
+        highlightPqn('all');
+      } else if (mode === 'l4') {
+        heading.innerHTML = 'Kiến trúc 3 Tầng PQN (<span class="c-warn">Dự phòng L4</span>): <span class="c-warn">Spoke dHCI tại PQN</span> → Hub TCT → Fabric';
+        sub.textContent = 'Tự đầu tư cụm dHCI (~5 node) & Lakehouse RAW→SILVER tại chỗ · Vẫn dùng chung 1 ESB Vùng 5 & MDM/SIEM TCT · Chỉ lên khi đủ 4 ĐK bắt buộc.';
+        info.className = 'callout warn';
+        info.innerHTML = '<strong>Tóm tắt mô hình dự phòng L4 Spoke tại PQN:</strong> Dữ liệu chi tiết/OT được lưu &amp; xử lý trực tiếp trên cụm dHCI Spoke đặt tại PQN; đường WAN chỉ đẩy bảng tổng hợp về Hub TCT. Tuy nhiên vẫn dùng chung <strong>1 trục ESB Vùng 5, MDM &amp; SIEM TCT</strong>, và PQN phải tự đầu tư hạ tầng dHCI + nuôi đội <strong>4–5 kỹ sư trực K8s/Storage 24/7</strong>.';
+      } else {
+        heading.innerHTML = 'So sánh Kiến trúc Kỹ thuật: <span class="c-ok">L3 Tenant</span> vs <span class="c-warn">L4 Spoke</span> tại PQN';
+        sub.textContent = 'Điểm khác nhau cốt lõi nằm ở vị trí đặt cụm lưu trữ/xử lý Raw Data, lưu lượng đường truyền WAN và đội ngũ trực vận hành 24/7.';
+        info.className = 'callout ok';
+        info.innerHTML = '<strong>Chốt khác biệt cốt lõi:</strong> Dù L3 hay L4 thì <strong>PQN đều giữ nút duyệt Landing Zone</strong> và <strong>đều dùng chung 1 trục ESB + MDM tại TCT</strong>. Khác biệt lớn nhất của L4 là phải tự dựng &amp; trực cụm dHCI/Lakehouse 24/7 tại chỗ — chỉ hợp lý khi thỏa đủ 4 điều kiện bắt buộc.';
+      }
+    }
+
     function highlightPqn(mode) {
       const svg = document.getElementById('pqnArchSvg');
       const btns = document.querySelectorAll('#pqnFlowBtns .pill-btn');
@@ -5562,7 +4954,7 @@
           <div class="panel-title"><span>3. Vẫn làm đủ 100% việc L3 + Đồng bộ</span><span class="mono-label">CÂN NHẮC NHÂN LỰC</span></div>
           <ul class="clean-list">
             <li>Vẫn phải làm trọn 100% công việc chuẩn bị 6 hệ thống nguồn, Landing Zone &amp; Approve/Reject như L3.</li>
-            <li>Đóng gói bảng tổng hợp &amp; dữ liệu dùng chung đẩy định kỳ qua ESB Vùng 5 lên Hub (giảm tải WAN nhưng tổng chi phí 5 năm gấp ~2,4–3 lần).</li>
+            <li>Đóng gói bảng tổng hợp &amp; dữ liệu dùng chung đẩy định kỳ qua ESB Vùng 5 lên Hub (giảm tải WAN nhưng phát sinh đầu tư phần cứng &amp; vận hành 24/7 tại chỗ rất lớn).</li>
           </ul>
           <div class="callout danger" style="margin-top:auto;">
             <strong>Đánh giá thẳng thắn của Team IT:</strong> Với biên chế IT hiện tại của PQN, chưa đủ nhân sự chuyên sâu K8s/Storage/Lakehouse để trực L4 24/7 mà không ảnh hưởng 6 hệ thống SXKD đang chạy.
