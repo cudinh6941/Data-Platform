@@ -1402,7 +1402,7 @@
               </h1>
               <p class="cover-sub" style="margin-top:16px;">
                 Giải thích sâu <strong>Kiến trúc Kỹ thuật TCT (5 Chương + 2 Phụ lục)</strong> · <strong>12 Phân hệ &amp;
-                  Hạ tầng dHCI</strong> · <strong>Kỹ thuật Kết nối 6 Hệ thống PQN</strong>
+                  Hạ tầng dHCI</strong> · <strong>Kỹ thuật Kết nối 4 Hệ thống PQN</strong>
               </p>
             </div>
 
@@ -1430,8 +1430,8 @@
                 <g font-family="JetBrains Mono, monospace" font-size="10.2" font-weight="600">
                   <rect x="10" y="22" width="116" height="44" rx="6" fill="rgba(52,211,153,0.12)" stroke="#34D399"
                     stroke-width="1.4" />
-                  <text x="68" y="40" text-anchor="middle" fill="#34D399" font-size="9.5">4 PM RIÊNG PQN</text>
-                  <text x="68" y="55" text-anchor="middle" fill="#E2E8F0">Cảng · FAST · MESX · HSEQ</text>
+                  <text x="68" y="40" text-anchor="middle" fill="#34D399" font-size="9.5">3 PM RIÊNG PQN</text>
+                  <text x="68" y="55" text-anchor="middle" fill="#E2E8F0">Fast ERP · MESX · HSEQ</text>
                   <rect x="10" y="78" width="116" height="40" rx="6" fill="rgba(96,165,250,0.12)" stroke="#60A5FA"
                     stroke-width="1.3" />
                   <text x="68" y="95" text-anchor="middle" fill="#93C5FD" font-size="9.5">2 PM DÙNG CHUNG</text>
@@ -1530,7 +1530,7 @@
                 <div class="lbl">dHCI · 192 vCPU</div>
               </div>
               <div class="kpi-card warn">
-                <div class="num">06 PM</div>
+                <div class="num">04 PM</div>
                 <div class="lbl">4 riêng + 2 chung PQN</div>
               </div>
               <div class="kpi-card ok">
@@ -3848,7 +3848,7 @@
             </div>
             <h1 class="slide-h1" id="pqnArchHeading">Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span
                 class="c-cyan">Giữ gì tại PQN</span> — <span class="c-warn">Dùng gì trên Hub TCT</span>?</h1>
-            <p class="slide-sub" id="pqnArchSub">4 phần mềm riêng tại PQN + 2 phần mềm chung TCT hội tụ về phân vùng
+            <p class="slide-sub" id="pqnArchSub">3 phần mềm riêng tại PQN (Fast ERP, MESX, HSEQ) + 1 phần mềm dùng chung TCT (E-Office) hội tụ về phân vùng
               Tenant riêng có khóa trên Hub TCT.</p>
           </div>
           <div class="tab-bar" id="pqnArchTabs">
@@ -3863,7 +3863,7 @@
             <!-- Sub-filter bar (only shown on L3) -->
             <div class="tab-bar" id="pqnFlowBtns" style="justify-content:flex-start;">
               <button type="button" class="pill-btn active" onclick="highlightPqn('all')">Toàn cảnh 3 Tầng</button>
-              <button type="button" class="pill-btn" onclick="highlightPqn('local')">4 PM riêng PQN</button>
+              <button type="button" class="pill-btn" onclick="highlightPqn('local')">3 PM riêng PQN</button>
               <button type="button" class="pill-btn ok" onclick="highlightPqn('shared')">E-Office &amp; HRM TCT</button>
               <button type="button" class="pill-btn warn" onclick="highlightPqn('return')">Hồi lưu Mã chuẩn &amp;
                 BI</button>
@@ -3878,17 +3878,12 @@
                     stroke-width="1.6" />
                   <text x="131" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="11"
                     font-weight="700" fill="#22D3EE">TẦNG 1 · TẠI PTSC QUẢNG NGÃI</text>
-                  <rect x="22" y="46" width="104" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="74" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">PM
-                    Cảng</text>
-                  <rect x="136" y="46" width="104" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="188" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">ERP
-                    FAST</text>
+                  <rect x="22" y="46" width="218" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
+                  <text x="131" y="66" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">Fast ERP (Tài chính · Vật tư)</text>
                   <rect x="22" y="86" width="104" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
                   <text x="74" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">MESX</text>
                   <rect x="136" y="86" width="104" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="188" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">PM Bán
-                    hàng</text>
+                  <text x="188" y="106" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">HSEQ</text>
                   <rect x="22" y="128" width="218" height="42" rx="6" fill="rgba(34,211,238,0.14)" stroke="#22D3EE" />
                   <text x="131" y="146" text-anchor="middle" font-family="JetBrains Mono" font-size="10.2"
                     font-weight="700" fill="#22D3EE">1–2 VM Agent (Debezium / Airbyte)</text>
@@ -3902,12 +3897,8 @@
                     stroke-width="1.5" />
                   <text x="131" y="217" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5"
                     font-weight="700" fill="#34D399">DÙNG CHUNG NỀN TẢNG TCT</text>
-                  <rect x="22" y="228" width="104" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="74" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">E-Office
-                    TCT</text>
-                  <rect x="136" y="228" width="104" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="188" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">HRM
-                    TCT</text>
+                  <rect x="22" y="228" width="218" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
+                  <text x="131" y="248" text-anchor="middle" font-size="11" font-weight="600" fill="#F1F5F9">E-Office TCT (4 API chuẩn)</text>
                 </g>
 
                 <!-- WAN Edge -->
@@ -4010,18 +4001,12 @@
                     font-weight="700" fill="#F59E0B">TẦNG 1 · TRẠM SPOKE RIÊNG TẠI PTSC QUẢNG NGÃI</text>
 
                   <!-- 4 Local Systems -->
-                  <rect x="20" y="44" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
-                  <text x="71" y="62" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">PM
-                    Cảng</text>
-                  <rect x="20" y="78" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
-                  <text x="71" y="96" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">ERP
-                    FAST</text>
-                  <rect x="20" y="112" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
-                  <text x="71" y="130" text-anchor="middle" font-size="10.5" font-weight="600"
-                    fill="#F1F5F9">MESX</text>
-                  <rect x="20" y="146" width="102" height="28" rx="5" fill="#0B1328" stroke="#10B981" />
-                  <text x="71" y="164" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">PM Bán
-                    hàng</text>
+                  <rect x="20" y="48" width="102" height="34" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="69" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">Fast ERP</text>
+                  <rect x="20" y="90" width="102" height="34" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="111" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">MESX</text>
+                  <rect x="20" y="132" width="102" height="34" rx="5" fill="#0B1328" stroke="#10B981" />
+                  <text x="71" y="153" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">HSEQ</text>
                   <text x="71" y="191" text-anchor="middle" font-family="JetBrains Mono" font-size="9.2"
                     fill="#FDBA74">OT / IoT cường độ cao</text>
 
@@ -4131,7 +4116,7 @@
                 <path d="M648 264 V276 H486 V178 H440" fill="none" stroke="#F59E0B" stroke-width="2"
                   stroke-dasharray="6 4" />
                 <text x="720" y="280" text-anchor="middle" font-family="JetBrains Mono" font-size="9.3" fill="#F59E0B">↺
-                  Hồi lưu 2 chiều: Mã chuẩn MDM trả ngược về Spoke PQN &amp; 4 PM qua ESB</text>
+                  Hồi lưu 2 chiều: Mã chuẩn MDM trả ngược về Spoke PQN &amp; 3 PM riêng qua ESB</text>
               </svg>
             </div>
 
@@ -4196,7 +4181,7 @@
             </div>
 
             <div id="pqnArchInfo" class="callout" style="font-size:12px;">
-              <strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ
+              <strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 3 PM riêng + 1–2 VM Agent nhẹ
               + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). E-Office &amp; HRM dùng sẵn luồng chung TCT. Toàn bộ xử
               lý nặng, lưu trữ, MDM, SIEM chạy trên phân vùng Tenant cách ly của PQN tại Hub TCT.
             </div>
@@ -4205,14 +4190,14 @@
       </section>
 
       <section class="slide" data-slide="24" data-act="KỸ THUẬT TẠI PQN"
-        data-title="6 Hệ thống Nguồn PQN, Điểm nóng MDM & Tác động Kỹ thuật">
+        data-title="4 Hệ thống Nguồn PQN, Điểm nóng MDM & Tác động Kỹ thuật">
         <div class="header-band">
           <div class="headline-group">
-            <div class="q-kicker">KHẢO SÁT &amp; TÍCH HỢP · 2 HỆ DÙNG CHUNG TCT + 4 HỆ ĐẶC THÙ PQN</div>
-            <h1 class="slide-h1">6 Hệ thống PQN: <span class="c-cyan">Phương án Kết nối</span>, <span
+            <div class="q-kicker">KHẢO SÁT &amp; TÍCH HỢP · 1 HỆ DÙNG CHUNG TCT + 3 HỆ ĐẶC THÙ PQN</div>
+            <h1 class="slide-h1">4 Hệ thống PQN: <span class="c-cyan">Phương án Kết nối</span>, <span
                 class="c-warn">Điểm nóng Trùng mã</span> &amp; Tác động DB</h1>
-            <p class="slide-sub">Tận dụng sẵn luồng chuẩn E-Office/HRM từ TCT để giảm khối lượng tích hợp; tập trung bảo
-              vệ hiệu năng và chuẩn hóa mã cho 4 phần mềm riêng.</p>
+            <p class="slide-sub">Tận dụng sẵn luồng chuẩn E-Office từ TCT để giảm khối lượng tích hợp; tập trung bảo
+              vệ hiệu năng và chuẩn hóa mã cho 3 phần mềm riêng (Fast ERP, MESX, HSEQ).</p>
           </div>
         </div>
         <div class="slide-body">
@@ -4240,18 +4225,9 @@
                     connector).</td>
                 </tr>
                 <tr>
-                  <td><span class="t-badge ok">Dùng chung TCT</span></td>
-                  <td><strong>HRM</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">Nhân sự · Tổ
-                      chức</span></td>
-                  <td>Nhân sự, Cơ cấu tổ chức</td>
-                  <td>Dùng chung nguồn tin cậy nhân sự từ TCT; gắn nhãn bảo mật dữ liệu cá nhân.</td>
-                  <td>Gắn nhãn cột PII nhạy cảm (<strong>lương, CCCD</strong>) để <strong>masking bắt buộc</strong> tại
-                    QC/Landing Zone theo Luật 91/2025.</td>
-                </tr>
-                <tr>
                   <td><span class="t-badge doc">Riêng PQN</span></td>
-                  <td><strong>ERP FAST</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">Tài chính
-                      · Mua sắm</span></td>
+                  <td><strong>Fast ERP</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">Tài chính
+                      · Vật tư · KH</span></td>
                   <td><span class="c-warn">NCC, Vật tư, KH</span>, Hợp đồng</td>
                   <td>Thiết kế Adapter theo chuẩn ERD/MDM thay SAP (chốt CDC/API/File tại GĐ2A).</td>
                   <td>Kiểm tra quyền đọc <code>Transaction Log</code> / tài khoản <code>read-only</code>, tuyệt đối
@@ -4269,29 +4245,16 @@
                 </tr>
                 <tr>
                   <td><span class="t-badge doc">Riêng PQN</span></td>
-                  <td><strong>PM Cảng</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">Khai thác
-                      cảng</span></td>
-                  <td><span class="c-warn">Khách hàng</span>, HĐ, Dự án</td>
-                  <td>Giữ tại chỗ, nối Adapter về Hub; lưu ý dữ liệu chuyên ngành cảng &amp; OT/cân cảng (nếu có).</td>
-                  <td>Xác minh DB engine, khả năng mở read-only/API, schema chứng từ &amp; giữ log retention đủ dài khi
-                    đứt WAN.</td>
-                </tr>
-                <tr>
-                  <td><span class="t-badge doc">Riêng PQN</span></td>
-                  <td><strong>PM Bán hàng</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">Bán
-                      hàng · Thu tiền</span></td>
-                  <td><span class="c-warn">Khách hàng</span>, Hợp đồng</td>
-                  <td>Nối Adapter về Hub; MDM đối sánh khớp khách hàng chung giữa <strong>Bán hàng ↔ FAST ↔
-                      Cảng</strong>.</td>
-                  <td>Xác định tần suất đồng bộ (Airbyte batch/CDC) &amp; quy tắc đối soát công nợ; chuẩn
-                    <code>Idempotency / Replay</code>.
-                  </td>
+                  <td><strong>HSEQ</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">An toàn · Môi trường · CL</span></td>
+                  <td>Nhân sự, Đơn vị, Dự án, Tài sản</td>
+                  <td>Nối Adapter (API/Batch hoặc CDC) về Hub; chuẩn hóa danh mục sự cố, ngày an toàn &amp; chứng chỉ.</td>
+                  <td>Xác minh DB engine/API, khả năng mở <code>read-only</code>; gắn nhãn <strong>PII nhạy cảm</strong> (hồ sơ y tế/nhân sự) để <strong>masking bắt buộc</strong> theo Luật 91/2025.</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <div class="callout warn">
-            <strong>Lưu ý kỹ thuật cho Bộ phận CNTT PQN trước khảo sát:</strong> Ngoài 6 hệ thống trên, cần rà soát toàn
+            <strong>Lưu ý kỹ thuật cho Bộ phận CNTT PQN trước khảo sát:</strong> Ngoài 4 hệ thống trên, cần rà soát toàn
             bộ
             <strong>phần mềm cũ / hệ thống ngầm / thiết bị OT (cân cảng)</strong> còn lưu dữ liệu lịch sử cần giữ hoặc
             đối chiếu để báo cáo đầy đủ trong hồ sơ khảo sát GĐ2A.
@@ -4341,7 +4304,7 @@
               <ul class="clean-list">
                 <li><strong>Kiểm kê Hạ tầng &amp; Vùng tối (GĐ1):</strong> Đo thực tế băng thông/độ trễ
                   <code>SD-WAN/VPN</code> &amp; tài nguyên trống <code>Dell R760xs</code>; lập hồ sơ DBMS, dung
-                  lượng/tăng trưởng của 4 PM riêng + nguồn OT (cân cảng) &amp; dữ liệu lịch sử.
+                  lượng/tăng trưởng của 3 PM riêng (Fast ERP, MESX, HSEQ) + nguồn OT/Excel (nếu còn dùng) &amp; dữ liệu lịch sử.
                 </li>
                 <li><strong>Quy chuẩn ESB, PII &amp; Dual-Code (GĐ2):</strong> Xác nhận 4 API ngang hàng E-Office; đánh
                   dấu cột lương/CCCD để <code>masking</code> theo Luật <code>91/2025</code>; kiểm tra DB nào thêm được
@@ -4439,7 +4402,7 @@
 
     // Speaker notes for all 30 slides (Báo cáo Ban Lãnh đạo PTSC Quảng Ngãi)
     const NOTES = {
-      1: "Tài liệu bổ trợ chuyên sâu đi kèm Báo cáo Định hướng Ban Lãnh đạo (file PPTX): dùng để giải thích sâu kiến trúc kỹ thuật 5 Chương + 2 Phụ lục của TCT, cấu tạo 12 phân hệ, hạ tầng dHCI và chi tiết kỹ thuật kết nối 6 hệ thống tại PTSC Quảng Ngãi khi Lãnh đạo hỏi sâu.",
+      1: "Tài liệu bổ trợ chuyên sâu đi kèm Báo cáo Định hướng Ban Lãnh đạo (file PPTX): dùng để giải thích sâu kiến trúc kỹ thuật 5 Chương + 2 Phụ lục của TCT, cấu tạo 12 phân hệ, hạ tầng dHCI và chi tiết kỹ thuật kết nối 4 hệ thống tại PTSC Quảng Ngãi khi Lãnh đạo hỏi sâu.",
       2: "Chương 1 của hồ sơ TCT đặt ra 6 mục tiêu trọng tâm và 6 nguyên tắc kỹ thuật cứng. Nhấn mạnh với Lãnh đạo PQN: 100% Raw Data lưu trong lãnh thổ Việt Nam và PTSC nắm trọn 6 tài sản kỹ thuật cốt lõi, không lệ thuộc tài khoản nhà cung cấp.",
       3: "Phụ lục 1 chứng minh TCT lựa chọn giải pháp rất bài bản: 20 buổi làm việc chính thức (28/04–27/06/2025) với 5 hãng Cloud (Microsoft, IBM, AWS nộp; Google Cloud & Oracle từ chối) và 10 SI trong nước (9/10 nộp hồ sơ).",
       4: "Chương 2 đặt 3 mô hình lên bàn cân. Bấm tab 'Chi phí Đầu tư & TCO' để minh họa: Hybrid Data Platform là phương án duy nhất vừa giữ an toàn pháp lý dữ liệu gốc tại Việt Nam, vừa khai thác AI/ML hiện đại và tối ưu TCO dài hạn đến 2035.",
@@ -4462,8 +4425,8 @@
       21: "Bảo mật chiều sâu 7 lớp cho 4 vùng dữ liệu (Public, Internal, Sensitive, Restricted) theo Luật ANM & ISO 27001, giữ audit log 6–12 tháng, DLP chặn gửi Excel nhạy cảm qua email cá nhân. Phòng DOC 9 chức năng với 16 màn hình ghép 55 inch.",
       22: "Tổng hợp BOM cấp TCT (Phụ lục 2) với 4 tab tương tác. Nhấn mạnh với Lãnh đạo PQN: toàn bộ khối hạ tầng dHCI, phòng DOC và lõi Hybrid đồ sộ này là do TCT đầu tư sẵn làm hậu phương — từ Slide 24 mình đi thẳng vào phần của PTSC Quảng Ngãi.",
       23: "Slide kiến trúc PQN có 3 tab tương tác so sánh trực diện: Tab 1 (L3 Tenant — đề xuất GĐ đầu, có 4 nút lọc luồng), Tab 2 (L4 Spoke — dự phòng tự dựng cụm dHCI tại PQN), và Tab 3 (Bảng so sánh 6 điểm khác biệt kiến trúc L3 vs L4). Nhấn mạnh: dù L3 hay L4 vẫn dùng chung 1 ESB Vùng 5 & MDM tại TCT.",
-      24: "Bóc tách 6 hệ thống của PQN: 2 hệ dùng chung TCT (E-Office 4 API, HRM masking PII lương/CCCD) giúp giảm mạnh công tích hợp; 4 hệ riêng (FAST, MESX, Cảng, Bán hàng) lưu ý điểm nóng trùng mã vật tư (FAST↔MESX) và khách hàng (3 hệ), cùng yêu cầu kỹ thuật read-only/Transaction Log tránh lock giờ chốt sổ.",
-      25: "Slide trả lời thẳng câu hỏi Lãnh đạo: 'Bộ phận CNTT PQN cần làm gì?'. Bấm 2 tab để Lãnh đạo thấy rõ: nếu đi L3, Bộ phận CNTT làm gọn 3 mảng (mạng biên & VM Agent, chuẩn bị DB/PII 6 PM nguồn, vận hành Landing Zone & đối soát BI) và KHÔNG phải trực K8s/Storage 24/7 — còn bấm tab L4 sẽ thấy gánh nặng hạ tầng 24/7 vượt biên chế hiện tại.",
+      24: "Bóc tách 4 hệ thống hiện tại của PQN: 1 hệ dùng chung TCT (E-Office 4 API chuẩn) giúp giảm công tích hợp; 3 hệ riêng (Fast ERP, MESX, HSEQ) lưu ý điểm nóng trùng mã vật tư (Fast ERP↔MESX), yêu cầu kỹ thuật read-only/Transaction Log tránh lock giờ chốt sổ và masking PII trên HSEQ/Fast ERP.",
+      25: "Slide trả lời thẳng câu hỏi Lãnh đạo: 'Bộ phận CNTT PQN cần làm gì?'. Bấm 2 tab để Lãnh đạo thấy rõ: nếu đi L3, Bộ phận CNTT làm gọn 3 mảng (mạng biên & VM Agent, chuẩn bị DB/PII 4 PM nguồn, vận hành Landing Zone & đối soát BI) và KHÔNG phải trực K8s/Storage 24/7 — còn bấm tab L4 sẽ thấy gánh nặng hạ tầng 24/7 vượt biên chế hiện tại.",
       26: "Tổng hợp gọn toàn bộ các cấu hình kỹ thuật bên dưới lộ trình 5 bước (kiểm kê DBMS/WAN, Dual-Code vs Mapping, Firewall/mTLS/NTP/DNS, user read-only & Log Retention, đối soát UAT 100%) cùng 5 câu hỏi kỹ thuật chuyên sâu làm việc với Đoàn TCT tại GĐ2A."
     };
 
@@ -4856,7 +4819,7 @@
 
       if (mode === 'l3') {
         heading.innerHTML = 'Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span class="c-cyan">Giữ gì tại PQN</span> — <span class="c-warn">Dùng gì trên Hub TCT</span>?';
-        sub.textContent = '4 phần mềm riêng tại PQN + 2 phần mềm chung TCT hội tụ về phân vùng Tenant riêng có khóa trên Hub TCT.';
+        sub.textContent = '3 phần mềm riêng tại PQN (Fast ERP, MESX, HSEQ) + 1 phần mềm dùng chung TCT (E-Office) hội tụ về phân vùng Tenant riêng có khóa trên Hub TCT.';
         info.className = 'callout';
         highlightPqn('all');
       } else if (mode === 'l4') {
@@ -4883,7 +4846,7 @@
 
       if (mode === 'all') {
         svg.classList.remove('svg-dim');
-        info.innerHTML = '<strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 4 PM riêng + 1–2 VM Agent nhẹ + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). E-Office &amp; HRM dùng sẵn luồng chung TCT. Toàn bộ xử lý nặng, lưu trữ, MDM, SIEM chạy trên phân vùng Tenant cách ly của PQN tại Hub TCT.';
+        info.innerHTML = '<strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi chỉ giữ 3 PM riêng + 1–2 VM Agent nhẹ + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). E-Office &amp; HRM dùng sẵn luồng chung TCT. Toàn bộ xử lý nặng, lưu trữ, MDM, SIEM chạy trên phân vùng Tenant cách ly của PQN tại Hub TCT.';
         return;
       }
       svg.classList.add('svg-dim');
@@ -4892,9 +4855,9 @@
         if (z.includes(mode)) el.classList.add('hl');
       });
       if (mode === 'local') {
-        info.innerHTML = '<strong>Luồng 4 phần mềm riêng tại PQN (Cảng, FAST, MESX, Bán hàng):</strong> Giữ nguyên tại phòng máy PQN, gắn 1–2 VM Agent (Debezium/Airbyte) đẩy qua đường truyền MPLS/SD-WAN mã hóa mTLS vào Vùng 5 &amp; Landing Zone riêng của PQN.';
+        info.innerHTML = '<strong>Luồng 3 phần mềm riêng tại PQN (Fast ERP, MESX, HSEQ):</strong> Giữ nguyên tại phòng máy PQN, gắn 1–2 VM Agent (Debezium/Airbyte) đẩy qua đường truyền MPLS/SD-WAN mã hóa mTLS vào Vùng 5 &amp; Landing Zone riêng của PQN.';
       } else if (mode === 'shared') {
-        info.innerHTML = '<strong>Luồng 2 hệ thống dùng chung TCT (E-Office &amp; HRM):</strong> Hưởng sẵn kết nối chuẩn của TCT (4 API E-Office + nguồn tin cậy HRM), PQN chỉ cần khai báo user, phân quyền và gắn nhãn che DLCN (lương, CCCD) — không phải phát triển lại connector.';
+        info.innerHTML = '<strong>Luồng 1 hệ thống dùng chung TCT (E-Office):</strong> Hưởng sẵn kết nối chuẩn của TCT (4 API E-Office + nguồn tin cậy HRM), PQN chỉ cần khai báo user, phân quyền và gắn nhãn che DLCN (lương, CCCD) — không phải phát triển lại connector.';
       } else {
         info.innerHTML = '<strong>Luồng đầu ra &amp; hồi lưu 2 chiều:</strong> Dữ liệu sạch GOLD đẩy lên Workspace BI riêng của PQN trên Microsoft Fabric (bảo vệ RLS); đồng thời mã chuẩn Golden Record từ MDM Hub trả ngược về đồng bộ cho FAST/MESX qua ESB.';
       }
@@ -4914,9 +4877,9 @@
           </ul>
         </div>
         <div class="panel glow-warn">
-          <div class="panel-title"><span>2. Chuẩn bị 6 Hệ thống Nguồn</span><span class="mono-label warn">DB · LOG · PII</span></div>
+          <div class="panel-title"><span>2. Chuẩn bị 4 Hệ thống Nguồn</span><span class="mono-label warn">DB · LOG · PII</span></div>
           <ul class="clean-list warn-bullets">
-            <li>Tạo tài khoản <code>read-only</code> / quyền đọc <code>Transaction Log</code> cho Cảng, ERP FAST, MESX, Bán hàng (không gây lock giờ chốt sổ).</li>
+            <li>Tạo tài khoản <code>read-only</code> / quyền đọc <code>Transaction Log</code> cho Fast ERP, MESX, HSEQ (không gây lock giờ chốt sổ).</li>
             <li>Kiểm tra chính sách giữ log (<code>log retention</code>) đủ dài để tránh mất vị trí đọc khi đứt WAN tạm thời.</li>
             <li>Xác nhận 4 API ngang hàng cho E-Office &amp; rà soát các phần mềm cũ/ngầm còn dữ liệu lịch sử.</li>
             <li>Gắn nhãn cột <strong>PII nhạy cảm</strong> (lương, CCCD) để <strong>masking bắt buộc</strong> tại QC/Landing Zone.</li>
@@ -4925,7 +4888,7 @@
         <div class="panel glow-ok">
           <div class="panel-title"><span>3. Vận hành khi chạy L3</span><span class="mono-label ok">PHÙ HỢP QUÂN SỐ IT</span></div>
           <ul class="clean-list ok-bullets">
-            <li>Phối hợp Cấp 3 (Data Owner), Cấp 4 (Data Steward) và <strong>6 PM × 3 đầu mối</strong>.</li>
+            <li>Phối hợp Cấp 3 (Data Owner), Cấp 4 (Data Steward) và <strong>4 PM × 3 đầu mối</strong>.</li>
             <li>Theo dõi cổng <strong>Landing Zone</strong>: xử lý lỗi QC, tiếp nhận ticket khi Reject và phối hợp Key User sửa tại nguồn.</li>
             <li>Lập bảng ánh xạ mã 9 miền khi TCT ban hành bộ mã chuẩn; giám sát sức khỏe Agent &amp; đối soát BI đầu ra.</li>
           </ul>
@@ -4956,11 +4919,11 @@
         <div class="panel glow-cyan">
           <div class="panel-title"><span>3. Vẫn làm đủ 100% việc L3 + Đồng bộ</span><span class="mono-label">CÂN NHẮC NHÂN LỰC</span></div>
           <ul class="clean-list">
-            <li>Vẫn phải làm trọn 100% công việc chuẩn bị 6 hệ thống nguồn, Landing Zone &amp; Approve/Reject như L3.</li>
+            <li>Vẫn phải làm trọn 100% công việc chuẩn bị 4 hệ thống nguồn, Landing Zone &amp; Approve/Reject như L3.</li>
             <li>Đóng gói bảng tổng hợp &amp; dữ liệu dùng chung đẩy định kỳ qua ESB Vùng 5 lên Hub (giảm tải WAN nhưng phát sinh đầu tư phần cứng &amp; vận hành 24/7 tại chỗ rất lớn).</li>
           </ul>
           <div class="callout danger" style="margin-top:auto;">
-            <strong>Đánh giá thực tế nguồn lực CNTT:</strong> Với biên chế CNTT hiện tại của PQN, chưa đủ nhân sự chuyên sâu K8s/Storage/Lakehouse để trực L4 24/7 mà không ảnh hưởng 6 hệ thống SXKD đang chạy.
+            <strong>Đánh giá thực tế nguồn lực CNTT:</strong> Với biên chế CNTT hiện tại của PQN, chưa đủ nhân sự chuyên sâu K8s/Storage/Lakehouse để trực L4 24/7 mà không ảnh hưởng 4 hệ thống SXKD đang chạy.
           </div>
         </div>
       </div>`

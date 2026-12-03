@@ -21,7 +21,7 @@
    - *L3 Tenant vs L4 Spoke* → "thuê phòng riêng có khóa trên cụm máy chủ TCT (không mua phần cứng mới) so với tự dựng trạm riêng tại PQN (tự mua cụm dHCI + nuôi đội trực 24/7)".
 3. **Minh bạch tuyệt đối các điểm chưa chốt:**
    - Cấp triển khai chính thức (`L3` hay `L4`), tỷ lệ % chia chi phí `Phương án 3` và khái toán chính thức **chưa chốt** — sẽ thống nhất với Đoàn TCT tại **GĐ2A**.
-   - Danh mục 4 phần mềm riêng PQN (*Cảng, ERP FAST, MESX, Bán hàng/HSEQ*) sẽ rà soát chốt lại chính xác trong bước kiểm kê GĐ1.
+   - Danh mục 3 phần mềm riêng PQN (*Fast ERP, MESX, HSEQ/HSEQ*) sẽ rà soát chốt lại chính xác trong bước kiểm kê GĐ1.
 4. **7 điểm bấm tương tác "ăn tiền" trên slide (nhớ bấm khi nói):**
    - **Slide 4:** Tab `6 Tiêu chí Kỹ thuật` ↔ `Chi phí Đầu tư & TCO`
    - **Slide 5:** 3 nút lọc SVG `Chỉ On-Prem` → `Chỉ Cloud` → `Luồng Đồng bộ 2 chiều`
@@ -37,7 +37,7 @@
 
 ### Slide 1 — Trang bìa: Tài liệu Bổ trợ Chuyên sâu Data Platform ⏱ 0,5 phút
 **Em nói:**
-> "Kính thưa Giám đốc và Ban Lãnh đạo. Tiếp nối phần báo cáo định hướng tổng thể ở file trình bày chính, bộ slide chuyên sâu này đi thẳng vào **chiều sâu kỹ thuật bên dưới**: từ 5 Chương + 2 Phụ lục trong hồ sơ Tổng công ty đến **phương án đấu nối kỹ thuật cho 6 hệ thống tại PTSC Quảng Ngãi**, nhằm giúp Ban Lãnh đạo thấy rõ độ chắc chắn của giải pháp trước khi phê duyệt triển khai."
+> "Kính thưa Giám đốc và Ban Lãnh đạo. Tiếp nối phần báo cáo định hướng tổng thể ở file trình bày chính, bộ slide chuyên sâu này đi thẳng vào **chiều sâu kỹ thuật bên dưới**: từ 5 Chương + 2 Phụ lục trong hồ sơ Tổng công ty đến **phương án đấu nối kỹ thuật cho 4 hệ thống tại PTSC Quảng Ngãi**, nhằm giúp Ban Lãnh đạo thấy rõ độ chắc chắn của giải pháp trước khi phê duyệt triển khai."
 
 **➜ Câu dẫn sang Slide 2:** "Mọi lựa chọn công nghệ của Tổng công ty đều không phải chọn theo cảm tính, mà xuất phát từ 6 mục tiêu và 6 nguyên tắc kỹ thuật cứng ngay ở Chương 1." *(Bấm `→`)*
 
@@ -99,7 +99,7 @@
 > "Chương 3 quy định gói tư vấn thiết kế trước khi xây, áp dụng phương pháp **DDD *(Thiết kế hướng theo Miền Nghiệp vụ)*** — nghĩa là lấy chính nghiệp vụ thực tế của các phòng ban làm gốc chứ không làm theo kiểu kỹ thuật máy móc.
 >
 > Để Ban Lãnh đạo dễ hình dung, em lấy ngay một **ví dụ thực tế tại PTSC Quảng Ngãi** khi cùng nói về chữ **'Khách hàng'** và **'Doanh thu'**:
-> - **Nếu KHÔNG làm DDD:** IT thấy trong *PM Cảng*, *ERP FAST* và *MESX* đều có bảng lưu đối tác nên gộp thẳng thành 1 bảng chung. Hậu quả là khi lên báo cáo cho Sếp: bên *PM Cảng* hiểu khách hàng là hãng tàu/đại lý (tính doanh thu theo **ngày tàu rời cầu**), còn bên *ERP FAST* hiểu khách hàng là pháp nhân xuất hóa đơn & công nợ (tính doanh thu theo **ngày xuất hóa đơn VAT**) — ai cũng đúng theo phần mềm của mình nhưng **Ban Giám đốc nhìn vào thấy 2 con số lệch nhau**.
+> - **Nếu KHÔNG làm DDD:** IT thấy trong *Fast ERP*, *MESX* và *HSEQ* đều có bảng lưu đối tác nên gộp thẳng thành 1 bảng chung. Hậu quả là khi lên báo cáo cho Sếp: bên *PM Cảng* hiểu khách hàng là hãng tàu/đại lý (tính doanh thu theo **ngày tàu rời cầu**), còn bên *ERP FAST* hiểu khách hàng là pháp nhân xuất hóa đơn & công nợ (tính doanh thu theo **ngày xuất hóa đơn VAT**) — ai cũng đúng theo phần mềm của mình nhưng **Ban Giám đốc nhìn vào thấy 2 con số lệch nhau**.
 > - **Khi áp dụng 4 bước DDD ở cột trái:**
 >   1. **Tách ranh giới mảng nghiệp vụ (`Subdomains & Bounded Contexts`):** Chia rõ 3 miền độc lập (*Miền Khai thác Cảng · Miền Tài chính Kế toán · Miền Vật tư/Cơ khí MESX*), chốt rõ thông số tàu/bến do Phòng Cảng làm chủ, mã số thuế/công nợ/hóa đơn do Phòng TCKT làm chủ, vật tư/bảo dưỡng do Phòng Kỹ thuật/Vật tư làm chủ.
 >   2. **Chốt 'từ điển chung' giữa IT & Nghiệp vụ (`Ubiquitous Language`):** Phân biệt rạch ròi 2 chỉ tiêu trên Dashboard (*Sản lượng/Doanh thu tạm tính Cảng* theo ngày rời bến vs *Doanh thu ghi nhận Tài chính* theo hóa đơn FAST) và thống nhất đơn vị tính vật tư giữa MESX ↔ FAST (tránh bên lưu `Cái`, bên lưu `Bộ` hay `Kg`).
@@ -238,21 +238,21 @@
 *(👉 **Thao tác:** Mặc định ở tab **`1 · Kiến trúc L3 (Tenant)`** (bấm nhanh các nút lọc luồng con nếu cần), sau đó bấm sang **`2 · Kiến trúc L4 (Spoke)`** rồi chốt ở **`3 · Khác biệt L3 ↔ L4`**.)*
 
 **Em nói:**
-> - **Ở Tab 1 — Kiến trúc L3 Tenant *(phương án Team IT đề xuất GĐ đầu)*:** Tại Quảng Ngãi giữ nguyên **4 phần mềm riêng**, chỉ tận dụng máy chủ sẵn có (`Dell R760xs`) dựng **1–2 máy ảo Agent nhẹ (`Debezium / Airbyte`)**, đẩy dữ liệu qua đường truyền **MPLS/SD-WAN mã hóa `mTLS`** vào **Landing Zone riêng** (nơi Data Owner PQN giữ nút `Approve/Reject`) và phân vùng **Tenant cách ly** trên Hub 8 node TCT; còn E-Office và HRM hưởng sẵn luồng TCT.
+> - **Ở Tab 1 — Kiến trúc L3 Tenant *(phương án Team IT đề xuất GĐ đầu)*:** Tại Quảng Ngãi giữ nguyên **3 phần mềm riêng**, chỉ tận dụng máy chủ sẵn có (`Dell R760xs`) dựng **1–2 máy ảo Agent nhẹ (`Debezium / Airbyte`)**, đẩy dữ liệu qua đường truyền **MPLS/SD-WAN mã hóa `mTLS`** vào **Landing Zone riêng** (nơi Data Owner PQN giữ nút `Approve/Reject`) và phân vùng **Tenant cách ly** trên Hub 8 node TCT; còn E-Office và HRM hưởng sẵn luồng TCT.
 > - **Bấm sang Tab 2 — Kiến trúc L4 Spoke *(phương án dự phòng)*:** Cụm máy chủ **dHCI Spoke (~5 node + SAN)** và kho lưu trữ/xử lý `RAW → SILVER` được dời xuống đặt tại Quảng Ngãi để xử lý dữ liệu lớn/OT tại chỗ, đường WAN chỉ gửi bảng tổng hợp về TCT. Tuy nhiên, **cả L3 lẫn L4 đều vẫn dùng chung 1 trục ESB Vùng 5, MDM 10 CN và Node 7 SIEM tại TCT** — không có ESB riêng tại đơn vị.
 > - **Bấm sang Tab 3 — Khác biệt L3 ↔ L4:** Bảng này đối chiếu gọn 6 điểm khác nhau, trong đó điểm cốt lõi khiến Team IT kiến nghị đi L3 trước là **L4 đòi hỏi tự đầu tư cụm dHCI/SAN và phải bổ sung 4–5 kỹ sư chuyên sâu K8s/Storage trực 24/7**, vượt biên chế IT hiện tại."
 
-**➜ Câu dẫn sang Slide 24:** "Dù đi theo hướng nào, bài toán thực tế nhất của Quảng Ngãi vẫn là **6 hệ thống nguồn đang chạy** — chúng ta cần biết từng hệ thống nối vào trục chung bằng cách nào và có điểm nóng rủi ro nào cần tránh." *(Bấm `→`)*
+**➜ Câu dẫn sang Slide 24:** "Dù đi theo hướng nào, bài toán thực tế nhất của Quảng Ngãi vẫn là **4 hệ thống nguồn đang chạy** — chúng ta cần biết từng hệ thống nối vào trục chung bằng cách nào và có điểm nóng rủi ro nào cần tránh." *(Bấm `→`)*
 
 ---
 
-### Slide 24 — 6 Hệ thống Nguồn PQN, Điểm nóng MDM & Tác động Kỹ thuật ⏱ 1,5 phút
+### Slide 24 — 4 Hệ thống Nguồn PQN, Điểm nóng MDM & Tác động Kỹ thuật ⏱ 1,5 phút
 **Em nói:**
-> "Trên bảng kỹ thuật 6 hệ thống của PQN:
-> - **2 hệ dùng chung TCT (`E-Office`, `HRM`):** Đã có sẵn 4 API chuẩn cho E-Office và luồng tin cậy cho HRM — PQN chỉ cần khai báo phân quyền và gắn nhãn che dữ liệu cá nhân (`lương, CCCD`) theo Luật `91/2025`.
-> - **4 hệ riêng tại PQN (`ERP FAST`, `MESX`, `Cảng`, `Bán hàng` — và rà soát đối chiếu thêm `HSEQ` nếu có trong kiểm kê GĐ1):** Team IT đã khoanh vùng **2 điểm nóng trùng mã** — ví dụ 1 chiếc van/bơm bên kho `MESX` theo dõi theo `Cái` nhưng bên kế toán `FAST` hạch toán theo `Bộ` (`FAST ↔ MESX`), hoặc cùng 1 hãng tàu vừa nằm ở `PM Cảng`, `Bán hàng` lẫn `FAST` (`3 hệ`) — đồng thời xác định yêu cầu kỹ thuật bắt buộc là cấp tài khoản `read-only` / đọc `Transaction Log` và né lịch chốt sổ để **tuyệt đối không gây lock bảng giờ cao điểm**."
+> "Trên bảng kỹ thuật 4 hệ thống của PQN:
+> - **1 hệ dùng chung TCT (`E-Office`):** Đã có sẵn 4 API chuẩn cho E-Office — PQN chỉ cần khai báo user và phân quyền trên cổng chung TCT.
+> - **3 hệ riêng tại PQN (`Fast ERP`, `MESX`, `HSEQ` — kèm rà soát thêm Excel nghiệp vụ/nguồn OT nếu còn dùng):** Team IT đã khoanh vùng **điểm nóng trùng mã** — ví dụ 1 chiếc van/bơm bên kho `MESX` theo dõi theo `Cái` nhưng bên kế toán `Fast ERP` hạch toán theo `Bộ` (`Fast ERP ↔ MESX`), hoặc hồ sơ nhân sự/y tế trên `HSEQ` cần gắn nhãn che `PII` theo Luật `91/2025` — đồng thời xác định yêu cầu kỹ thuật bắt buộc là cấp tài khoản `read-only` / đọc `Transaction Log` và né lịch chốt sổ để **tuyệt đối không gây lock bảng giờ cao điểm**."
 
-**➜ Câu dẫn sang Slide 25:** "Với sơ đồ kết nối và 6 hệ thống nguồn như vậy, khối lượng công việc cụ thể mà **Team IT PTSC Quảng Ngãi** phải gánh ở L3 so với L4 khác nhau ra sao?" *(Bấm `→`)*
+**➜ Câu dẫn sang Slide 25:** "Với sơ đồ kết nối và 4 hệ thống nguồn như vậy, khối lượng công việc cụ thể mà **Team IT PTSC Quảng Ngãi** phải gánh ở L3 so với L4 khác nhau ra sao?" *(Bấm `→`)*
 
 ---
 
@@ -287,7 +287,7 @@ Khi Lãnh đạo chỉ cần nắm nhanh **"bên dưới kỹ thuật có chắc
 | **1. Nguyên tắc & Hybrid** | **S2 → S4 → S5** | Raw Data 100% tại VN, vì sao chọn Hybrid (tab TCO) & phân bổ 12 phân hệ | 3 phút |
 | **2. Công nghệ lõi & MDM** | **S9 → S11 → S14** | CDC đọc Log không khóa DB nguồn, MDM 10 CN (bấm `CN09 Cloud`), SIEM Node 7 | 3 phút |
 | **3. Cloud & Hạ tầng TCT** | **S16 → S17 → S19 → S21** | MS Fabric 6/6, vì sao dHCI, 3 bản Raw + CDP ≤ 10s, Bảo mật 7 lớp & DOC | 3 phút |
-| **4. Kỹ thuật tại PQN** | **S23 → S24 → S25 → S26** | **3 tab L3 vs L4 vs Khác biệt**, 6 PM nguồn & điểm nóng MDM, Việc Team IT & 5 câu hỏi chốt TCT | 5 phút |
+| **4. Kỹ thuật tại PQN** | **S23 → S24 → S25 → S26** | **3 tab L3 vs L4 vs Khác biệt**, 4 PM nguồn & điểm nóng MDM, Việc Team IT & 5 câu hỏi chốt TCT | 5 phút |
 
 ---
 
@@ -298,17 +298,17 @@ Khi Lãnh đạo chỉ cần nắm nhanh **"bên dưới kỹ thuật có chắc
 - **Mở lại:** Slide 23 (Tab L3) & PPTX Slide 6.
 - **Trả lời:** Dạ không mất quyền kiểm soát. Trên Hub TCT, dữ liệu PQN nằm trong **phân vùng Tenant riêng cách ly bằng RBAC/ABAC** và audit log SIEM tách riêng theo từng đơn vị. Trước khi vào kho dùng chung, gói dữ liệu phải qua **Landing Zone riêng của PQN** do Data Owner (Ban Giám đốc PQN) giữ nút **Approve / Reject** và có quyền dừng chia sẻ ngay lập tức.
 
-**2. *“Kéo dữ liệu từ ERP FAST, MESX hay PM Cảng có làm chậm hay treo phần mềm lúc anh em đang làm việc, nhất là giờ chốt sổ cuối tháng không?”***
+**2. *“Kéo dữ liệu từ Fast ERP, MESX hay HSEQ có làm chậm hay treo phần mềm lúc anh em đang làm việc, nhất là giờ chốt sổ cuối tháng không?”***
 - **Mở lại:** Slide 9 & Slide 24.
 - **Trả lời:** Dạ không nhờ cơ chế **CDC (đọc Transaction Log)** và **điều phối theo tải**. Hệ thống đọc từ sổ nhật ký phụ hoặc kéo batch ngoài giờ chốt sổ kế toán bằng tài khoản `read-only`, tránh tuyệt đối hiện tượng khóa bảng (`lock DB`).
 
 **3. *“Quảng Ngãi mình là đơn vị lớn (Nhóm 4), sao không lên luôn L4 Spoke cho chủ động mà lại chọn L3 Tenant?”***
 - **Mở lại:** Slide 23 (bấm Tab 2 `L4` & Tab 3 `Khác biệt L3 ↔ L4`) & Slide 25 (tab `L4`).
-- **Trả lời:** Dạ có 3 lý do kỹ thuật thực tế: (1) L4 đòi hỏi đạt đủ 4 điều kiện bắt buộc nhưng **vẫn không có trục ESB riêng** (vẫn dùng ESB Vùng 5 TCT); (2) L4 buộc tự đầu tư cụm dHCI/SAN/Immutable Backup tại chỗ; (3) L4 đòi hỏi thêm **4–5 kỹ sư chuyên sâu K8s/Storage/Lakehouse trực 24/7** — biên chế IT hiện tại của PQN chưa gánh được mà không ảnh hưởng 6 hệ thống đang chạy. Đi L3 trước là bước đi an toàn nhất; sau này phát sinh nhu cầu thực tế vẫn nâng cấp được sau GĐ2A.
+- **Trả lời:** Dạ có 3 lý do kỹ thuật thực tế: (1) L4 đòi hỏi đạt đủ 4 điều kiện bắt buộc nhưng **vẫn không có trục ESB riêng** (vẫn dùng ESB Vùng 5 TCT); (2) L4 buộc tự đầu tư cụm dHCI/SAN/Immutable Backup tại chỗ; (3) L4 đòi hỏi thêm **4–5 kỹ sư chuyên sâu K8s/Storage/Lakehouse trực 24/7** — biên chế IT hiện tại của PQN chưa gánh được mà không ảnh hưởng 4 hệ thống đang chạy. Đi L3 trước là bước đi an toàn nhất; sau này phát sinh nhu cầu thực tế vẫn nâng cấp được sau GĐ2A.
 
 **4. *“Mình có phải mua phần mềm mới hay tuyển thêm nhiều người IT nếu đi L3 không?”***
 - **Mở lại:** Slide 23 (Tab 1 `L3`) & Slide 25 (tab `L3`).
-- **Trả lời:** Dạ **không phải mua thay thế 6 phần mềm đang chạy** và **không phải tuyển đội trực hạ tầng 24/7**. Tại PQN chỉ tận dụng 1–2 VM nhẹ trên server Dell R760xs sẵn có để cài Agent, còn toàn bộ hạ tầng lõi 24/7 do Cấp 5 TCT gánh.
+- **Trả lời:** Dạ **không phải mua thay thế 4 phần mềm đang chạy** và **không phải tuyển đội trực hạ tầng 24/7**. Tại PQN chỉ tận dụng 1–2 VM nhẹ trên server Dell R760xs sẵn có để cài Agent, còn toàn bộ hạ tầng lõi 24/7 do Cấp 5 TCT gánh.
 
 ### B. Nhóm câu hỏi kỹ thuật sâu về Giải pháp của TCT
 **5. *“Microsoft Fabric chưa có Data Center tại Việt Nam (đặt ở Singapore/Hong Kong), dùng có vi phạm Luật An ninh mạng & Luật BVDLCN 91/2025 không?”***
