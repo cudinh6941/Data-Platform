@@ -55,7 +55,7 @@
 > "Theo cập nhật mới nhất của Taskforce CĐS TCT và kế hoạch `PDT27`, bức tranh hiện tại gồm **3 điểm cốt lõi**:
 > 1. **Tiến độ thật tại TCT (`12/2026`):** Phần lõi Cơ quan TCT (`Combo 1`) đang ở giai đoạn thiết kế (`12/2026`), tới **đầu `03/2027` mới Go-live tích hợp ESB**. Còn lớp hạ tầng **`Multi-tenant`** cho khối đơn vị mở rộng hiện **đang mô phỏng để trình A. Hùng duyệt (họp BCĐ `07/12`)** và **đang deal giá sỉ**; bộ chuẩn tích hợp, gán nhãn `ISO 27001` và Master Data dùng chung cũng đang hoàn thiện bản V1 (`15/12` review Sổ tay CĐS).
 > 2. **Vị trí của PQN:** TCT chỉ mua tập trung `Combo 1` cho `6 Chi nhánh`. PQN thuộc **`Combo 2`** (giữ `Fast ERP, MESX, HSEQ`, dùng chung `E-Office` và nối `Data Platform`), **tự mua sắm theo giá sỉ TCT deal**. Trong tháng `12/2026` này phải đăng ký chọn **Nhóm 2** (mua xong trước `05/2027`, khá gấp thủ tục) hay **Nhóm 3** (mua từ `30/06/2027`, Go-live `09–12/2027` — **khuyến nghị cho PQN** để an toàn thủ tục và học kinh nghiệm Nhóm 1–2).
-> 3. **Việc PQN cần làm ngay:** Bám sát đợt *deal giá sỉ* và góp ý chuẩn cùng TCT trong tháng 12, đồng thời chốt đăng ký `Combo 2 + L3 Tenant + Nhóm 3` và rà sẵn 4 phần mềm nội bộ."
+> 3. **Việc PQN cần làm ngay:** Bám sát đợt *deal giá sỉ* và góp ý chuẩn cùng TCT trong tháng 12, đồng thời chốt đăng ký `Combo 2 + L3 Tenant + Nhóm 3` và rà sẵn 5 phần mềm nội bộ."
 
 *➜ Câu dẫn sang Slide 4:* "Đó là bối cảnh chung từ Tổng công ty. Còn nhìn thẳng vào thực tế vận hành tại PQN hiện nay, chúng ta đang gặp đúng 3 điểm nghẽn nào?" *(Bấm `→`)*
 
@@ -64,7 +64,7 @@
 ### Slide 4 — 3 Điểm nghẽn thực tế
 **Em nói:**
 > "Hiện trạng của PQN có 3 điểm nghẽn rất rõ:
-> 1. **Dữ liệu phân mảnh:** Chúng ta đang chạy **4 hệ thống rời rạc** (`Fast ERP, MESX, HSEQ, E-Office`), chưa kể các file Excel nghiệp vụ và trạm cân/OT nếu còn dùng riêng lẻ.
+> 1. **Dữ liệu phân mảnh:** Chúng ta đang chạy **5 hệ thống rời rạc** (`FAST ERP, MESX, HSEQ, Cảng, E-Office`), chưa kể các file Excel nghiệp vụ và trạm cân/OT nếu còn dùng riêng lẻ.
 > 2. **Báo cáo thủ công:** Toàn PTSC có tới khoảng **310 báo cáo Excel ghép tay**. Mỗi kỳ chốt số gửi Ban Giám đốc hay TCT, các phòng phải xuất file rồi ghép lại — vừa chậm, vừa tốn công đối chiếu, lại khó xem chuỗi lịch sử 5–10 năm.
 > 3. **Lệch mã danh mục (`1 → N`):** Cùng một đối tác hay vật tư nhưng mỗi phần mềm đặt một mã khác nhau *(ví dụ minh họa: `NCC-001` bên FAST nhưng là `KH-118` bên MESX)* khiến lãnh đạo rất khó nhìn tổng chi phí hay doanh thu thực."
 
@@ -74,7 +74,7 @@
 
 ### Slide 5 — Hiểu đúng bản chất & Giá trị
 **Em nói:**
-> "Xin khẳng định ngay: **Data Platform KHÔNG PHẢI phần mềm tác nghiệp mới và KHÔNG thay thế phần mềm cũ**. Anh chị em vẫn làm việc bình thường trên `Fast ERP, MESX, HSEQ, E-Office` như hằng ngày.
+> "Xin khẳng định ngay: **Data Platform KHÔNG PHẢI phần mềm tác nghiệp mới và KHÔNG thay thế phần mềm cũ**. Anh chị em vẫn làm việc bình thường trên `FAST ERP, MESX, HSEQ, Cảng, E-Office` như hằng ngày.
 > Data Platform đóng vai trò **kho tổng hợp và trạm trung chuyển ở phía sau**: hút dữ liệu từ các phần mềm, kiểm tra chất lượng, chuẩn hóa mã dùng chung để tạo **một nguồn sự thật duy nhất (`SSOT`)**.
 > Khác với ghép Excel rời rạc, mọi con số trên nền tảng đều biết rõ đến từ phòng nào, ngày nào, ai phê duyệt — từ đó mang lại **4 giá trị trực tiếp**: Dashboard điều hành tức thời, bỏ nhập liệu lặp lại, minh bạch trách nhiệm sửa sai tại gốc, và an toàn pháp lý mặc định."
 
@@ -92,7 +92,7 @@
 > 3. **Mô hình Kết hợp (`Hybrid` — Cách TCT chọn):** Lấy **ưu điểm của cả hai** — **giữ 100% dữ liệu gốc, nhạy cảm trong nước**, chỉ đẩy phần **dữ liệu sạch, đã duyệt** lên đám mây Microsoft để làm báo cáo và AI.
 >
 > Cụ thể, luồng dữ liệu đi qua **3 chặng rất rành mạch**:
-> - **Chặng 1 — Tại PQN:** 4 phần mềm nguồn giữ nguyên hoạt động; dữ liệu được kéo qua đường truyền riêng mã hóa bằng cơ chế an toàn, **không làm chậm phần mềm đang chạy**.
+> - **Chặng 1 — Tại PQN:** 5 phần mềm nguồn giữ nguyên hoạt động; dữ liệu được kéo qua đường truyền riêng mã hóa bằng cơ chế an toàn, **không làm chậm phần mềm đang chạy**.
 > - **Chặng 2 — Trung tâm nội bộ tại Việt Nam (On-Premise):** Dữ liệu vào **Phòng đệm riêng của PQN** để kiểm tra và **chỉ đi tiếp khi PQN bấm Duyệt**. Dữ liệu gốc, nhạy cảm giữ 100% tại trung tâm trong nước, kèm làm sạch, che dữ liệu cá nhân và lưu nhật ký an ninh 24/7.
 > - **Chặng 3 — Khai thác & Báo cáo (Cloud Microsoft Fabric):** Chỉ **dữ liệu sạch, đã duyệt** mới đưa lên Power BI và công cụ AI phục vụ lãnh đạo xem mọi nơi theo đúng thẩm quyền. Đồng thời mã chuẩn hóa được **trả ngược** về để các phần mềm tại PQN đồng bộ theo."
 
@@ -130,7 +130,7 @@
 ### Slide 9 — Ranh giới vận hành (theo hướng L3)
 **Em nói:**
 > "Ranh giới rất rõ ràng:
-> - **Tại PTSC Quảng Ngãi:** Giữ nguyên 4 phần mềm nguồn phục vụ SXKD hằng ngày; chỉ cài bộ kết nối nhẹ ở biên và giữ **quyền phê duyệt đầu vào** tại Phòng đệm.
+> - **Tại PTSC Quảng Ngãi:** Giữ nguyên 5 phần mềm nguồn phục vụ SXKD hằng ngày; chỉ cài bộ kết nối nhẹ ở biên và giữ **quyền phê duyệt đầu vào** tại Phòng đệm.
 > - **Tại Tổng công ty:** Đảm nhiệm **100% hạ tầng lõi** — từ cụm máy chủ lưu trữ, sao lưu dự phòng, giám sát an ninh 24/7, trục tích hợp chung, cổng sẵn cho `E-Office`, cho tới việc làm sạch, hợp nhất mã và dựng bộ dashboard chuẩn.
 > Tóm gọn 1 câu: **Với `L3`, PQN không phải ôm gánh nặng phần cứng và trực kỹ thuật 24/7, nhưng vẫn nắm trọn quyền kiểm soát và nhận đầy đủ giá trị báo cáo.**"
 
@@ -153,7 +153,7 @@
 > "Thông điệp quan trọng nhất ở Slide 11 là: **Dữ liệu không phải việc riêng của phòng IT**. Theo Quy chế 5 cấp của TCT, tại PQN chia 3 vai rõ rệt:
 > - **Cấp 3 — Chủ quản dữ liệu (Ban Giám đốc PQN):** Quản trị và ra quyết định (không thao tác kỹ thuật) — chốt mô hình tham gia, phê duyệt phân quyền, duyệt khi có xung đột dữ liệu và nắm nút dừng chia sẻ.
 > - **Cấp 4 — Chủ sở hữu nghiệp vụ (Trưởng các phòng TCKT, KH/TM, KT/Vật tư, Sản xuất, HSEQ, VP & Key User):** Đây là lực lượng **cầm trịch nội dung** — thống nhất định nghĩa chỉ tiêu, chuẩn hóa mã khách hàng/vật tư/tài sản, duyệt gói dữ liệu tại Phòng đệm và đối soát số liệu báo cáo BI với số gốc.
-> - **Cấp 4 Kỹ thuật — Cầu nối biên (Bộ phận CNTT PQN):** Giữ kết nối biên an toàn, kiểm kê kiến trúc 3 phần mềm riêng (`Fast ERP, MESX, HSEQ`), mở quyền chỉ đọc tránh giờ chốt sổ và phối hợp Cấp 5 TCT khi có sự cố."
+> - **Cấp 4 Kỹ thuật — Cầu nối biên (Bộ phận CNTT PQN):** Giữ kết nối biên an toàn, kiểm kê kiến trúc 5 phần mềm riêng (`FAST ERP, MESX, HSEQ, Cảng`), mở quyền chỉ đọc tránh giờ chốt sổ và phối hợp Cấp 5 TCT khi có sự cố."
 
 *➜ Câu dẫn sang Slide 12:* "Vậy lộ trình triển khai các đầu việc này từ nay đến khi vận hành chính thức sẽ đi qua mấy bước?" *(Bấm `→`)*
 
@@ -164,15 +164,15 @@
 ### Slide 12 — Lộ trình triển khai dự kiến (5 bước từ khảo sát đến vận hành chính thức)
 **Em nói:**
 > "Để Ban Giám đốc và các phòng ban nhìn thấy rõ từng bước ai làm gì và ra kết quả gì, lộ trình gồm **5 bước rất cụ thể**:
-> - **Bước 1 (`GĐ 1` — Chuẩn bị tại PQN, làm ngay):** Cử Lãnh đạo phụ trách và đầu mối từng phòng cho **4 phần mềm** (`Fast ERP, MESX, HSEQ, E-Office`); các phòng liệt kê hết file Excel ghép tay và dữ liệu cũ cần giữ; Team IT đo lại đường truyền mạng về TCT và kiểm tra máy chủ sẵn có. **Kết quả:** Có ngay *Hồ sơ hiện trạng PQN* để chủ động tiếp đoàn TCT.
+> - **Bước 1 (`GĐ 1` — Chuẩn bị tại PQN, làm ngay):** Cử Lãnh đạo phụ trách và đầu mối từng phòng cho **5 phần mềm** (`FAST ERP, MESX, HSEQ, Cảng, E-Office`); các phòng liệt kê hết file Excel ghép tay và dữ liệu cũ cần giữ; Team IT đo lại đường truyền mạng về TCT và kiểm tra máy chủ sẵn có. **Kết quả:** Có ngay *Hồ sơ hiện trạng PQN* để chủ động tiếp đoàn TCT.
 > - **Bước 2 (`GĐ 2A` — Khảo sát & Chốt thiết kế):** Đoàn TCT và PQN cùng mở 3 phần mềm riêng ra để chốt 3 việc:
 >   1. Thống nhất **cách tính chỉ tiêu** (doanh thu, tồn kho, an toàn) — ví dụ rạch ròi giữa *Doanh thu xuất hóa đơn trên `Fast ERP`* với *Sản lượng nghiệm thu trên `MESX`* để không bị 2 phòng báo 2 số.
 >   2. Chốt **bảng đối chiếu cột dữ liệu** (TCT cần cột nào thì lấy ở bảng nào của `Fast ERP / MESX / HSEQ`) và quy chế bấm duyệt tại Phòng đệm.
 >   3. **Chốt chính thức phương án `L3` hay `L4` cùng công thức chia chi phí**.
 > - **Bước 3 (`GĐ 2B` — Khớp mã & Cấu hình):** Chạy song song 2 mũi:
 >   - *Phía nghiệp vụ PQN:* Rà trùng mã vật tư, khách hàng giữa `Fast ERP` và `MESX` theo mã chuẩn TCT (ví dụ cùng 1 loại ống thép hay van). Đặc biệt, **chứng từ kế toán cũ nhiều năm trước dưới `Fast ERP` vẫn giữ nguyên mã cũ 100%, chỉ lập bảng đối chiếu khi lên báo cáo nên tuyệt đối không hỏng sổ sách cũ**.
->   - *Phía kỹ thuật TCT:* Dựa trên bảng thiết kế đã chốt ở Bước 2, đội TCT cấu hình phân vùng `L3`, nối luồng cho 4 phần mềm (né giờ chốt sổ kế toán) và dựng sẵn báo cáo mẫu để sang Bước 4 chạy thử ngay.
-> - **Bước 4 (`GĐ 3` — Chạy thử & Đối soát):** Kéo thử dữ liệu 4 phần mềm lên phân vùng riêng PQN; các phòng **đối chiếu số trên `Power BI` khớp `100%` với sổ gốc trong phần mềm**; đồng thời kiểm tra thực tế việc che `CCCD`, lương, hồ sơ sức khỏe `HSEQ` và phân quyền xem theo chức danh rồi mới ký biên bản nghiệm thu.
+>   - *Phía kỹ thuật TCT:* Dựa trên bảng thiết kế đã chốt ở Bước 2, đội TCT cấu hình phân vùng `L3`, nối luồng cho 5 phần mềm (né giờ chốt sổ kế toán) và dựng sẵn báo cáo mẫu để sang Bước 4 chạy thử ngay.
+> - **Bước 4 (`GĐ 3` — Chạy thử & Đối soát):** Kéo thử dữ liệu 5 phần mềm lên phân vùng riêng PQN; các phòng **đối chiếu số trên `Power BI` khớp `100%` với sổ gốc trong phần mềm**; đồng thời kiểm tra thực tế việc che `CCCD`, lương, hồ sơ sức khỏe `HSEQ` và phân quyền xem theo chức danh rồi mới ký biên bản nghiệm thu.
 > - **Bước 5 (`GO-LIVE` — Vận hành chính thức):** Bỏ dần báo cáo Excel ghép tay, dùng chung dashboard chuẩn hóa; hằng ngày đầu mối chỉ việc bấm duyệt tại Phòng đệm — thấy sai đâu sửa ngay tại phần mềm gốc, và rà soát nâng cấp định kỳ hằng năm với TCT.
 >
 > Tiến độ cụ thể phụ thuộc lịch Đoàn khảo sát TCT, nhưng làm gọn **Bước 1** ngay từ bây giờ sẽ giúp PQN hoàn toàn chủ động."
@@ -183,7 +183,7 @@
 
 ### Slide 13 — Nguồn lực & Cơ chế đầu tư (Phương án 3)
 **Em nói:**
-> "Chi phí triển khai được chia thành **6 nhóm hạng mục**: Hạ tầng (`01`), Bản quyền nền tảng (`02`), Cấu hình triển khai (`03`), Tích hợp 4 phần mềm (`04`), Làm sạch & chuẩn hóa dữ liệu (`05`), và Đào tạo vận hành (`06`).
+> "Chi phí triển khai được chia thành **6 nhóm hạng mục**: Hạ tầng (`01`), Bản quyền nền tảng (`02`), Cấu hình triển khai (`03`), Tích hợp 5 phần mềm (`04`), Làm sạch & chuẩn hóa dữ liệu (`05`), và Đào tạo vận hành (`06`).
 > Cơ chế kiến nghị là **Phương án 3 (Kết hợp)**: TCT đầu tư cụm Hub lõi, nền tảng dùng chung và bản quyền khung; đơn vị đóng phần thuê phân vùng và chi phí tích hợp nội bộ theo định mức.
 > Xin nhấn mạnh nguyên tắc: **ngân sách và định mức chính thức chỉ được chốt sau khảo sát GĐ2A**, hiện tại chúng ta chưa dùng con số phê duyệt chính thức nào của TCT."
 
@@ -193,7 +193,7 @@
 
 ### Slide 14 — Tham chiếu chi phí đầu tư: L3 Tenant vs L4 Spoke
 **Em nói:**
-> "Nhìn trên bảng tham chiếu thị trường (`2025–2026`), phần việc **tích hợp và làm sạch 4 phần mềm (mục `03–05`) là tương đương nhau** dù chọn `L3` hay `L4`. Điểm tạo ra chênh lệch rất lớn nằm ở **2 khoản**:
+> "Nhìn trên bảng tham chiếu thị trường (`2025–2026`), phần việc **tích hợp và làm sạch 5 phần mềm (mục `03–05`) là tương đương nhau** dù chọn `L3` hay `L4`. Điểm tạo ra chênh lệch rất lớn nằm ở **2 khoản**:
 > 1. **Hạ tầng phần cứng (`01`):** Đi `L3` thì **0 đồng mua cụm máy chủ mới**; còn đi `L4` tự dựng cụm `dHCI 5 node` tiêu chuẩn doanh nghiệp tại Quảng Ngãi, giá thị trường sau chiết khấu cũng rơi vào khoảng **3,8 – 8,9 tỷ VNĐ** (chưa tính license ảo hóa).
 > 2. **Nhân sự & Vận hành hằng năm (`06`):** Đi `L3` vừa quân số IT hiện tại; còn đi `L4` cần **4–5 kỹ sư Data/SysAdmin trực 24/7**, quỹ lương tham chiếu thị trường Việt Nam cộng chi phí phòng máy khoảng **1,8 – 3,0 tỷ VNĐ/năm**.
 > Cộng cả 2 khoản này, việc chọn **`L3 Tenant` ở giai đoạn đầu giúp PQN tránh ngay khoảng 5,6 – 12 tỷ VNĐ chi phí đầu tư và vận hành năm đầu tiên**, trong khi vẫn giữ nguyên quyền kiểm soát dữ liệu."
@@ -211,8 +211,8 @@
 >
 > **Kết luận buổi báo cáo hôm nay, Ban Dự án kính trình Ban Giám đốc xem xét thống nhất 4 nội dung để triển khai ngay Bước 1:**
 > 1. Thống nhất chủ trương **đàm phán tham gia theo hướng `L3 Tenant`** trong Giai đoạn đầu (giữ quyền nâng lên `L4` khi đủ điều kiện sau này).
-> 2. Phân công **01 lãnh đạo Ban Giám đốc làm Chủ quản dữ liệu Cấp 3** và chỉ định **đầu mối Cấp 4** của các phòng ban cho 4 hệ thống nguồn.
-> 3. Cho phép tiến hành **kiểm kê hiện trạng 3 phần mềm riêng (`Fast ERP, MESX, HSEQ`), file Excel nghiệp vụ và hạ tầng biên** để sẵn sàng hồ sơ tiếp Đoàn khảo sát GĐ2A của TCT.
+> 2. Phân công **01 lãnh đạo Ban Giám đốc làm Chủ quản dữ liệu Cấp 3** và chỉ định **đầu mối Cấp 4** của các phòng ban cho 5 hệ thống nguồn.
+> 3. Cho phép tiến hành **kiểm kê hiện trạng 5 phần mềm riêng (`FAST ERP, MESX, HSEQ, Cảng`), file Excel nghiệp vụ và hạ tầng biên** để sẵn sàng hồ sơ tiếp Đoàn khảo sát GĐ2A của TCT.
 > 4. Thống nhất nguyên tắc **sửa dữ liệu tại phần mềm gốc (`SSOT`)** làm kỷ luật phối hợp giữa các phòng ban.
 >
 > Em xin kết thúc phần trình bày, kính mời Ban Giám đốc và các anh chị Trưởng phòng cho ý kiến chỉ đạo và đặt câu hỏi ạ."

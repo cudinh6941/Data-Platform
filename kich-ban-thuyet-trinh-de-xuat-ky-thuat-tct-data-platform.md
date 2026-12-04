@@ -1,10 +1,10 @@
-# KỊCH BẢN THUYẾT TRÌNH — TÀI LIỆU BỔ TRỢ CHUYÊN SÂU PTSC DATA PLATFORM (26 SLIDES)
+# KỊCH BẢN THUYẾT TRÌNH — TÀI LIỆU BỔ TRỢ CHUYÊN SÂU PTSC DATA PLATFORM (29 SLIDES)
 
-> **Bộ slide chính (Báo cáo định hướng):** `PTSC_Data_Platform_Executive_Briefing_Reviewed.pptx` *(16 slides — trình bày bức tranh tổng thể, giá trị quản trị, chủ quyền dữ liệu, phân vai & 4 quyết định chốt)*
-> **Bộ slide bổ trợ chuyên sâu (File HTML đi kèm kịch bản này):** `slide-de-xuat-ky-thuat-tct-data-platform.html` (**26 slides chuyên sâu · 6 Phần**) — *dùng để giải thích sâu kỹ thuật bên dưới giúp Ban Lãnh đạo hiểu rõ hậu phương TCT và phương án kết nối tại PTSC Quảng Ngãi.*
+> **Bộ slide chính (Báo cáo định hướng):** `PTSC_Data_Platform_Executive_Briefing_Reviewed.pptx` *(18 slides — trình bày bức tranh tổng thể, hiện trạng TCT 12/2026, chủ quyền dữ liệu, phân vai, tham chiếu chi phí & 4 quyết định chốt)*
+> **Bộ slide bổ trợ chuyên sâu (File HTML đi kèm kịch bản này):** `slide-de-xuat-ky-thuat-tct-data-platform.html` (**29 slides chuyên sâu · 6 Phần**) — *dùng để giải thích sâu kỹ thuật bên dưới giúp Ban Lãnh đạo hiểu rõ hậu phương TCT và phương án kết nối chi tiết tại PTSC Quảng Ngãi.*
 >
-> **Đối tượng nghe:** Ban Giám đốc & Ban Lãnh đạo PTSC Quảng Ngãi *(xưng **em / Team IT**)*
-> **Thời lượng:** **25–30 phút** (Đi trọn 26 slide chuyên sâu) · **12–15 phút** (Bản rút gọn Fast-Track — xem Phụ lục A) · Hoặc **mở tra cứu nhanh theo từng câu hỏi của Lãnh đạo** bằng phím `G`.
+> **Đối tượng nghe:** Ban Giám đốc & Ban Lãnh đạo PTSC Quảng Ngãi *(xưng **em / Team IT**)*o
+> **Thời lượng:** **30–35 phút** (Đi trọn 29 slide chuyên sâu) · **15 phút** (Bản rút gọn Fast-Track — xem Phụ lục A) · Hoặc **mở tra cứu nhanh theo từng câu hỏi của Lãnh đạo** bằng phím `G`.
 > **Phím tắt:** `→` / `Space` sang trang · `←` lùi trang · `G` mở Jump Menu · `N` xem Speaker Notes · Bấm tên **Phần** ở thanh đáy để nhảy nhanh.
 
 ---
@@ -21,7 +21,7 @@
    - *L3 Tenant vs L4 Spoke* → "thuê phòng riêng có khóa trên cụm máy chủ TCT (không mua phần cứng mới) so với tự dựng trạm riêng tại PQN (tự mua cụm dHCI + nuôi đội trực 24/7)".
 3. **Minh bạch tuyệt đối các điểm chưa chốt:**
    - Cấp triển khai chính thức (`L3` hay `L4`), tỷ lệ % chia chi phí `Phương án 3` và khái toán chính thức **chưa chốt** — sẽ thống nhất với Đoàn TCT tại **GĐ2A**.
-   - Danh mục 3 phần mềm riêng PQN (*Fast ERP, MESX, HSEQ/HSEQ*) sẽ rà soát chốt lại chính xác trong bước kiểm kê GĐ1.
+   - Danh mục 5 phần mềm hiện hữu PQN (*FAST ERP, MESX, HSEQ, Cảng, E-Office*) sẽ rà soát chốt lại chính xác trong bước kiểm kê GĐ1.
 4. **7 điểm bấm tương tác "ăn tiền" trên slide (nhớ bấm khi nói):**
    - **Slide 4:** Tab `6 Tiêu chí Kỹ thuật` ↔ `Chi phí Đầu tư & TCO`
    - **Slide 5:** 3 nút lọc SVG `Chỉ On-Prem` → `Chỉ Cloud` → `Luồng Đồng bộ 2 chiều`
@@ -37,7 +37,7 @@
 
 ### Slide 1 — Trang bìa: Tài liệu Bổ trợ Chuyên sâu Data Platform ⏱ 0,5 phút
 **Em nói:**
-> "Kính thưa Giám đốc và Ban Lãnh đạo. Tiếp nối phần báo cáo định hướng tổng thể ở file trình bày chính, bộ slide chuyên sâu này đi thẳng vào **chiều sâu kỹ thuật bên dưới**: từ 5 Chương + 2 Phụ lục trong hồ sơ Tổng công ty đến **phương án đấu nối kỹ thuật cho 4 hệ thống tại PTSC Quảng Ngãi**, nhằm giúp Ban Lãnh đạo thấy rõ độ chắc chắn của giải pháp trước khi phê duyệt triển khai."
+> "Kính thưa Giám đốc và Ban Lãnh đạo. Tiếp nối phần báo cáo định hướng tổng thể ở file trình bày chính, bộ slide chuyên sâu này đi thẳng vào **chiều sâu kỹ thuật bên dưới**: từ 5 Chương + 2 Phụ lục trong hồ sơ Tổng công ty đến **phương án đấu nối kỹ thuật cho 5 hệ thống tại PTSC Quảng Ngãi**, nhằm giúp Ban Lãnh đạo thấy rõ độ chắc chắn của giải pháp trước khi phê duyệt triển khai."
 
 **➜ Câu dẫn sang Slide 2:** "Mọi lựa chọn công nghệ của Tổng công ty đều không phải chọn theo cảm tính, mà xuất phát từ 6 mục tiêu và 6 nguyên tắc kỹ thuật cứng ngay ở Chương 1." *(Bấm `→`)*
 
@@ -232,62 +232,110 @@
 
 ---
 
-## PHẦN 4 · CHI TIẾT KỸ THUẬT TRIỂN KHAI TẠI PTSC QUẢNG NGÃI (Slide 23 → 26)
+## PHẦN 4 · CHI TIẾT KỸ THUẬT TRIỂN KHAI TẠI PTSC QUẢNG NGÃI (Slide 23 → 29)
 
 ### Slide 23 — Kiến trúc Dự kiến PQN: So sánh L3 Tenant vs L4 Spoke ⏱ 2,5 phút
 *(👉 **Thao tác:** Mặc định ở tab **`1 · Kiến trúc L3 (Tenant)`** (bấm nhanh các nút lọc luồng con nếu cần), sau đó bấm sang **`2 · Kiến trúc L4 (Spoke)`** rồi chốt ở **`3 · Khác biệt L3 ↔ L4`**.)*
 
 **Em nói:**
-> - **Ở Tab 1 — Kiến trúc L3 Tenant *(phương án Team IT đề xuất GĐ đầu)*:** Tại Quảng Ngãi giữ nguyên **3 phần mềm riêng**, chỉ tận dụng máy chủ sẵn có (`Dell R760xs`) dựng **1–2 máy ảo Agent nhẹ (`Debezium / Airbyte`)**, đẩy dữ liệu qua đường truyền **MPLS/SD-WAN mã hóa `mTLS`** vào **Landing Zone riêng** (nơi Data Owner PQN giữ nút `Approve/Reject`) và phân vùng **Tenant cách ly** trên Hub 8 node TCT; còn E-Office và HRM hưởng sẵn luồng TCT.
+> - **Ở Tab 1 — Kiến trúc L3 Tenant *(phương án đề xuất GĐ đầu)*:** Tại Quảng Ngãi giữ nguyên **5 phần mềm hiện hữu (`FAST ERP, MESX, HSEQ, Cảng, E-Office`)**, chỉ tận dụng máy chủ sẵn có (`Dell R760xs`) dựng **1–2 máy ảo Agent nhẹ (`Debezium / Airbyte`)**, đẩy dữ liệu qua đường truyền **MPLS/SD-WAN mã hóa `mTLS`** vào **Landing Zone riêng** (nơi Data Owner PQN giữ nút `Approve/Reject`) và phân vùng **Tenant cách ly** trên Hub 8 node TCT.
 > - **Bấm sang Tab 2 — Kiến trúc L4 Spoke *(phương án dự phòng)*:** Cụm máy chủ **dHCI Spoke (~5 node + SAN)** và kho lưu trữ/xử lý `RAW → SILVER` được dời xuống đặt tại Quảng Ngãi để xử lý dữ liệu lớn/OT tại chỗ, đường WAN chỉ gửi bảng tổng hợp về TCT. Tuy nhiên, **cả L3 lẫn L4 đều vẫn dùng chung 1 trục ESB Vùng 5, MDM 10 CN và Node 7 SIEM tại TCT** — không có ESB riêng tại đơn vị.
-> - **Bấm sang Tab 3 — Khác biệt L3 ↔ L4:** Bảng này đối chiếu gọn 6 điểm khác nhau, trong đó điểm cốt lõi khiến Team IT kiến nghị đi L3 trước là **L4 đòi hỏi tự đầu tư cụm dHCI/SAN và phải bổ sung 4–5 kỹ sư chuyên sâu K8s/Storage trực 24/7**, vượt biên chế IT hiện tại."
+> - **Bấm sang Tab 3 — Khác biệt L3 ↔ L4:** Bảng này đối chiếu gọn 6 điểm khác nhau, trong đó điểm cốt lõi kiến nghị đi L3 trước là **L4 đòi hỏi tự đầu tư cụm dHCI/SAN và phải bổ sung 4–5 kỹ sư chuyên sâu K8s/Storage trực 24/7**."
 
-**➜ Câu dẫn sang Slide 24:** "Dù đi theo hướng nào, bài toán thực tế nhất của Quảng Ngãi vẫn là **4 hệ thống nguồn đang chạy** — chúng ta cần biết từng hệ thống nối vào trục chung bằng cách nào và có điểm nóng rủi ro nào cần tránh." *(Bấm `→`)*
+**➜ Câu dẫn sang Slide 24:** "Dù đi theo hướng nào, bài toán thực tế nhất của Quảng Ngãi vẫn là **5 hệ thống nguồn đang chạy** — chúng ta cần biết từng hệ thống dự kiến nối vào trục chung bằng cách nào." *(Bấm `→`)*
 
 ---
 
-### Slide 24 — 4 Hệ thống Nguồn PQN, Điểm nóng MDM & Tác động Kỹ thuật ⏱ 1,5 phút
+### Slide 24 — 5 Hệ thống Nguồn PQN: Dự kiến Kết nối & Điểm cần Rà soát Sẵn ⏱ 1,5 phút
 **Em nói:**
-> "Trên bảng kỹ thuật 4 hệ thống của PQN:
-> - **1 hệ dùng chung TCT (`E-Office`):** Đã có sẵn 4 API chuẩn cho E-Office — PQN chỉ cần khai báo user và phân quyền trên cổng chung TCT.
-> - **3 hệ riêng tại PQN (`Fast ERP`, `MESX`, `HSEQ` — kèm rà soát thêm Excel nghiệp vụ/nguồn OT nếu còn dùng):** Team IT đã khoanh vùng **điểm nóng trùng mã** — ví dụ 1 chiếc van/bơm bên kho `MESX` theo dõi theo `Cái` nhưng bên kế toán `Fast ERP` hạch toán theo `Bộ` (`Fast ERP ↔ MESX`), hoặc hồ sơ nhân sự/y tế trên `HSEQ` cần gắn nhãn che `PII` theo Luật `91/2025` — đồng thời xác định yêu cầu kỹ thuật bắt buộc là cấp tài khoản `read-only` / đọc `Transaction Log` và né lịch chốt sổ để **tuyệt đối không gây lock bảng giờ cao điểm**."
+> "Trên bảng kỹ thuật 5 hệ thống của PQN *(dự kiến phục vụ khảo sát — triển khai chính thức khi có công văn & spec từ TCT)*:
+> - **5 hệ thống hiện hữu tại PQN (`FAST ERP`, `MESX`, `HSEQ`, `Cảng`, `E-Office` — kèm rà soát thêm Excel nghiệp vụ/nguồn OT nếu còn dùng):** Xác định trước các điểm cần lưu ý khi TCT khảo sát — như khả năng trùng mã vật tư (`Fast ERP ↔ MESX`), gắn nhãn `PII` trên `HSEQ` theo chuẩn `ISO 27001`, và nguyên tắc chỉ mở `read-only` / đọc `Transaction Log` né giờ chốt sổ khi có lệnh chính thức từ TCT."
 
-**➜ Câu dẫn sang Slide 25:** "Với sơ đồ kết nối và 4 hệ thống nguồn như vậy, khối lượng công việc cụ thể mà **Team IT PTSC Quảng Ngãi** phải gánh ở L3 so với L4 khác nhau ra sao?" *(Bấm `→`)*
+**➜ Câu dẫn sang Slide 25:** "Vậy nếu đi theo mô hình kiến nghị **L3 Tenant**, hệ thống L3 của PQN cụ thể gồm những lớp nào và cần đáp ứng yêu cầu kỹ thuật gì?" *(Bấm `→`)*
 
 ---
 
-### Slide 25 — Team IT PTSC Quảng Ngãi cần làm cụ thể gì? (L3 vs L4) ⏱ 1,5 phút
-*(👉 **Thao tác:** Mặc định mở tab `Đi theo L3 Tenant`, sau đó bấm sang tab `Nếu lên L4 Spoke` để đối chiếu.)*
+### Slide 25 — Cấu trúc & Yêu cầu Kỹ thuật Hệ thống L3 của PQN (vs L4) ⏱ 1,5 phút
+*(👉 **Thao tác:** Mặc định mở tab `Hệ thống L3 Tenant`, sau đó bấm sang tab `Nếu lên L4 Spoke` để đối chiếu.)*
 
 **Em nói:**
-> "Nếu đi theo **L3 Tenant**, Team IT PQN tập trung đúng **3 mảng việc vừa sức**: (1) Cấu hình mạng biên SD-WAN/mTLS & dựng 1–2 VM Agent; (2) Mở quyền `read-only`/Log, giữ `log retention` & gắn nhãn PII cho 6 nguồn; (3) Theo dõi cổng Landing Zone, phối hợp lập bảng ánh xạ mã và đối soát BI đầu ra — **hoàn toàn không phải trực 24/7 K8s, MinIO, Iceberg hay Backup lõi**.
+> "Nếu đi theo **L3 Tenant**, hệ thống của PQN được tổ chức gọn trong **3 lớp kỹ thuật**:
+> 1. **Lớp Biên & Kết nối tại PQN:** Đường truyền `SD-WAN / MPLS / VPN IPSec` có dự phòng, `1–2 VM Agent` nhẹ (`Debezium / Airbyte` tận dụng server sẵn có), và chuẩn `Firewall / IP Whitelist / mTLS` *(chỉ mở khi có công văn TCT)*.
+> 2. **Yêu cầu với 5 Phần mềm Nguồn:** `FAST ERP, MESX, HSEQ, Cảng, E-Office` mở cổng `read-only` / `Transaction Log` né giờ chốt sổ (hoặc API/Batch phù hợp) và giữ `Log Retention` đủ dài; gắn nhãn cột `PII` theo chuẩn `ISO 27001` TCT.
+> 3. **Phân vùng Riêng PQN trên Hub TCT:** `Landing Zone` riêng có nút `Approve/Reject` độc lập, `Tenant Lakehouse` cách ly (`MinIO / Iceberg / Spark / Trino / dbt / MDM`) và Workspace `Power BI` có `RLS/CLS` — **hoàn toàn không cần đặt cụm `dHCI`, `ESB`, `K8s`, `SIEM` hay trực hạ tầng lõi 24/7 tại Quảng Ngãi**.
 >
-> Ngược lại, khi bấm sang tab **Nếu lên L4 Spoke**, Team IT vẫn phải làm đủ 100% việc của L3, cộng thêm toàn bộ việc đầu tư dHCI/SAN/Immutable Backup và trực vận hành 24/7 theo SLA của TCT."
+> Ngược lại, bấm sang tab **Nếu lên L4 Spoke** sẽ thấy hệ thống phải dựng thêm cả cụm `dHCI (~5 node) + SAN + Backup Immutable` và đội **4–5 kỹ sư trực 24/7** theo SLA của TCT."
 
-**➜ Câu dẫn sang Slide 26:** "Cuối cùng, để biến lộ trình 5 bước quản trị (trong báo cáo chính) thành hành động kỹ thuật cụ thể tại Quảng Ngãi, Slide 26 tổng hợp gọn toàn bộ các cấu hình cần làm từ GĐ1 đến GĐ3 cùng 5 câu hỏi kỹ thuật bắt buộc chốt với Đoàn TCT." *(Bấm `→`)*
+**➜ Câu dẫn sang Slide 26:** "Vậy khi hệ thống L3 này chạy thật, **một dòng dữ liệu của PQN từ lúc nằm ở `FAST ERP / MESX / HSEQ / Cảng` cho tới lúc hiện lên `Power BI` của Sếp** sẽ đi qua từng trạm cụ thể nào?" *(Bấm `→`)*
 
 ---
 
-### Slide 26 — Cấu hình Kỹ thuật Thực thi (GĐ1–GĐ3) & 5 Câu hỏi Kỹ thuật Chốt với TCT ⏱ 2 phút
+### Slide 26 — Luồng Dữ liệu Chi tiết PQN: Từ 5 Phần mềm tới Power BI ⏱ 2 phút
+*(👉 **Thao tác:** Trình bày Tab 1 (`Luồng Báo cáo 5 Trạm`), sau đó bấm sang Tab 2 (`Xử lý Reject & Hồi lưu Mã chuẩn`).)*
+
 **Em nói:**
-> "Ở cột trái là **4 nhóm cấu hình kỹ thuật trọng yếu** Team IT thực hiện xuyên suốt GĐ1 → GĐ3: từ đo thực tế băng thông SD-WAN, kiểm kê DBMS + cân cảng OT, kiểm tra **`Dual-Code`** *(ví dụ: các hóa đơn kế toán 3 năm trước trong `ERP FAST` vẫn giữ nguyên mã cũ để không làm sai lệch sổ thuế đã quyết toán; phần mềm chỉ gắn thêm 1 cột ánh xạ mã chuẩn mới để báo cáo hợp nhất hiểu chung với MESX và Cảng)*, đến mở Firewall/mTLS/NTP/DNS, cấp quyền `read-only`/Log Retention và đối soát UAT `RLS/CLS` khớp số liệu 100%.
->
-> Ở cột phải là **4 bộ hồ sơ kỹ thuật PQN chuẩn bị sẵn** và **5 câu hỏi kỹ thuật chuyên sâu** cần Đoàn TCT trả lời dứt điểm tại GĐ2A: *(1) Tiến độ thật GĐ1; (2) Hệ nào dùng Debezium CDC vs Airbyte/API; (3) Cơ chế duyệt Landing Zone batch hay row-level & SLA; (4) PQN có nằm trong lộ trình SAP S/4HANA hay nối dài hạn ERP FAST; (5) Ngưỡng sizing L3/L4 & danh mục Open Source vs thương mại.*
->
-> Em xin kết thúc phần giải trình kỹ thuật chuyên sâu, rất mong nhận được câu hỏi phản biện hoặc chỉ đạo thêm từ Giám đốc và Ban Lãnh đạo ạ!"
+> - **Ở Tab 1 (`5 Trạm từ Nguồn → Power BI`):**
+>   1. *Trạm 1–2 (Nguồn PQN → Vùng 5):* `VM Agent` kéo đúng các bảng/cột trong danh sách cho phép từ `FAST ERP, MESX, HSEQ, Cảng` qua kênh `SD-WAN` mã hóa `mTLS` về **Vùng 5 (`ESB / Kafka`)** làm băng chuyền vận chuyển.
+>   2. *Trạm 3 (`Landing Zone` — Phòng đệm PQN):* Dữ liệu đậu lại tại `s3://pqn-landing/` để `Great Expectations / dbt` kiểm tra chất lượng tự động, `OpenMetadata` gắn 6 nhãn & đánh dấu cột `PII` (`CCCD, Lương, Y tế HSEQ`), rồi chờ **đầu mối Cấp 4 PQN bấm `Approve`** mới được đi tiếp.
+>   3. *Trạm 4–5 (`Tenant PQN → Power BI`):* Tại `Tenant Lakehouse` cách ly (`MinIO/Iceberg`), `Spark/dbt` tra bảng đối chiếu MDM để làm sạch, quy đổi và **cắt/băm cứng `PII` tại On-Prem** trước khi đồng bộ phần sạch/tổng hợp lên `Microsoft Fabric`; trên Cloud, `Purview` tiếp tục gắn nhãn mật kinh doanh, còn Sếp PQN đăng nhập `SSO + MFA` mở `Power BI` xem đúng số của PQN.
+> - **Bấm sang Tab 2 (`Xử lý Reject & Hồi lưu Mã chuẩn`):**
+>   - Nếu có dòng lỗi (ví dụ thiếu Mã dự án ở `Fast ERP`, hoặc chưa che `CCCD`), gói dữ liệu bị **`Reject` vào vùng cách ly `Quarantine`** (tuyệt đối không trôi lên báo cáo) và bắn ticket về cho Key User **sửa trực tiếp tại phần mềm gốc (`SSOT`: `FAST ERP / MESX / HSEQ / Cảng`)** — nếu quá hạn chưa sửa hệ thống leo thang cảnh báo và nén lưu trữ lạnh (vẫn kéo bù `Backfill` lại được bất cứ lúc nào).
+>   - Ở chiều ngược lại, `#4 MDM` lưu bảng đối chiếu trong DB riêng và qua `#3 ESB` **hồi lưu mã chuẩn 2 chiều** về `MESX / Cảng / E-Office`, còn chứng từ kế toán cũ trên `Fast ERP` vẫn giữ nguyên mã cũ 100%."
+
+**➜ Câu dẫn sang Slide 27:** "Nhưng cụ thể **bên trong bảng đối chiếu mã đó làm sao xử lý hết cảnh lệch số giữa các phòng ban** mà lại không làm hỏng sổ sách kế toán cũ? Xin mời sang Slide 27." *(Bấm `→`)*
 
 ---
 
-## PHỤ LỤC A · BẢN ĐỒ RÚT GỌN 12–15 PHÚT (FAST-TRACK KHI CẦN GIẢI THÍCH NHANH)
+### Slide 27 — Chuẩn hóa Mã (`MDM`) & Từ điển Chỉ tiêu Đặc thù PQN ⏱ 2 phút
+**Em nói:**
+> "Slide 27 giải quyết thẳng câu hỏi lớn nhất của Ban Lãnh đạo: **Làm sao chấm dứt cảnh hai phòng báo hai con số?**
+> - **Ở cột trái (`Bảng Đối chiếu Mã MDM Crosswalk`):**
+>   - Cặp `VT-102` (*Van DN100 thép* bên `Fast ERP`) vs `M-884` (*Van DN100 inox* bên `MESX`): qua rà soát GĐ2B, PQN xác nhận **`KHÔNG TRÙNG`** → MDM tách 2 mã riêng và dạy thuật toán lần sau không gộp nhầm.
+>   - Cặp `VT-205` (*Ống thép D114*, ĐVT `Mét` bên `Fast ERP`) vs `M-910` (*Ống phi 114*, ĐVT `Cây 6m` bên `MESX`): PQN xác nhận **`TRÙNG`** → MDM gộp thành **1 mã vàng `MDM-VT-205` (`Mét`)**, và tầng `Transform` tự động nhân `× 6` cho mọi phiếu xuất từ `MESX`.
+>   - Quan trọng nhất: **chứng từ cũ 5–10 năm trên `Fast ERP` vẫn giữ nguyên `VT-205`**, tầng giữa tự tra bảng đối chiếu để cộng đúng báo cáo nhiều năm. Còn nếu mai mốt kho tạo mã mới `M-999`, hệ thống tự bắn qua `Kafka/API` vào hàng đợi MDM cho Data Steward PQN duyệt bổ sung.
+> - **Ở cột phải (`Từ điển Chỉ tiêu Đặc thù PQN`):**
+>   - Chốt ngay ở `GĐ2A` một công thức duy nhất cho từng chỉ tiêu: tách bạch rõ **`Doanh thu thuần` (`Fast ERP` — hóa đơn đã xuất chưa VAT)** với **`Sản lượng nghiệm thu` (`MESX / Cảng` — khối lượng nghiệm thu cơ khí / khai thác cảng)**; thống nhất **`Giá trị tồn kho`** (số lượng `MESX` × đơn giá `Fast ERP` lúc 23h59) và **`An toàn LTIR` (`HSEQ`)**. Trên `Power BI`, hai chỉ số nằm rạch ròi cạnh nhau và bấm vào là thấy công thức + nguồn gốc."
 
-Khi Lãnh đạo chỉ cần nắm nhanh **"bên dưới kỹ thuật có chắc chắn không & L3 khác L4 chỗ nào"** sau khi đã nghe file `.pptx` chính, bấm `G` đi qua **10 slide xương sống** sau:
+**➜ Câu dẫn sang Slide 28:** "Giải quyết xong bài toán số liệu, hai câu hỏi cuối cùng của Lãnh đạo là: **dữ liệu PQN đặt trên Hub TCT có chắc chắn không bị đơn vị khác xem chéo, và tình hình chi phí / mua sắm cập nhật đến `12/2026` ra sao?**" *(Bấm `→`)*
+
+---
+
+### Slide 28 — Bảo mật 4 Lớp cho PQN, `Combo 2 · Nhóm 3` & Chi phí Tham chiếu ⏱ 2 phút
+**Em nói:**
+> - **Ở cột trái (`4 Lớp Khóa Cách ly PQN trên Hub`):** Dữ liệu PQN giống như thuê **két sắt riêng trong cùng kho bạc của TCT**, khóa chặt bằng **4 lớp**: *(1)* Khóa tầng đĩa `MinIO S3 Policy` (`s3://pqn-*`, đơn vị khác gọi sang bị chặn `403`); *(2)* Khóa truy vấn `Azure AD + RBAC/RLS/CLS`; *(3)* Gắn **6 nhãn** tại Landing Zone & cắt/băm cứng `PII` (`CCCD, Lương, Y tế HSEQ`) trước khi lên Cloud; *(4)* Tách quyền Admin Cấp 5 TCT (chỉ bảo trì hạ tầng, không được xem báo cáo kinh doanh và bị `SIEM` ghi vết 100%), còn Ban Giám đốc PQN (`Cấp 3`) giữ nút dừng chia sẻ.
+> - **Ở cột phải (`Vị trí PQN theo PDT27 & 12/2026` + `Chi phí Tham chiếu L3 vs L4`):**
+>   - Theo cập nhật mới nhất `12/2026`, lõi CQTCT tới `03/2027` mới Go-live ESB, lớp `Multi-tenant` đang mô phỏng trình duyệt & *deal giá sỉ*. TCT chỉ mua tập trung `Combo 1` cho `6 Chi nhánh`; **PQN thuộc `Combo 2`** (giữ `FAST ERP, MESX, HSEQ, Cảng, E-Office`) nên **tự mua theo giá sỉ TCT deal**.
+>   - Khuyến nghị chọn **`Nhóm 3`** (mua sắm từ `30/06/2027`, Go-live `09–12/2027`) để đủ thời gian làm thủ tục an toàn và học kinh nghiệm Nhóm 1–2, thay vì `Nhóm 2` (phải mua xong trước `05/2027` rất gấp).
+>   - Đối chiếu tham chiếu thị trường: chọn **`L3 Tenant`** giúp PQN tránh ngay khoảng **`5,6 – 12 tỷ VNĐ` năm đầu** (gồm cụm `dHCI 5 node ~3,8–8,9 tỷ` và `4–5 kỹ sư trực 24/7 ~1,8–3,0 tỷ/năm`), đơn giá chính thức chờ kết quả *deal giá sỉ* & GĐ2A."
+
+**➜ Câu dẫn sang Slide 29:** "Cuối cùng, để PQN chủ động chuẩn bị trước khi TCT gửi công văn khảo sát xuống, Slide 29 tổng hợp cấu trúc **Phiếu khảo sát 11 phần (`A–L`)** của nhà thầu cùng **5 điểm kỹ thuật cần chờ TCT làm rõ**." *(Bấm `→`)*
+
+---
+
+### Slide 29 — Khung Chuẩn bị Phiếu Khảo sát (`A–L`) & 5 Điểm Chờ TCT ⏱ 2 phút
+**Em nói:**
+> "Ở cột trái là **4 cụm thông tin từ Phiếu khảo sát 11 phần (`Phần A → L`) và 8 tài liệu gửi kèm (`Phần L`)** mà nhà thầu/TCT dùng để đánh giá đơn vị thành viên:
+> - **Phần B–C–D–E–F:** Kê 5 phần mềm (`FAST ERP, MESX, HSEQ, Cảng, E-Office`) + Excel nghiệp vụ chính, Top 5 nhu cầu tích hợp (`C2`), hiện trạng danh mục (`D1`), báo cáo gửi TCT (`E1`) và khối lượng dữ liệu chuyên ngành (`F1` — căn cứ chốt `L3/L4`).
+> - **Phần G & I:** Thông số đường truyền `SD-WAN/VPN`, server sẵn có (`G`) và hiện trạng dữ liệu cá nhân/nhạy cảm, chuẩn `ISO`, hồ sơ BVDLCN (`I1–I9`).
+> - **Phần H & K:** Dự kiến bộ máy 7 vai trò ở bảng `H7` và hình thức đầu tư/ngân sách 2027 (`K5–K6`).
+> - **Phần L:** 8 tài liệu gửi kèm (sơ đồ tổ chức, sơ đồ mạng/hệ thống, tài liệu API/DB 5 PM hiện hữu, mẫu báo cáo TCT, mẫu danh mục KH/NCC/VT, quy chế nội bộ, hồ sơ ATTT, kế hoạch CĐS).
+>
+> Ở cột phải là nguyên tắc phối hợp rõ ràng: **PQN chủ động rà sẵn hiện trạng nội bộ theo khung `A–L`, còn mọi thao tác mở cổng mạng, cấp user `read-only` hay cài Agent chỉ thực hiện khi có công văn & bộ chuẩn chính thức từ TCT**, kèm **5 điểm cần chờ TCT làm rõ**: *(1) Tiến độ lõi `03/2027`, mô hình `Multi-tenant` & đơn giá deal giá sỉ; (2) Lịch ban hành Quy định tích hợp, Chuẩn `ISO 27001` & Master Data; (3) Phương thức kết nối `CDC/API/File` từng PM & cơ chế Landing Zone; (4) Định hướng `Combo 2` dài hạn `Fast ERP` & mốc `Nhóm 2/3`; (5) Ngưỡng sizing `L3/L4` & công thức phân bổ chi phí.*
+>
+> Em xin kết thúc phần giải trình kỹ thuật chuyên sâu, rất mong nhận được câu hỏi hoặc chỉ đạo thêm từ Giám đốc và Ban Lãnh đạo ạ!"
+
+---
+
+## PHỤ LỤC A · BẢN ĐỒ RÚT GỌN 15 PHÚT (FAST-TRACK KHI CẦN GIẢI THÍCH NHANH)
+
+Khi Lãnh đạo chỉ cần nắm nhanh **"bên dưới kỹ thuật có chắc chắn không & hệ thống L3 PQN chạy thế nào"** sau khi đã nghe file `.pptx` chính, bấm `G` đi qua các slide xương sống sau:
 
 | Chặng | Slide giữ lại | Trọng tâm trình bày | Thời lượng |
 |---|---|---|---|
 | **1. Nguyên tắc & Hybrid** | **S2 → S4 → S5** | Raw Data 100% tại VN, vì sao chọn Hybrid (tab TCO) & phân bổ 12 phân hệ | 3 phút |
 | **2. Công nghệ lõi & MDM** | **S9 → S11 → S14** | CDC đọc Log không khóa DB nguồn, MDM 10 CN (bấm `CN09 Cloud`), SIEM Node 7 | 3 phút |
 | **3. Cloud & Hạ tầng TCT** | **S16 → S17 → S19 → S21** | MS Fabric 6/6, vì sao dHCI, 3 bản Raw + CDP ≤ 10s, Bảo mật 7 lớp & DOC | 3 phút |
-| **4. Kỹ thuật tại PQN** | **S23 → S24 → S25 → S26** | **3 tab L3 vs L4 vs Khác biệt**, 4 PM nguồn & điểm nóng MDM, Việc Team IT & 5 câu hỏi chốt TCT | 5 phút |
+| **4. Hệ thống PQN (chi tiết)** | **S23 → S25 → S26 → S27 → S28 → S29** | **L3 vs L4**, Cấu trúc L3 PQN, Luồng 5 trạm & Reject, MDM + Từ điển PQN, Bảo mật 4 lớp + Combo 2/Nhóm 3 & Phiếu A–L | 6 phút |
 
 ---
 
@@ -304,11 +352,11 @@ Khi Lãnh đạo chỉ cần nắm nhanh **"bên dưới kỹ thuật có chắc
 
 **3. *“Quảng Ngãi mình là đơn vị lớn (Nhóm 4), sao không lên luôn L4 Spoke cho chủ động mà lại chọn L3 Tenant?”***
 - **Mở lại:** Slide 23 (bấm Tab 2 `L4` & Tab 3 `Khác biệt L3 ↔ L4`) & Slide 25 (tab `L4`).
-- **Trả lời:** Dạ có 3 lý do kỹ thuật thực tế: (1) L4 đòi hỏi đạt đủ 4 điều kiện bắt buộc nhưng **vẫn không có trục ESB riêng** (vẫn dùng ESB Vùng 5 TCT); (2) L4 buộc tự đầu tư cụm dHCI/SAN/Immutable Backup tại chỗ; (3) L4 đòi hỏi thêm **4–5 kỹ sư chuyên sâu K8s/Storage/Lakehouse trực 24/7** — biên chế IT hiện tại của PQN chưa gánh được mà không ảnh hưởng 4 hệ thống đang chạy. Đi L3 trước là bước đi an toàn nhất; sau này phát sinh nhu cầu thực tế vẫn nâng cấp được sau GĐ2A.
+- **Trả lời:** Dạ có 3 lý do kỹ thuật thực tế: (1) L4 đòi hỏi đạt đủ 4 điều kiện bắt buộc nhưng **vẫn không có trục ESB riêng** (vẫn dùng ESB Vùng 5 TCT); (2) L4 buộc tự đầu tư cụm dHCI/SAN/Immutable Backup tại chỗ; (3) L4 đòi hỏi thêm **4–5 kỹ sư chuyên sâu K8s/Storage/Lakehouse trực 24/7** — biên chế IT hiện tại của PQN chưa gánh được mà không ảnh hưởng 5 hệ thống đang chạy. Đi L3 trước là bước đi an toàn nhất; sau này phát sinh nhu cầu thực tế vẫn nâng cấp được sau GĐ2A.
 
 **4. *“Mình có phải mua phần mềm mới hay tuyển thêm nhiều người IT nếu đi L3 không?”***
 - **Mở lại:** Slide 23 (Tab 1 `L3`) & Slide 25 (tab `L3`).
-- **Trả lời:** Dạ **không phải mua thay thế 4 phần mềm đang chạy** và **không phải tuyển đội trực hạ tầng 24/7**. Tại PQN chỉ tận dụng 1–2 VM nhẹ trên server Dell R760xs sẵn có để cài Agent, còn toàn bộ hạ tầng lõi 24/7 do Cấp 5 TCT gánh.
+- **Trả lời:** Dạ **không phải mua thay thế 5 phần mềm đang chạy** và **không phải tuyển đội trực hạ tầng 24/7**. Tại PQN chỉ tận dụng 1–2 VM nhẹ trên server Dell R760xs sẵn có để cài Agent, còn toàn bộ hạ tầng lõi 24/7 do Cấp 5 TCT gánh.
 
 ### B. Nhóm câu hỏi kỹ thuật sâu về Giải pháp của TCT
 **5. *“Microsoft Fabric chưa có Data Center tại Việt Nam (đặt ở Singapore/Hong Kong), dùng có vi phạm Luật An ninh mạng & Luật BVDLCN 91/2025 không?”***
