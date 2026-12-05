@@ -907,21 +907,53 @@
         stroke-dashoffset: -28;
       }
     }
+
     @keyframes panelFadeUp {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
+
     @keyframes barGrow {
-      from { transform: scaleX(0); }
-      to   { transform: scaleX(1); }
+      from {
+        transform: scaleX(0);
+      }
+
+      to {
+        transform: scaleX(1);
+      }
     }
+
     @keyframes pulseRing {
-      0%, 100% { opacity: 0.95; }
-      50% { opacity: 0.45; }
+
+      0%,
+      100% {
+        opacity: 0.95;
+      }
+
+      50% {
+        opacity: 0.45;
+      }
     }
-    .slide.active .panel { animation: panelFadeUp 0.28s ease-out both; }
-    .slide.active .panel:nth-child(2) { animation-delay: 0.06s; }
-    .slide.active .panel:nth-child(3) { animation-delay: 0.12s; }
+
+    .slide.active .panel {
+      animation: panelFadeUp 0.28s ease-out both;
+    }
+
+    .slide.active .panel:nth-child(2) {
+      animation-delay: 0.06s;
+    }
+
+    .slide.active .panel:nth-child(3) {
+      animation-delay: 0.12s;
+    }
+
     .svg-banner {
       background: rgba(11, 19, 40, 0.72);
       border: 1px solid rgba(56, 189, 248, 0.25);
@@ -929,16 +961,44 @@
       padding: 6px 10px;
       flex: 0 0 auto;
     }
-    .svg-banner svg { width: 100%; height: auto; display: block; }
+
+    .svg-banner svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
     .cost-bar-wrap {
-      display: flex; flex-direction: column; gap: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       background: rgba(11, 19, 40, 0.55);
       border: 1px solid rgba(148, 163, 184, 0.18);
-      border-radius: 8px; padding: 8px 10px;
+      border-radius: 8px;
+      padding: 8px 10px;
     }
-    .cost-bar-row { display: grid; grid-template-columns: 92px 1fr 112px; align-items: center; gap: 8px; font-size: 11px; }
-    .cost-bar-track { height: 12px; background: rgba(148, 163, 184, 0.14); border-radius: 6px; overflow: hidden; }
-    .cost-bar-fill { height: 100%; border-radius: 6px; transform-origin: left center; animation: barGrow 0.65s ease-out both; }
+
+    .cost-bar-row {
+      display: grid;
+      grid-template-columns: 92px 1fr 112px;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+    }
+
+    .cost-bar-track {
+      height: 12px;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .cost-bar-fill {
+      height: 100%;
+      border-radius: 6px;
+      transform-origin: left center;
+      animation: barGrow 0.65s ease-out both;
+    }
 
 
     .anim-stream {
@@ -1433,10 +1493,7 @@
                 PTSC Data Platform
                 <span class="cover-title-accent">&amp; Định hướng Triển khai tại PTSC Quảng Ngãi</span>
               </h1>
-              <p class="cover-sub" style="margin-top:16px;">
-                Giải thích sâu <strong>Kiến trúc Kỹ thuật TCT (5 Chương + 2 Phụ lục)</strong> · <strong>12 Phân hệ &amp;
-                  Hạ tầng dHCI</strong> · <strong>Kỹ thuật Kết nối 5 Hệ thống PQN</strong>
-              </p>
+
             </div>
 
             <div class="cover-meta">
@@ -1580,7 +1637,7 @@
         <div class="header-band">
           <div class="headline-group">
             <div class="q-kicker">CHƯƠNG 1 · ĐỊNH HƯỚNG MỤC TIÊU &amp; NGUYÊN TẮC ĐÁNH GIÁ</div>
-            <h1 class="slide-h1">6 Mục tiêu Trọng tâm &amp; <span class="c-cyan">6 Nguyên tắc Kỹ thuật Cốt lõi</span>
+            <h1 class="slide-h1">6 Tính năng chính &amp; <span class="c-cyan">6 Nguyên tắc Kỹ thuật Cốt lõi</span>
             </h1>
             <p class="slide-sub">Xây dựng nền tảng dữ liệu dùng chung cho toàn Tổng công ty PTSC &amp; Đơn vị thành
               viên, tạo ra Data Product phục vụ SXKD và điều hành.</p>
@@ -1736,7 +1793,7 @@
                   }
                 }
               </style>
-              <div class="panel-title"><span>6 Mục tiêu Trọng tâm (Data Platform)</span><span class="mono-label">CHƯƠNG
+              <div class="panel-title"><span>6 Tính năng chính (Data Platform)</span><span class="mono-label">CHƯƠNG
                   1 · MỤC 2</span></div>
               <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; flex:1;">
                 <div class="sub-card l-cyan goal-card">
@@ -1886,11 +1943,7 @@
                   </div>
                 </div>
               </div>
-              <div class="callout">
-                <strong>Phạm vi nghiệp vụ:</strong> Hợp nhất Tài chính, Nhân sự, Dự án, Bảo hiểm, HSEQ &amp; các lĩnh
-                vực chủ lực (Cơ khí dầu khí, FSO/FPSO, Công trình biển, Cảng, Tàu dịch vụ, Khảo sát địa chất, Công trình
-                ngầm, Năng lượng tái tạo).
-              </div>
+
             </div>
 
             <!-- Right: 6 Nguyên tắc -->
@@ -1927,8 +1980,8 @@
         <div class="header-band">
           <div class="headline-group">
             <div class="q-kicker">PHỤ LỤC 1 · BÁO CÁO KHẢO SÁT &amp; ĐÁNH GIÁ GIẢI PHÁP</div>
-            <h1 class="slide-h1">Thực tế Khảo sát: <span class="c-cyan">20 Buổi làm việc</span> với 5 Hãng Cloud &amp;
-              10 SI</h1>
+            <h1 class="slide-h1">Thực tế Khảo sát: <span class="c-cyan">20 Buổi làm việc</span> với 5 Hãng Cloud
+            </h1>
             <p class="slide-sub">Tổ Dữ liệu &amp; R&amp;D (Ban Dự án CĐS PTSC) thực hiện khảo sát bài bản từ 28/04/2025
               đến 27/06/2025 làm cơ sở khách quan cho lựa chọn giải pháp.</p>
           </div>
@@ -2372,7 +2425,7 @@
         <div class="header-band">
           <div class="headline-group">
             <div class="q-kicker">CHƯƠNG 3 · ĐỀ XUẤT THIẾT KẾ KIẾN TRÚC DỮ LIỆU DÙNG CHUNG</div>
-            <h1 class="slide-h1">Khảo sát Hiện trạng (DDD) &amp; <span class="c-cyan">5 Gói Thiết kế Kiến trúc Dữ
+            <h1 class="slide-h1">Khảo sát Hiện trạng &amp; <span class="c-cyan">5 Gói Thiết kế Kiến trúc Dữ
                 liệu</span></h1>
             <p class="slide-sub">Ánh xạ chặt chẽ từ phân tích hệ sinh thái ứng dụng hiện hữu đến 5 đầu việc thiết kế cốt
               lõi (a–e) phủ trọn 12 phân hệ.</p>
@@ -2724,37 +2777,58 @@
               <div class="svg-banner" style="padding:4px 8px;">
                 <svg viewBox="0 0 460 74" xmlns="http://www.w3.org/2000/svg">
                   <!-- Left: 1:1 Spaghetti -->
-                  <rect x="4" y="4" width="196" height="66" rx="7" fill="rgba(248,113,113,0.06)" stroke="rgba(248,113,113,0.35)" />
-                  <text x="102" y="17" text-anchor="middle" font-family="JetBrains Mono" font-size="8.8" font-weight="700" fill="#FCA5A5">NỐI TAY 1:1 (MẠNG NHỆN)</text>
+                  <rect x="4" y="4" width="196" height="66" rx="7" fill="rgba(248,113,113,0.06)"
+                    stroke="rgba(248,113,113,0.35)" />
+                  <text x="102" y="17" text-anchor="middle" font-family="JetBrains Mono" font-size="8.8"
+                    font-weight="700" fill="#FCA5A5">NỐI TAY 1:1 (MẠNG NHỆN)</text>
                   <g stroke="#F87171" stroke-width="1.1" opacity="0.65">
-                    <line x1="36" y1="32" x2="168" y2="32"/><line x1="36" y1="56" x2="168" y2="56"/>
-                    <line x1="36" y1="32" x2="168" y2="56"/><line x1="36" y1="56" x2="168" y2="32"/>
-                    <line x1="36" y1="32" x2="36" y2="56"/><line x1="168" y1="32" x2="168" y2="56"/>
-                    <line x1="102" y1="32" x2="36" y2="56"/><line x1="102" y1="56" x2="168" y2="32"/>
+                    <line x1="36" y1="32" x2="168" y2="32" />
+                    <line x1="36" y1="56" x2="168" y2="56" />
+                    <line x1="36" y1="32" x2="168" y2="56" />
+                    <line x1="36" y1="56" x2="168" y2="32" />
+                    <line x1="36" y1="32" x2="36" y2="56" />
+                    <line x1="168" y1="32" x2="168" y2="56" />
+                    <line x1="102" y1="32" x2="36" y2="56" />
+                    <line x1="102" y1="56" x2="168" y2="32" />
                   </g>
                   <g font-size="8" font-weight="600" fill="#F1F5F9" text-anchor="middle">
-                    <rect x="18" y="24" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171"/><text x="36" y="34">FAST</text>
-                    <rect x="84" y="24" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171"/><text x="102" y="34">MESX</text>
-                    <rect x="150" y="24" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171"/><text x="168" y="34">HSEQ</text>
-                    <rect x="18" y="48" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171"/><text x="36" y="58">EOF</text>
-                    <rect x="84" y="48" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171"/><text x="102" y="58">MDM</text>
-                    <rect x="150" y="48" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171"/><text x="168" y="58">CẢNG</text>
+                    <rect x="18" y="24" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171" /><text x="36"
+                      y="34">FAST</text>
+                    <rect x="84" y="24" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171" /><text x="102"
+                      y="34">MESX</text>
+                    <rect x="150" y="24" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171" /><text x="168"
+                      y="34">HSEQ</text>
+                    <rect x="18" y="48" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171" /><text x="36"
+                      y="58">EOF</text>
+                    <rect x="84" y="48" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171" /><text x="102"
+                      y="58">MDM</text>
+                    <rect x="150" y="48" width="36" height="15" rx="3" fill="#0B1328" stroke="#F87171" /><text x="168"
+                      y="58">CẢNG</text>
                   </g>
                   <!-- Arrow -->
-                  <path d="M206 37 H232" stroke="#F59E0B" stroke-width="2" class="anim-stream"/>
-                  <polygon points="232,33 240,37 232,41" fill="#F59E0B"/>
+                  <path d="M206 37 H232" stroke="#F59E0B" stroke-width="2" class="anim-stream" />
+                  <polygon points="232,33 240,37 232,41" fill="#F59E0B" />
                   <!-- Right: ESB Hub -->
-                  <rect x="246" y="4" width="210" height="66" rx="7" fill="rgba(52,211,153,0.06)" stroke="rgba(52,211,153,0.4)" />
-                  <text x="351" y="17" text-anchor="middle" font-family="JetBrains Mono" font-size="8.8" font-weight="700" fill="#34D399">TRỤC ESB (BƯU ĐIỆN TRUNG TÂM)</text>
-                  <rect x="260" y="33" width="182" height="14" rx="4" fill="rgba(245,158,11,0.22)" stroke="#F59E0B" stroke-width="1.3"/>
-                  <text x="351" y="43" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2" font-weight="700" fill="#FDE68A">ESB BUS · KAFKA · QUEUE</text>
+                  <rect x="246" y="4" width="210" height="66" rx="7" fill="rgba(52,211,153,0.06)"
+                    stroke="rgba(52,211,153,0.4)" />
+                  <text x="351" y="17" text-anchor="middle" font-family="JetBrains Mono" font-size="8.8"
+                    font-weight="700" fill="#34D399">TRỤC ESB (BƯU ĐIỆN TRUNG TÂM)</text>
+                  <rect x="260" y="33" width="182" height="14" rx="4" fill="rgba(245,158,11,0.22)" stroke="#F59E0B"
+                    stroke-width="1.3" />
+                  <text x="351" y="43" text-anchor="middle" font-family="JetBrains Mono" font-size="8.2"
+                    font-weight="700" fill="#FDE68A">ESB BUS · KAFKA · QUEUE</text>
                   <g stroke="#34D399" stroke-width="1.3" class="anim-stream">
-                    <line x1="286" y1="22" x2="286" y2="33"/><line x1="351" y1="22" x2="351" y2="33"/><line x1="416" y1="22" x2="416" y2="33"/>
-                    <line x1="286" y1="47" x2="286" y2="57"/><line x1="351" y1="47" x2="351" y2="57"/><line x1="416" y1="47" x2="416" y2="57"/>
+                    <line x1="286" y1="22" x2="286" y2="33" />
+                    <line x1="351" y1="22" x2="351" y2="33" />
+                    <line x1="416" y1="22" x2="416" y2="33" />
+                    <line x1="286" y1="47" x2="286" y2="57" />
+                    <line x1="351" y1="47" x2="351" y2="57" />
+                    <line x1="416" y1="47" x2="416" y2="57" />
                   </g>
                   <g font-size="7.8" font-weight="600" fill="#E2E8F0" text-anchor="middle">
                     <text x="286" y="29">FAST</text><text x="351" y="29">MESX</text><text x="416" y="29">HSEQ</text>
-                    <text x="286" y="65">E-Office</text><text x="351" y="65">MDM</text><text x="416" y="65">Landing</text>
+                    <text x="286" y="65">E-Office</text><text x="351" y="65">MDM</text><text x="416"
+                      y="65">Landing</text>
                   </g>
                 </svg>
               </div>
@@ -3918,7 +3992,8 @@
             </div>
             <h1 class="slide-h1" id="pqnArchHeading">Kiến trúc 3 Tầng PQN (<span class="c-ok">Đề xuất L3</span>): <span
                 class="c-cyan">Giữ gì tại PQN</span> — <span class="c-warn">Dùng gì trên Hub TCT</span>?</h1>
-            <p class="slide-sub" id="pqnArchSub">5 phần mềm hiện hữu tại PQN (FAST ERP, MESX, HSEQ, Cảng, E-Office) hội tụ về phân vùng Tenant riêng có khóa trên Hub TCT.</p>
+            <p class="slide-sub" id="pqnArchSub">5 phần mềm hiện hữu tại PQN (FAST ERP, MESX, HSEQ, Cảng, E-Office) hội
+              tụ về phân vùng Tenant riêng có khóa trên Hub TCT.</p>
           </div>
           <div class="tab-bar" id="pqnArchTabs">
             <button type="button" class="pill-btn ok active" onclick="switchPqnArch('l3')">1 · Kiến trúc L3
@@ -3948,19 +4023,24 @@
                   <text x="131" y="34" text-anchor="middle" font-family="JetBrains Mono" font-size="11"
                     font-weight="700" fill="#22D3EE">TẦNG 1 · TẠI PTSC QUẢNG NGÃI</text>
                   <rect x="22" y="42" width="104" height="25" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="74" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">FAST ERP</text>
+                  <text x="74" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">FAST
+                    ERP</text>
                   <rect x="136" y="42" width="104" height="25" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="188" y="59" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">Cảng</text>
+                  <text x="188" y="59" text-anchor="middle" font-size="10.5" font-weight="600"
+                    fill="#F1F5F9">Cảng</text>
                   <rect x="22" y="72" width="104" height="25" rx="5" fill="#0B1328" stroke="#34D399" />
                   <text x="74" y="89" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">MESX</text>
                   <rect x="136" y="72" width="104" height="25" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="188" y="89" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">HSEQ</text>
+                  <text x="188" y="89" text-anchor="middle" font-size="10.5" font-weight="600"
+                    fill="#F1F5F9">HSEQ</text>
                   <rect x="22" y="102" width="218" height="24" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="131" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">E-Office (Văn bản · Trình ký)</text>
+                  <text x="131" y="118" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">E-Office
+                    (Văn bản · Trình ký)</text>
                   <rect x="22" y="132" width="218" height="40" rx="6" fill="rgba(34,211,238,0.14)" stroke="#22D3EE" />
                   <text x="131" y="149" text-anchor="middle" font-family="JetBrains Mono" font-size="10"
                     font-weight="700" fill="#22D3EE">1–2 VM Agent (Debezium / Airbyte)</text>
-                  <text x="131" y="164" text-anchor="middle" font-size="9.8" fill="#CBD5E1">Dell R760xs · Mạng biên SD-WAN</text>
+                  <text x="131" y="164" text-anchor="middle" font-size="9.8" fill="#CBD5E1">Dell R760xs · Mạng biên
+                    SD-WAN</text>
                 </g>
 
                 <!-- Shared TCT Apps -->
@@ -3970,7 +4050,8 @@
                   <text x="131" y="217" text-anchor="middle" font-family="JetBrains Mono" font-size="10.5"
                     font-weight="700" fill="#34D399">ĐỊNH DANH &amp; ĐỒNG BỘ SSO</text>
                   <rect x="22" y="228" width="218" height="32" rx="5" fill="#0B1328" stroke="#34D399" />
-                  <text x="131" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">Azure AD / Entra ID SSO + MFA</text>
+                  <text x="131" y="248" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">Azure AD
+                    / Entra ID SSO + MFA</text>
                 </g>
 
                 <!-- WAN Edge -->
@@ -4074,7 +4155,8 @@
 
                   <!-- 5 Local Systems -->
                   <rect x="20" y="42" width="102" height="23" rx="4" fill="#0B1328" stroke="#10B981" />
-                  <text x="71" y="57" text-anchor="middle" font-size="9.8" font-weight="600" fill="#F1F5F9">FAST ERP</text>
+                  <text x="71" y="57" text-anchor="middle" font-size="9.8" font-weight="600" fill="#F1F5F9">FAST
+                    ERP</text>
                   <rect x="20" y="69" width="102" height="23" rx="4" fill="#0B1328" stroke="#10B981" />
                   <text x="71" y="84" text-anchor="middle" font-size="9.8" font-weight="600" fill="#F1F5F9">MESX</text>
                   <rect x="20" y="96" width="102" height="23" rx="4" fill="#0B1328" stroke="#10B981" />
@@ -4082,7 +4164,8 @@
                   <rect x="20" y="123" width="102" height="23" rx="4" fill="#0B1328" stroke="#10B981" />
                   <text x="71" y="138" text-anchor="middle" font-size="9.8" font-weight="600" fill="#F1F5F9">Cảng</text>
                   <rect x="20" y="150" width="102" height="23" rx="4" fill="#0B1328" stroke="#10B981" />
-                  <text x="71" y="165" text-anchor="middle" font-size="9.8" font-weight="600" fill="#F1F5F9">E-Office</text>
+                  <text x="71" y="165" text-anchor="middle" font-size="9.8" font-weight="600"
+                    fill="#F1F5F9">E-Office</text>
                   <text x="71" y="191" text-anchor="middle" font-family="JetBrains Mono" font-size="9.2"
                     fill="#FDBA74">OT / IoT cường độ cao</text>
 
@@ -4111,9 +4194,11 @@
                 <g class="d-node">
                   <rect x="10" y="210" width="430" height="54" rx="10" fill="rgba(16,185,129,0.08)" stroke="#10B981"
                     stroke-width="1.5" />
-                  <text x="22" y="241" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#10B981">ĐỊNH DANH SSO</text>
+                  <text x="22" y="241" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#10B981">ĐỊNH
+                    DANH SSO</text>
                   <rect x="150" y="222" width="278" height="30" rx="5" fill="#0B1328" stroke="#10B981" />
-                  <text x="289" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">Azure AD / Entra ID SSO + MFA</text>
+                  <text x="289" y="241" text-anchor="middle" font-size="10.5" font-weight="600" fill="#F1F5F9">Azure AD
+                    / Entra ID SSO + MFA</text>
                 </g>
 
                 <!-- WAN Edge -->
@@ -4252,7 +4337,8 @@
             </div>
 
             <div id="pqnArchInfo" class="callout" style="font-size:12px;">
-              <strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi giữ nguyên 5 PM hiện hữu (FAST ERP, MESX, HSEQ, Cảng, E-Office) + 1–2 VM Agent nhẹ
+              <strong>Tóm tắt mô hình dự kiến L3 tại PQN:</strong> Tại Quảng Ngãi giữ nguyên 5 PM hiện hữu (FAST ERP,
+              MESX, HSEQ, Cảng, E-Office) + 1–2 VM Agent nhẹ
               + mạng biên SD-WAN/VPN (dự phòng Internet/4G-5G). Toàn bộ xử
               lý nặng, lưu trữ, MDM, SIEM chạy trên phân vùng Tenant cách ly của PQN tại Hub TCT.
             </div>
@@ -4291,7 +4377,8 @@
                   <td>Đơn vị, Nhân sự</td>
                   <td>Dự kiến nối Adapter (API/CDC hoặc Batch) về Vùng 5 Hub theo chuẩn tích hợp chung TCT.
                   </td>
-                  <td>Rà phiên bản hiện hữu, khả năng mở DB/API &amp; danh sách user phân quyền PQN; chờ spec từ TCT.</td>
+                  <td>Rà phiên bản hiện hữu, khả năng mở DB/API &amp; danh sách user phân quyền PQN; chờ spec từ TCT.
+                  </td>
                 </tr>
                 <tr>
                   <td><span class="t-badge doc">Hiện hữu PQN</span></td>
@@ -4325,10 +4412,12 @@
                 </tr>
                 <tr>
                   <td><span class="t-badge doc">Hiện hữu PQN</span></td>
-                  <td><strong>Cảng</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">Khai thác · Điều độ Cảng</span></td>
+                  <td><strong>Cảng</strong><br /><span style="font-size:11px;color:var(--color-fg-muted);">Khai thác ·
+                      Điều độ Cảng</span></td>
                   <td>Khách hàng, Hợp đồng, Tài sản</td>
                   <td>Dự kiến nối Adapter (CDC/API hoặc File) về Vùng 5 Hub theo chuẩn tích hợp chung TCT.</td>
-                  <td>Rà phiên bản DB/API phần mềm Cảng &amp; nhật ký tàu/hàng; chờ bộ chuẩn tích hợp &amp; gán nhãn TCT.</td>
+                  <td>Rà phiên bản DB/API phần mềm Cảng &amp; nhật ký tàu/hàng; chờ bộ chuẩn tích hợp &amp; gán nhãn
+                    TCT.</td>
                 </tr>
               </tbody>
             </table>
@@ -4362,19 +4451,21 @@
         </div>
       </section>
 
-            <section class="slide" data-slide="26" data-act="KỸ THUẬT TẠI PQN"
+      <section class="slide" data-slide="26" data-act="KỸ THUẬT TẠI PQN"
         data-title="Luồng Dữ liệu Chi tiết PQN: Từ 5 Phần mềm tới Power BI">
         <div class="header-band">
           <div class="headline-group">
             <div class="q-kicker">CHI TIẾT VẬN HÀNH DỮ LIỆU PQN · TỪ NGUỒN ĐẾN BÁO CÁO &amp; HỒI LƯU</div>
             <h1 class="slide-h1">Luồng Dữ liệu PQN: <span class="c-cyan">Từ FAST ERP · MESX · HSEQ · Cảng</span> → <span
                 class="c-ok">Power BI Lãnh đạo</span></h1>
-            <p class="slide-sub">Theo dõi từng trạm đi qua của một dòng dữ liệu thật tại PQN: kéo an toàn, dừng kiểm dịch tại
+            <p class="slide-sub">Theo dõi từng trạm đi qua của một dòng dữ liệu thật tại PQN: kéo an toàn, dừng kiểm
+              dịch tại
               Landing Zone, làm sạch/che PII tại Tenant riêng rồi mới lên báo cáo.</p>
           </div>
           <div class="tab-bar" id="s26Tabs">
             <button type="button" class="pill-btn active" onclick="switchS26(0)">1 · Luồng Báo cáo (5 Trạm)</button>
-            <button type="button" class="pill-btn warn" onclick="switchS26(1)">2 · Xử lý Reject &amp; Hồi lưu Mã chuẩn</button>
+            <button type="button" class="pill-btn warn" onclick="switchS26(1)">2 · Xử lý Reject &amp; Hồi lưu Mã
+              chuẩn</button>
           </div>
         </div>
         <div class="slide-body" id="s26Body">
@@ -4389,34 +4480,45 @@
             <div class="q-kicker is-warn">GIẢI QUYẾT LỆCH SỐ GIỮA CÁC PHÒNG BAN PQN</div>
             <h1 class="slide-h1">Bảng Đối chiếu Mã <span class="c-warn">Fast ERP ↔ MESX</span> &amp; <span
                 class="c-cyan">Từ điển Chỉ tiêu PQN</span></h1>
-            <p class="slide-sub">Không sửa đè chứng từ kế toán cũ 5–10 năm trước; dùng bảng ánh xạ trung gian kết hợp Từ điển
+            <p class="slide-sub">Không sửa đè chứng từ kế toán cũ 5–10 năm trước; dùng bảng ánh xạ trung gian kết hợp Từ
+              điển
               chỉ tiêu để chấm dứt cảnh hai phòng báo hai con số.</p>
           </div>
         </div>
         <div class="slide-body">
           <div class="svg-banner" style="margin-bottom:8px; padding:5px 10px;">
             <svg viewBox="0 0 1120 62" xmlns="http://www.w3.org/2000/svg">
-              <rect x="6" y="8" width="235" height="46" rx="7" fill="#0B1328" stroke="#22D3EE"/>
-              <text x="123" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#22D3EE">Fast ERP · Mã cũ: VT-205</text>
-              <text x="123" y="44" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Ống thép D114 · Tồn: 40 Mét (×1)</text>
+              <rect x="6" y="8" width="235" height="46" rx="7" fill="#0B1328" stroke="#22D3EE" />
+              <text x="123" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#22D3EE">Fast ERP · Mã
+                cũ: VT-205</text>
+              <text x="123" y="44" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Ống thép D114 · Tồn: 40 Mét
+                (×1)</text>
 
               <text x="258" y="36" text-anchor="middle" font-size="15" font-weight="800" fill="#94A3B8">+</text>
 
-              <rect x="275" y="8" width="245" height="46" rx="7" fill="#0B1328" stroke="#F59E0B"/>
-              <text x="397" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FCD34D">MESX · Mã cũ: M-910</text>
-              <text x="397" y="44" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Ống phi 114 · Tồn: 10 Cây 6m (×6)</text>
+              <rect x="275" y="8" width="245" height="46" rx="7" fill="#0B1328" stroke="#F59E0B" />
+              <text x="397" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FCD34D">MESX · Mã cũ:
+                M-910</text>
+              <text x="397" y="44" text-anchor="middle" font-size="9.5" fill="#CBD5E1">Ống phi 114 · Tồn: 10 Cây 6m
+                (×6)</text>
 
-              <path d="M524 31 H572" stroke="#F59E0B" stroke-width="2.2" class="anim-stream"/>
+              <path d="M524 31 H572" stroke="#F59E0B" stroke-width="2.2" class="anim-stream" />
 
-              <rect x="576" y="6" width="234" height="50" rx="7" fill="rgba(245,158,11,0.16)" stroke="#F59E0B" stroke-width="1.5"/>
-              <text x="693" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#FDE68A">MDM MATRIX · MDM-VT-205</text>
-              <text x="693" y="44" text-anchor="middle" font-size="9.5" fill="#F1F5F9">Quy đổi chuẩn: Mét · Giữ nguyên sổ cũ</text>
+              <rect x="576" y="6" width="234" height="50" rx="7" fill="rgba(245,158,11,0.16)" stroke="#F59E0B"
+                stroke-width="1.5" />
+              <text x="693" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700"
+                fill="#FDE68A">MDM MATRIX · MDM-VT-205</text>
+              <text x="693" y="44" text-anchor="middle" font-size="9.5" fill="#F1F5F9">Quy đổi chuẩn: Mét · Giữ nguyên
+                sổ cũ</text>
 
-              <path d="M814 31 H862" stroke="#34D399" stroke-width="2.2" class="anim-stream"/>
+              <path d="M814 31 H862" stroke="#34D399" stroke-width="2.2" class="anim-stream" />
 
-              <rect x="866" y="6" width="248" height="50" rx="7" fill="rgba(52,211,153,0.16)" stroke="#34D399" stroke-width="1.5"/>
-              <text x="990" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700" fill="#34D399">POWER BI · TỔNG HỢP CHUẨN</text>
-              <text x="990" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">40 + (10 × 6) = 100 Mét</text>
+              <rect x="866" y="6" width="248" height="50" rx="7" fill="rgba(52,211,153,0.16)" stroke="#34D399"
+                stroke-width="1.5" />
+              <text x="990" y="26" text-anchor="middle" font-family="JetBrains Mono" font-size="10" font-weight="700"
+                fill="#34D399">POWER BI · TỔNG HỢP CHUẨN</text>
+              <text x="990" y="44" text-anchor="middle" font-size="10.5" font-weight="700" fill="#FFFFFF">40 + (10 × 6)
+                = 100 Mét</text>
             </svg>
           </div>
           <div class="grid-2">
@@ -4435,15 +4537,22 @@
                 <tbody>
                   <tr>
                     <td><strong>Van bích thép vs Inox</strong></td>
-                    <td><code>VT-102</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Van DN100 thép</span></td>
-                    <td><code>M-884</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Van DN100 inox</span></td>
-                    <td><span class="c-danger"><strong>KHÔNG TRÙNG</strong></span> → Tách 2 mã chuẩn riêng, dạy máy không gộp nhầm.</td>
+                    <td><code>VT-102</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Van DN100
+                        thép</span></td>
+                    <td><code>M-884</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Van DN100
+                        inox</span></td>
+                    <td><span class="c-danger"><strong>KHÔNG TRÙNG</strong></span> → Tách 2 mã chuẩn riêng, dạy máy
+                      không gộp nhầm.</td>
                   </tr>
                   <tr>
-                    <td><strong>Ống thép D114</strong><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Lệch ĐVT</span></td>
-                    <td><code>VT-205</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">ĐVT: Mét</span></td>
-                    <td><code>M-910</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">ĐVT: Cây 6m</span></td>
-                    <td><span class="c-ok"><strong>TRÙNG</strong></span> → Gộp <code>MDM-VT-205</code> (<code>Mét</code>); phiếu MESX tự nhân <code>×6</code>.</td>
+                    <td><strong>Ống thép D114</strong><br /><span
+                        style="font-size:10.5px;color:var(--color-fg-muted);">Lệch ĐVT</span></td>
+                    <td><code>VT-205</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">ĐVT:
+                        Mét</span></td>
+                    <td><code>M-910</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">ĐVT: Cây
+                        6m</span></td>
+                    <td><span class="c-ok"><strong>TRÙNG</strong></span> → Gộp <code>MDM-VT-205</code>
+                      (<code>Mét</code>); phiếu MESX tự nhân <code>×6</code>.</td>
                   </tr>
                   <tr>
                     <td><strong>Chứng từ cũ 5–10 năm</strong></td>
@@ -4454,7 +4563,8 @@
                 </tbody>
               </table>
               <div class="callout warn" style="margin-top:auto;">
-                <strong>Mã mới phát sinh (VD: <code>M-999</code>):</strong> Nếu Transform thấy chưa có trong Matrix → tự bắn qua <code>Kafka/API</code> vào hàng đợi MDM cho Data Steward PQN duyệt bổ sung.
+                <strong>Mã mới phát sinh (VD: <code>M-999</code>):</strong> Nếu Transform thấy chưa có trong Matrix → tự
+                bắn qua <code>Kafka/API</code> vào hàng đợi MDM cho Data Steward PQN duyệt bổ sung.
               </div>
             </div>
 
@@ -4473,27 +4583,32 @@
                   <tr>
                     <td><strong>Doanh thu thuần</strong></td>
                     <td>Hóa đơn tài chính hợp lệ đã xuất, không VAT, trừ giảm trừ DT.</td>
-                    <td><code>Fast ERP</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Phòng TCKT</span></td>
+                    <td><code>Fast ERP</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Phòng
+                        TCKT</span></td>
                   </tr>
                   <tr>
                     <td><strong>Sản lượng nghiệm thu</strong></td>
                     <td>Khối lượng cơ khí / khai thác cảng đã có biên bản nghiệm thu trong kỳ.</td>
-                    <td><code>MESX / Cảng</code> (+ giá <code>Fast ERP</code>)<br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Phòng KH-SX</span></td>
+                    <td><code>MESX / Cảng</code> (+ giá <code>Fast ERP</code>)<br /><span
+                        style="font-size:10.5px;color:var(--color-fg-muted);">Phòng KH-SX</span></td>
                   </tr>
                   <tr>
                     <td><strong>Giá trị tồn kho</strong></td>
                     <td><code>Tồn đầu + Nhập - Xuất</code> đã duyệt, quy đổi 1 ĐVT chuẩn lúc 23h59.</td>
-                    <td>SL: <code>MESX</code> · Giá: <code>Fast ERP</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Vật tư + TCKT</span></td>
+                    <td>SL: <code>MESX</code> · Giá: <code>Fast ERP</code><br /><span
+                        style="font-size:10.5px;color:var(--color-fg-muted);">Vật tư + TCKT</span></td>
                   </tr>
                   <tr>
                     <td><strong>An toàn LTIR</strong></td>
                     <td><code>(Số vụ LTI × 10⁶) / Tổng giờ công</code> (gồm nhà thầu phụ, trừ sơ cứu nhẹ).</td>
-                    <td><code>HSEQ</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Phòng HSEQ</span></td>
+                    <td><code>HSEQ</code><br /><span style="font-size:10.5px;color:var(--color-fg-muted);">Phòng
+                        HSEQ</span></td>
                   </tr>
                 </tbody>
               </table>
               <div class="callout" style="margin-top:auto;">
-                <strong>Giá trị trực tiếp cho Ban GĐ:</strong> Tách bạch <em>Sản lượng nghiệm thu (50 tỷ)</em> vs <em>Doanh thu xuất hóa đơn (42 tỷ)</em> ngay trên Power BI — bấm vào là thấy công thức &amp; nguồn gốc.
+                <strong>Giá trị trực tiếp cho Ban GĐ:</strong> Tách bạch <em>Sản lượng nghiệm thu (50 tỷ)</em> vs
+                <em>Doanh thu xuất hóa đơn (42 tỷ)</em> ngay trên Power BI — bấm vào là thấy công thức &amp; nguồn gốc.
               </div>
             </div>
           </div>
@@ -4505,8 +4620,10 @@
         <div class="header-band">
           <div class="headline-group">
             <div class="q-kicker is-ok">CHỦ QUYỀN DỮ LIỆU · CƠ CHẾ MUA SẮM PDT27 · CHI PHÍ THAM CHIẾU</div>
-            <h1 class="slide-h1">Cách ly <span class="c-ok">4 Lớp tại Hub</span>, <span class="c-cyan">Combo 2 · Nhóm 3</span> &amp; <span class="c-warn">Bài toán Chi phí</span></h1>
-            <p class="slide-sub">Giải đáp 2 câu hỏi lớn của Lãnh đạo PQN: dữ liệu đặt trên Hub TCT có bị đơn vị khác xem không, và phương án tài chính/mua sắm theo tiến độ mới nhất 12/2026.</p>
+            <h1 class="slide-h1">Cách ly <span class="c-ok">4 Lớp tại Hub</span>, <span class="c-cyan">Combo 2 · Nhóm
+                3</span> &amp; <span class="c-warn">Bài toán Chi phí</span></h1>
+            <p class="slide-sub">Giải đáp 2 câu hỏi lớn của Lãnh đạo PQN: dữ liệu đặt trên Hub TCT có bị đơn vị khác xem
+              không, và phương án tài chính/mua sắm theo tiến độ mới nhất 12/2026.</p>
           </div>
         </div>
         <div class="slide-body">
@@ -4515,19 +4632,32 @@
               <div class="panel-title"><span>1. 4 Lớp Khóa Cách ly PQN &amp; Gắn 6 Nhãn (Luật 91/2025)</span><span
                   class="mono-label ok">KÉT SẮT RIÊNG</span></div>
               <ul class="clean-list ok-bullets">
-                <li><strong>Lớp 1 · Tách kho lưu trữ (<code>MinIO S3 Policy</code>):</strong> PQN dùng <code>s3://pqn-landing/</code> &amp; <code>s3://pqn-lakehouse/</code> với chìa khóa IAM riêng; đơn vị khác truy cập bị chặn <code>403 Access Denied</code> ngay tầng đĩa.</li>
-                <li><strong>Lớp 2 · Khóa truy vấn (<code>Azure AD + RBAC/RLS/CLS</code>):</strong> Thẻ định danh ghi rõ đơn vị/phòng; nhân sự phòng khác hoặc ĐVTV khác không thấy dòng dữ liệu của PQN.</li>
-                <li><strong>Lớp 3 · Gắn 6 nhãn &amp; Che cứng PII:</strong> <code>OpenMetadata</code> gắn 6 nhãn tại Landing Zone; cột <code>CCCD, Lương, Y tế HSEQ</code> bị cắt/băm tại On-Prem trước khi lên Cloud; lên Cloud <code>Purview</code> tiếp tục gắn nhãn mật kinh doanh.</li>
-                <li><strong>Lớp 4 · Tách quyền Admin &amp; Nút dừng:</strong> Admin Cấp 5 TCT chỉ bảo trì hạ tầng, không xem báo cáo kinh doanh và mọi thao tác bị <code>SIEM</code> ghi vết; BGĐ PQN (Cấp 3) giữ nút dừng chia sẻ.</li>
+                <li><strong>Lớp 1 · Tách kho lưu trữ (<code>MinIO S3 Policy</code>):</strong> PQN dùng
+                  <code>s3://pqn-landing/</code> &amp; <code>s3://pqn-lakehouse/</code> với chìa khóa IAM riêng; đơn vị
+                  khác truy cập bị chặn <code>403 Access Denied</code> ngay tầng đĩa.
+                </li>
+                <li><strong>Lớp 2 · Khóa truy vấn (<code>Azure AD + RBAC/RLS/CLS</code>):</strong> Thẻ định danh ghi rõ
+                  đơn vị/phòng; nhân sự phòng khác hoặc ĐVTV khác không thấy dòng dữ liệu của PQN.</li>
+                <li><strong>Lớp 3 · Gắn 6 nhãn &amp; Che cứng PII:</strong> <code>OpenMetadata</code> gắn 6 nhãn tại
+                  Landing Zone; cột <code>CCCD, Lương, Y tế HSEQ</code> bị cắt/băm tại On-Prem trước khi lên Cloud; lên
+                  Cloud <code>Purview</code> tiếp tục gắn nhãn mật kinh doanh.</li>
+                <li><strong>Lớp 4 · Tách quyền Admin &amp; Nút dừng:</strong> Admin Cấp 5 TCT chỉ bảo trì hạ tầng, không
+                  xem báo cáo kinh doanh và mọi thao tác bị <code>SIEM</code> ghi vết; BGĐ PQN (Cấp 3) giữ nút dừng chia
+                  sẻ.</li>
               </ul>
             </div>
 
             <div class="panel glow-warn">
-              <div class="panel-title"><span>2. Vị trí PQN (PDT27 · 12/2026) &amp; Chi phí Tham chiếu L3 vs L4</span><span
-                  class="mono-label warn">COMBO 2 · NHÓM 3</span></div>
+              <div class="panel-title"><span>2. Vị trí PQN (PDT27 · 12/2026) &amp; Chi phí Tham chiếu L3 vs
+                  L4</span><span class="mono-label warn">COMBO 2 · NHÓM 3</span></div>
               <div class="sub-card l-cyan">
                 <h4>Cập nhật Tiến độ TCT &amp; Cơ chế Mua sắm (12/2026)</h4>
-                <p>• Lõi CQTCT Go-live ESB đầu <code>03/2027</code>; hạ tầng <code>Multi-tenant</code> đang mô phỏng trình duyệt &amp; <em>deal giá sỉ</em>.<br />• TCT chỉ mua tập trung <code>Combo 1</code> cho 6 Chi nhánh; <strong>PQN thuộc <code>Combo 2</code></strong> (giữ <code>FAST ERP, MESX, HSEQ, Cảng</code>) nên <strong>tự mua theo giá sỉ TCT deal</strong>.<br />• <strong>Khuyến nghị <code>Nhóm 3</code></strong> (mua sắm từ <code>30/06/2027</code>, Go-live <code>09–12/2027</code>) thay vì <code>Nhóm 2</code> (mua xong trước <code>05/2027</code> rất gấp thủ tục).</p>
+                <p>• Lõi CQTCT Go-live ESB đầu <code>03/2027</code>; hạ tầng <code>Multi-tenant</code> đang mô phỏng
+                  trình duyệt &amp; <em>deal giá sỉ</em>.<br />• TCT chỉ mua tập trung <code>Combo 1</code> cho 6 Chi
+                  nhánh; <strong>PQN thuộc <code>Combo 2</code></strong> (giữ <code>FAST ERP, MESX, HSEQ, Cảng</code>)
+                  nên <strong>tự mua theo giá sỉ TCT deal</strong>.<br />• <strong>Khuyến nghị
+                    <code>Nhóm 3</code></strong> (mua sắm từ <code>30/06/2027</code>, Go-live <code>09–12/2027</code>)
+                  thay vì <code>Nhóm 2</code> (mua xong trước <code>05/2027</code> rất gấp thủ tục).</p>
               </div>
               <table class="data-table">
                 <thead>
@@ -4553,30 +4683,40 @@
               <div class="cost-bar-wrap">
                 <div class="cost-bar-row">
                   <span style="color:#34D399;font-weight:700;">L3 Tenant</span>
-                  <div class="cost-bar-track"><div class="cost-bar-fill" style="width:12%;background:linear-gradient(90deg,#10B981,#34D399);"></div></div>
+                  <div class="cost-bar-track">
+                    <div class="cost-bar-fill" style="width:12%;background:linear-gradient(90deg,#10B981,#34D399);">
+                    </div>
+                  </div>
                   <span style="color:#34D399;font-weight:700;text-align:right;">0đ dHCI · IT sẵn</span>
                 </div>
                 <div class="cost-bar-row">
                   <span style="color:#FDBA74;font-weight:700;">L4 Spoke</span>
-                  <div class="cost-bar-track"><div class="cost-bar-fill" style="width:94%;background:linear-gradient(90deg,#F59E0B,#EF4444);"></div></div>
+                  <div class="cost-bar-track">
+                    <div class="cost-bar-fill" style="width:94%;background:linear-gradient(90deg,#F59E0B,#EF4444);">
+                    </div>
+                  </div>
                   <span style="color:#FCA5A5;font-weight:700;text-align:right;">~5,6–12 tỷ / N1</span>
                 </div>
               </div>
               <div class="callout warn" style="margin-top:auto;">
-                <strong>Kết luận:</strong> Chọn <code>L3 + Nhóm 3</code> giúp PQN tránh ngay <strong>~5,6 – 12 tỷ VNĐ</strong> năm đầu (tham chiếu thị trường), vẫn hoàn tất trong 2027; đơn giá chính thức chờ kết quả <em>deal giá sỉ</em> &amp; GĐ2A.
+                <strong>Kết luận:</strong> Chọn <code>L3 + Nhóm 3</code> giúp PQN tránh ngay <strong>~5,6 – 12 tỷ
+                  VNĐ</strong> năm đầu (tham chiếu thị trường), vẫn hoàn tất trong 2027; đơn giá chính thức chờ kết quả
+                <em>deal giá sỉ</em> &amp; GĐ2A.
               </div>
             </div>
           </div>
         </div>
       </section>
 
-<section class="slide" data-slide="29" data-act="KỸ THUẬT TẠI PQN"
+      <section class="slide" data-slide="29" data-act="KỸ THUẬT TẠI PQN"
         data-title="Phiếu Khảo sát A–L & 5 Điểm cần TCT Ban hành">
         <div class="header-band">
           <div class="headline-group">
             <div class="q-kicker is-warn">CHUẨN BỊ THEO PHIẾU KHẢO SÁT NHÀ THẦU (A–L) &amp; CHỜ LỆNH TCT</div>
-            <h1 class="slide-h1">Khung Chuẩn bị <span class="c-cyan">Phiếu Khảo sát (A–L)</span> &amp; <span class="c-warn">5 Điểm Chờ TCT</span></h1>
-            <p class="slide-sub">Đối chiếu trực tiếp 11 phần của Phiếu khảo sát hiện trạng đơn vị thành viên PTSC với 5 phần mềm PQN — sẵn sàng hồ sơ khi TCT có thông báo chính thức.</p>
+            <h1 class="slide-h1">Khung Chuẩn bị <span class="c-cyan">Phiếu Khảo sát (A–L)</span> &amp; <span
+                class="c-warn">5 Điểm Chờ TCT</span></h1>
+            <p class="slide-sub">Đối chiếu trực tiếp 11 phần của Phiếu khảo sát hiện trạng đơn vị thành viên PTSC với 5
+              phần mềm PQN — sẵn sàng hồ sơ khi TCT có thông báo chính thức.</p>
           </div>
         </div>
         <div class="slide-body">
@@ -4585,29 +4725,48 @@
               <div class="panel-title"><span>1. Bốn Cụm Nội dung Phiếu Khảo sát PQN (Phần A → L)</span><span
                   class="mono-label">PHIẾU 11 PHẦN · 8 TÀI LIỆU</span></div>
               <ul class="clean-list">
-                <li><strong>Phần B–C–D–E–F (Phần mềm, Tích hợp &amp; Dữ liệu):</strong> Kê 5 PM (<code>FAST ERP, MESX, HSEQ, Cảng, E-Office</code>) + Excel quản lý chính; Top 5 nhu cầu tích hợp (<code>C2</code>); hiện trạng danh mục (<code>D1</code>), báo cáo gửi TCT (<code>E1</code>) &amp; khối lượng dữ liệu chuyên ngành (<code>F1</code> — căn cứ chốt L3/L4).</li>
-                <li><strong>Phần G &amp; I (Hạ tầng &amp; Tuân thủ Pháp lý):</strong> Đo băng thông <code>SD-WAN/VPN</code>, server sẵn có (<code>G</code>); kê dữ liệu cá nhân/nhạy cảm (<code>I1–I2</code>), quy chuẩn <code>ISO</code> &amp; hồ sơ BVDLCN (<code>I4–I9</code>).</li>
-                <li><strong>Phần H &amp; K (Nhân sự 7 Vai trò &amp; Ngân sách 2027):</strong> Dự kiến nhân sự bảng <code>H7</code> (Chủ quản + 4 Data Steward + Đầu mối tích hợp + Vận hành) &amp; hình thức đầu tư/ngân sách 2027 (<code>K5–K6</code>).</li>
-                <li><strong>Phần L (8 Tài liệu gửi kèm):</strong> Sơ đồ tổ chức, sơ đồ hệ thống/mạng, tài liệu API/DB 5 PM hiện hữu, mẫu báo cáo TCT, mẫu danh mục KH/NCC/VT, quy chế nội bộ, hồ sơ ATTT &amp; kế hoạch CĐS.</li>
+                <li><strong>Phần B–C–D–E–F (Phần mềm, Tích hợp &amp; Dữ liệu):</strong> Kê 5 PM
+                  (<code>FAST ERP, MESX, HSEQ, Cảng, E-Office</code>) + Excel quản lý chính; Top 5 nhu cầu tích hợp
+                  (<code>C2</code>); hiện trạng danh mục (<code>D1</code>), báo cáo gửi TCT (<code>E1</code>) &amp; khối
+                  lượng dữ liệu chuyên ngành (<code>F1</code> — căn cứ chốt L3/L4).</li>
+                <li><strong>Phần G &amp; I (Hạ tầng &amp; Tuân thủ Pháp lý):</strong> Đo băng thông
+                  <code>SD-WAN/VPN</code>, server sẵn có (<code>G</code>); kê dữ liệu cá nhân/nhạy cảm
+                  (<code>I1–I2</code>), quy chuẩn <code>ISO</code> &amp; hồ sơ BVDLCN (<code>I4–I9</code>).
+                </li>
+                <li><strong>Phần H &amp; K (Nhân sự 7 Vai trò &amp; Ngân sách 2027):</strong> Dự kiến nhân sự bảng
+                  <code>H7</code> (Chủ quản + 4 Data Steward + Đầu mối tích hợp + Vận hành) &amp; hình thức đầu tư/ngân
+                  sách 2027 (<code>K5–K6</code>).
+                </li>
+                <li><strong>Phần L (8 Tài liệu gửi kèm):</strong> Sơ đồ tổ chức, sơ đồ hệ thống/mạng, tài liệu API/DB 5
+                  PM hiện hữu, mẫu báo cáo TCT, mẫu danh mục KH/NCC/VT, quy chế nội bộ, hồ sơ ATTT &amp; kế hoạch CĐS.
+                </li>
               </ul>
             </div>
 
             <div class="panel glow-warn">
-              <div class="panel-title"><span>2. Nguyên tắc Thực hiện &amp; 5 Điểm chờ TCT Làm rõ</span><span class="mono-label warn">CHỜ CÔNG VĂN TCT</span></div>
+              <div class="panel-title"><span>2. Nguyên tắc Thực hiện &amp; 5 Điểm chờ TCT Làm rõ</span><span
+                  class="mono-label warn">CHỜ CÔNG VĂN TCT</span></div>
               <div class="sub-card l-cyan">
                 <h4>Nguyên tắc Chủ động vs Chờ Lệnh Chính thức</h4>
-                <p>PQN chủ động rà trước hiện trạng nội bộ theo khung <strong>A–L</strong> để không bị động; mọi thao tác mở Firewall, cấp user <code>read-only</code>/Log, cài VM Agent và gửi phiếu chính thức chỉ thực hiện khi có <strong>công văn &amp; lịch khảo sát từ TCT</strong>.</p>
+                <p>PQN chủ động rà trước hiện trạng nội bộ theo khung <strong>A–L</strong> để không bị động; mọi thao
+                  tác mở Firewall, cấp user <code>read-only</code>/Log, cài VM Agent và gửi phiếu chính thức chỉ thực
+                  hiện khi có <strong>công văn &amp; lịch khảo sát từ TCT</strong>.</p>
               </div>
               <div class="mono-label warn" style="margin-top:4px;">5 Điểm Kỹ thuật cần TCT Ban hành &amp; Làm rõ</div>
               <ul class="clean-list warn-bullets">
-                <li><strong>1. Tiến độ lõi &amp; Multi-tenant:</strong> Thời điểm Go-live lõi TCT (<code>03/2027</code>),
+                <li><strong>1. Tiến độ lõi &amp; Multi-tenant:</strong> Thời điểm Go-live lõi TCT
+                  (<code>03/2027</code>),
                   kiến trúc <code>Multi-tenant</code> được duyệt &amp; đơn giá deal giá sỉ?</li>
                 <li><strong>2. Lịch ban hành Bộ chuẩn:</strong> Khi nào TCT phát hành chính thức Quy định tích hợp,
                   Chuẩn gán nhãn <code>ISO 27001</code> &amp; Master Data?</li>
-                <li><strong>3. Phương thức kết nối từng PM:</strong> Với <code>FAST ERP, MESX, HSEQ, Cảng, E-Office</code> dùng
-                  <code>CDC</code>, <code>API</code> hay <code>File</code>, và cơ chế duyệt Landing Zone?</li>
-                <li><strong>4. Định hướng Combo 2 &amp; Nhóm 2/3:</strong> Lộ trình tích hợp dài hạn <code>Fast ERP</code>
-                  và mốc thời gian chính thức cho Nhóm 2 / Nhóm 3?</li>
+                <li><strong>3. Phương thức kết nối từng PM:</strong> Với
+                  <code>FAST ERP, MESX, HSEQ, Cảng, E-Office</code> dùng
+                  <code>CDC</code>, <code>API</code> hay <code>File</code>, và cơ chế duyệt Landing Zone?
+                </li>
+                <li><strong>4. Định hướng Combo 2 &amp; Nhóm 2/3:</strong> Lộ trình tích hợp dài hạn
+                  <code>Fast ERP</code>
+                  và mốc thời gian chính thức cho Nhóm 2 / Nhóm 3?
+                </li>
                 <li><strong>5. Ngưỡng Sizing L3/L4 &amp; Chi phí:</strong> Ngưỡng dung lượng/độ trễ cụ thể và công thức
                   phân bổ chi phí cho đơn vị tự mua theo giá sỉ?</li>
               </ul>
@@ -5137,7 +5296,7 @@
       }
     }
 
-        // Slide 26: Luong du lieu chi tiet PQN (2 tabs)
+    // Slide 26: Luong du lieu chi tiet PQN (2 tabs)
     const S26_VIEWS = [
       // Tab 0: 5 tram bao cao
       `<div class="svg-banner" style="margin-bottom:8px;">
@@ -5258,7 +5417,7 @@
       document.getElementById('s26Body').innerHTML = S26_VIEWS[idx];
     }
 
-// Slide 25: He thong L3 cua PQN (vs L4 Spoke)
+    // Slide 25: He thong L3 cua PQN (vs L4 Spoke)
     const S29_VIEWS = [
       // Tab 0: L3 Tenant
       `<div class="grid-3">
